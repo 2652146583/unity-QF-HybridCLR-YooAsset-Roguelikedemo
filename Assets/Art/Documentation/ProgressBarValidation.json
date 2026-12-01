@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-29",
+  "status": "PASS",
+  "fix": "Complete rounded caps protected by nine-slice; progress clips a fixed-size sliced fill using RectMask2D.",
+  "trackBorder": [
+    24,
+    10,
+    24,
+    10
+  ],
+  "fillBorder": [
+    18,
+    12,
+    18,
+    12
+  ],
+  "qfBindCount": 11,
+  "checks": [
+    {
+      "label": "000",
+      "progress": 0,
+      "clipWidth": 0,
+      "fillWidth": 780,
+      "fillHeight": 40,
+      "screen": [
+        540,
+        960
+      ]
+    },
+    {
+      "label": "050",
+      "progress": 0.5,
+      "clipWidth": 390,
+      "fillWidth": 780,
+      "fillHeight": 40,
+      "screen": [
+        540,
+        960
+      ]
+    },
+    {
+      "label": "100",
+      "progress": 1,
+      "clipWidth": 780,
+      "fillWidth": 780,
+      "fillHeight": 40,
+      "screen": [
+        540,
+        960
+      ]
+    }
+  ],
+  "consoleErrors": 0,
+  "consoleWarnings": 0,
+  "extraTextureBytes": 0
+}

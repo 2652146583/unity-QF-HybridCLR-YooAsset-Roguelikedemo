@@ -1,0 +1,5 @@
+{
+  "name": "CardboardSkill.Runtime",
+  "rootNamespace": "HotUpdate.VFX",
+  "references": ["UnityEngine.UI", "Unity.TextMeshPro"]
+}

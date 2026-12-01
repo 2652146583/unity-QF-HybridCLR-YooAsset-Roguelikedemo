@@ -1,0 +1,5 @@
+{
+  "name":"CardboardAudio.Editor",
+  "references":["HotUpdate","QFramework","QFramework.CoreKit","UIKit","UIKit.Editor","YooAsset.Editor","UnityEngine.UI","Unity.TextMeshPro","CardboardSkill.Editor"],
+  "includePlatforms":["Editor"]
+}

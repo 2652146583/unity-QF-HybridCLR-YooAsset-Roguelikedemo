@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d32bd79d7adb2da42a3dcb6972c09940, type: 3}
+  m_Name: SkillFeedbackConfig
+  m_EditorClassIdentifier: 
+  DefaultQuality: 0
+  NormalMaterial: {fileID: 2100000, guid: a6e4393005c7d2a42a313439beebe02b, type: 2}
+  SimpleMaterial: {fileID: 2100000, guid: b370acba067d2d94b9eafcc2c139ed2d, type: 2}
+  WarningColor: {r: 1, g: 0.8, b: 0.17, a: 1}
+  ReleaseColor: {r: 1, g: 0.4, b: 0.06, a: 1}
+  HitColor: {r: 1, g: 0.84, b: 0.14, a: 1}
+  PaperColor: {r: 0.95, g: 0.76, b: 0.41, a: 1}
+  SparkColor: {r: 0.12, g: 0.7, b: 0.78, a: 1}
+  ImpactFont: {fileID: 11400000, guid: 6dde1ec49a1dd4a45846435e8acf1d91, type: 2}
+  ImpactText: "\u8F70\uFF01"
+  ShockwaveSeconds: 0.42
+  RayCount: 8
+  ImpactPunch: 10
+  Intensity: 1
+  ReleaseSeconds: 0.65
+  HitSeconds: 0.28
+  PaperSeconds: 0.75
+  HitScale: 1
+  NormalHitLimit: 8
+  PaperCount: 8
+  SimpleHitLimit: 2
+  PreviewRadius: 3.2
+  PreviewWarningSeconds: 0.45
+  PreviewImpactDelay: 0.12

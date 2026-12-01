@@ -1,0 +1,44 @@
+微信小游戏导出记录（2026-11-29）
+
+导出 Profile：Assets/Settings/Build Profiles/New WeChat Profile 1.asset
+引擎：团结引擎 2022.3.62t16
+目标：MiniGame，Development Build，性能面板开启，Deep Profiling 关闭。
+入口场景：Assets/Scenes/Main.scene，竖屏。
+输出项目：D:\UnityProject\竖屏守点导出\minigame
+
+执行结果
+1. 重新执行真实 HybridCLR GenerateAll，恢复本平台裁剪 DLL、AOT 引用和桥接产物。
+2. HotUpdateBuildState 平台和源码检查通过，问题列表为空。
+3. 重新编译热更 DLL、构建 YooAsset 资源并更新 StreamingAssets 首包。
+4. 新资源版本：20261129.201837，首包和上传目录内版本一致。
+5. 使用现有微信 Profile 完成播放器构建：Succeeded，0 errors。
+6. 使用 SDK 的 DoExport(false) 完成压缩分包转换：SUCCEED。
+
+启动数据配置修复
+原 Profile 的 assetLoadType=0（CDN），但 SDK ProjectConf.CDN 为空。
+改为 assetLoadType=1（小游戏分包）、compressDataPackage=true，并持久化到 Profile。
+导出的 game.js 已核对 loadDataPackageFromSubpackage=true、compressDataPackage=true。
+此修改只调整引擎启动数据的交付和压缩方式，不改分辨率、画质、敌人数或战斗逻辑。
+代价是小游戏上传包增加启动数据，首次启动需要解压；本轮没有测量启动耗时。
+YooAsset 的 UOS 地址、资源目录及运行时按需加载保持现有配置。
+
+文件检查
+小游戏目录含 project.config.json、game.js、game.json、framework、SDK、WASM 与 data-package。
+共 67 个文件，约 16.39 MiB（非上传平台压缩后的统计）。
+WASM 分包：9c21c50f4fb5cd6b.webgl.wasm.code.unityweb.wasm.br，9603108 字节。
+启动数据：665300b4e46084c6.webgl.data.unityweb.bin.br，6019563 字节。
+WASM SHA256：A1105D9CAABB14B8A379BA697068B819AE9BE6ADC4B685481D44A2AB43A9FBB1
+数据 SHA256：4B74A910E55CC14DADDF96AB8D25218FBD177427BEE4FED822FBC9458B930F0F
+
+后续使用
+微信开发者工具导入 D:\UnityProject\竖屏守点导出\minigame。
+将 D:\UnityProject\竖屏守点\Bundles\MiniGame\DefaultPackage\UOCCDN\MiniGame\1.0.0
+中的本次资源文件按原结构上传至 UOS 的 UOCCDN/MiniGame/1.0.0。
+线上更新时先上传 bundle/清单/hash，最后上传 DefaultPackage.version，避免发布中请求不完整资源。
+本轮没有执行云端上传，也没有启动微信开发者工具或手机运行验证。
+
+已知构建警告
+BuildReport 共 4 条 warning：两条 HybridCLR ScriptingAssemblies.json 查找提示，
+两条长时间原生构建期间的 Unity MCP WebSocket 断连提示；最终构建与转换均成功。
+原生编译器另有 HybridCLR InterpreterImage.cpp 返回路径警告和 SDK 未定义符号警告，
+未修改第三方包来屏蔽；实际启动仍需微信运行环境验证。

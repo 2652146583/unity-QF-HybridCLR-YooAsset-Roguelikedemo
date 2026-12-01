@@ -1,0 +1,70 @@
+{
+  "checks": "Image dimensions, transparency, Unity meta YAML, IDs, sprite bounds, nine-slice borders, no mipmaps, no CPU readable copy.",
+  "status": "PASS",
+  "unityEditorImport": "PASS: 6 runtime textures imported in Unity via MCP; sprite counts 6,16,8,1,1,1. See LaunchPanelValidation.json.",
+  "deviceProfiler": "Not executed. Memory values are pixel-data estimates; exclude driver/engine overhead and compression changes.",
+  "runtimeTextureBytes": 1073033.0,
+  "uncompressedRgba32Bytes": 6619136.0,
+  "checked": [
+    {
+      "path": "Assets/Art/Characters/characters.png",
+      "dimensions": [
+        512,
+        384
+      ],
+      "spriteCount": 6,
+      "alpha": true,
+      "status": "PASS"
+    },
+    {
+      "path": "Assets/Art/UI/ui.png",
+      "dimensions": [
+        512,
+        512
+      ],
+      "spriteCount": 16,
+      "alpha": true,
+      "status": "PASS"
+    },
+    {
+      "path": "Assets/Art/VFX/effects.png",
+      "dimensions": [
+        512,
+        256
+      ],
+      "spriteCount": 8,
+      "alpha": true,
+      "status": "PASS"
+    },
+    {
+      "path": "Assets/Art/Environment/battlefield.jpg",
+      "dimensions": [
+        512,
+        912
+      ],
+      "spriteCount": 1,
+      "alpha": false,
+      "status": "PASS"
+    },
+    {
+      "path": "Assets/Art/Loading/loading_background.jpg",
+      "dimensions": [
+        512,
+        912
+      ],
+      "spriteCount": 1,
+      "alpha": false,
+      "status": "PASS"
+    },
+    {
+      "path": "Assets/Art/Loading/title_logo.png",
+      "dimensions": [
+        512,
+        256
+      ],
+      "spriteCount": 1,
+      "alpha": true,
+      "status": "PASS"
+    }
+  ]
+}

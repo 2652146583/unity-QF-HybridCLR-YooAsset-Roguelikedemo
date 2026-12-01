@@ -1,0 +1,73 @@
+纸箱涂鸦堡垒 — 战斗闭环与调参说明
+日期：2026-11-29。本文件更新了前序 UI 阶段中“战斗待接入”的说明。
+
+运行
+打开 Assets/Scenes/Main.scene，Play；加载完成后点击开始。
+90 秒基地仍有生命即胜利，生命归零立即失败。结算可以重开或回主界面，全程单场景。
+炮塔自动选择射程内最靠近基地的敌人，发射追踪蜡笔弹；会计入在途伤害，减少过量集火。
+纸飞机快速近身持续攻击；橡皮坦克缓慢推进，在范围内停止并发射有飞行时间的远程弹。
+“涂鸦冲击”自动选择覆盖敌人数最多的位置，同数量时优先靠近基地的敌群；有伤害、冷却、范围圈与涂鸦爆炸。
+目前敌人使用位移、摆动和挤压动作，没有新增序列帧图集。
+计分：每存活 1 秒 +5，纸飞机击杀 +30，橡皮坦克击杀 +100；胜利额外 +500 + 剩余基地生命/2。
+最高分延用 BestScoreStore，结算时 PlayerPrefs.Save；较低成绩不覆盖记录。
+
+配置入口
+选中 Assets/HotUpdate/Configs/BattleConfig.asset，在 Inspector 展开 Settings。
+RoundSeconds：单局秒数，默认 90。
+BaseHealth：基地生命，默认 1000。
+RandomSeed：0 每局随机，非零可复现刷怪序列，便于调试。
+Plane / Tank：名称、攻击方式 Contact/Ranged、Health、Speed、Damage、AttackInterval、AttackRange、ProjectileSpeed、Score。
+Phases：StartSecond 开始秒数、Interval 刷怪间隔、Batch 每次数量、TankChance 坦克概率。
+默认阶段：0秒 1.25s/只、坦克0%；20秒 .85s/只、20%；50秒 .65s/只、25%；75秒 .48s/只、30%。
+阶段自动排序；第一个阶段覆盖开局，最后一个阶段沿用到结束。达到 MaxEnemies 后丢弃本次刷怪，不积压。
+Turret：Damage 30、FireInterval .44s、Range 11、ProjectileSpeed 15。
+Skill：Damage 150、Cooldown 12s、Radius 3.2逻辑单位。
+HalfWidth / SpawnY：战场宽度与出生高度；画面按安全区使用统一比例映射，技能圈保持圆形。
+MaxEnemies / MaxProjectiles：敌人与弹丸数量上限，默认 64 / 128。
+配置会校验最低值、空阶段和无效浮点数；开局复制快照，当前局不受 Inspector 修改影响，下一局生效。
+配置由 BattleView.prefab 引用，随 YooAsset 的 UI 包作为依赖加载，可随资源包更新。
+
+QFramework 分层与选型
+GameArchitecture 注册 IBattleModel / IBattleSystem。
+BattleModel 保存生命、时间、分数、冷却、敌人/弹丸与运行状态。
+BattleSystem 处理刷怪、移动、炮塔、碰撞伤害、技能与胜负；不依赖 MonoBehaviour、场景对象或 UI。
+StartBattleCommand / CastSkillCommand / PauseBattleCommand / StopBattleCommand 接收 Controller 的操作。
+BattleVisualEvent 驱动表现，BattleEndedEvent 通知 GameRoot 打开结算。
+GameRoot 为 IController，只做帧驱动、生命周期、HUD 同步和面板流程。
+BattleView 为 UIPanel + IController，9 个 QF Bind，由官方 Designer 模板生成；读取 Model 并播放反馈。
+BattleView 位于 QF Bg 层，HUD 位于 Common 层，HUD 的静态 ArenaPreview 在实战关闭。
+继续使用 QF UIManager.OpenUIAsync + YooAssetPanelLoaderPool，UniTask 等待面板加载。
+规则与 UI 分离，便于固定种子模拟与以后替换表现；热更代码仍放在 HotUpdate 程序集。
+DOTween 用于炮口后坐、基地受击和爆炸缩放淡出；敌人摆动由战斗时间驱动。
+选择池化 UGUI 表现以复用现有纸箱图集、QF Canvas 和竖屏布局，不引入物理引擎依赖或新大图。
+
+生命周期、清理与内存
+OnApplicationPause(true) 或非编辑器失焦时暂停，同时冻结 Model 和 Time.timeScale。
+回前台不自动继续，必须按 HUD 的“继续守点”。结算、重开、回菜单均处理时间恢复。
+模拟步长 .02s，每个输入帧最多推进 .25s；暂停时不累计时间，恢复不补算后台秒数或刷怪。
+敌人、弹丸逻辑对象复用；表现层预热对象池，射击/死亡不创建或销毁 GameObject，重开不会叠加实例或事件监听。
+三局测试中 BattleView 的 Transform 数保持 614，使用同一个面板实例。
+战斗只依赖现有 battlefield.jpg、characters.png、effects.png，新增纹理内存为 0。
+截图在 Documentation/Editor 下，不参与 Player 资源；测试程序集也不会进入普通 Player 构建。
+
+验证
+EditMode：11/11 通过。包括 90 秒胜利、归零失败、两类攻击、弹丸击杀、范围伤害/冷却、后台暂停、重开、配置快照、异常配置与数量上限。
+三个固定种子分别连续模拟三局，默认配置使用技能均可获胜。
+PlayMode：1/1 通过。通过真实 StartButton / SkillButton / ResumeButton / RetryButton / HomeButton 连续跑三局：
+1. 默认配置 90.00s 胜利，HP1000，5740分。
+2. 临时配置制造失败，1.22s，HP0，5分，证明配置与失败/重开链路有效。
+3. 恢复默认配置 90.00s 胜利，HP928，5464分。
+PlayMode 使用 8 倍时间加速；后台回调通过 SendMessage 模拟，检查暂停后时间/刷怪/冷却不变，返回前台仍需确认。
+结算分数、最高分、面板实例复用、对象池数量、场景句柄不变均通过断言。
+QA 已恢复测试前最高分（原先没有记录）、Time.timeScale=1 与正式配置；没有把失败测试参数写入资产。
+当前 Console 无编译/运行错误；退出播放时 YooAsset 可出现 DownloadSchedulerOperation aborted 的取消提示。
+截图：Editor/Battle_Combat.png、Battle_Skill.png、Battle_Pause.png、Battle_Victory.png。
+数据报告：BattleValidation.json。测试代码位于 Assets/Tests，可在 Unity Test Runner 重跑。
+
+边界
+本轮完成 Editor 中的战斗实现与验证，未执行微信真机、CDN 更新或 HybridCLR IL2CPP Player 验收。
+出小游戏包前须按现有热更工具流程重新编译 HotUpdate、生成 HybridCLR 的 link/AOT 泛型与补充元数据，再构建 YooAsset 包。
+前序 Generate/AOTGenericReferences.cs 含旧工程记录，不能作为本轮新代码的 Player 构建验证依据。
+
+取舍
+复用现有图集，敌人用程序动作替代额外序列帧；保留时间给战斗闭环、可配置架构和连续多局验证。

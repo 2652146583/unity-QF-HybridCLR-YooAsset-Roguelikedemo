@@ -1,0 +1,6 @@
+{
+  "sourceSnapshot": "Temp/PerformanceBaseline/BattleSystemBeforeIndexing.cs",
+  "sha256": "e48804ab5728c5ff259b7ea6ba565b30cfdea4143c8b1d09092d81de9083a9bd",
+  "baselineType": "CardboardBattle.Performance.BaselineBattleSystem",
+  "changesToBaseline": "Class renamed and interface definition omitted. Complete before-optimization simulation preserved. Compiled only in CardboardPerformance.Editor."
+}

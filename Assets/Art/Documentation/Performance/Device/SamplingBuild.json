@@ -1,0 +1,24 @@
+{
+  "resourceVersion": "20261129.221402",
+  "buildResult": "Succeeded",
+  "buildErrors": 0,
+  "buildWarnings": 2,
+  "development": true,
+  "connectProfiler": true,
+  "deepProfiling": false,
+  "scriptDebugging": false,
+  "webgl2": true,
+  "slimMetadata": false,
+  "baselineNormalizedIdentical": true,
+  "hashes": {
+    "Assets/HotUpdate/Dlls/HotUpdate.dll.bytes": "abd9809a10ebdaae9c8ba5af8af3e9863c72f2a1ad4cb17866d2745e25421565",
+    "Assets/HotUpdate/Scripts/System/BattleSystem.cs": "ccbc382b6b24631c4da17f6b99ded85b1aa907b8bde176fa918b83e6d037ff4a",
+    "Assets/Editor/Performance/BaselineBattleSystem.cs": "0e5b997c6b3fe6ab8f5a9370760e7ca33f18995a8e62466d2e043665a9eb1211",
+    "Assets/HotUpdate/Scripts/Performance/DeviceBaselineBattleSystem.cs": "31a1ec4c3c005d05d3d1a3f6a7c14ebc120abfd33f41d20c73bd65d92427d601",
+    "Assets/HotUpdate/Scripts/Performance/DevicePerformanceSession.cs": "d567c2402fe31ead77a38a9020852b1b42d84a48e7f3a380ff259f3602ba2c1a",
+    "Assets/HotUpdate/Scripts/Performance/DevicePerformancePresets.cs": "e02843693b2cb4f798028b56664d2842e4d40588a9c94ce82028e953963e0064",
+    "Assets/Performance/Configs/Normal.asset": "ba307d0bbea40aa3f4c89c744fc8f50f9a9a0d29fd48d1b03189384609c5edae",
+    "Assets/Performance/Configs/Stress.asset": "555b7c1f9d287d6fcef508668cf4debf2c6de373032f1d614bca6d2818ef8d4f",
+    "Assets/Settings/Build Profiles/New WeChat Profile 1.asset": "6ca9ef1e23fbdf1e604f00314a7ba4d767203766a1441f827f97411d9f2c71d7"
+  }
+}

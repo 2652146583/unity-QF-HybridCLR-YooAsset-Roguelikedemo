@@ -1,0 +1,143 @@
+{
+  "date": "2026-11-29",
+  "revision": "Chinese cardboard stamp and crayon blast",
+  "scope": "Unity only",
+  "demo": "Assets/Scenes/SkillFeedbackDemo.unity",
+  "uiLanguage": "zh-CN",
+  "fontValidation": "Bound static Chinese font; every displayed glyph present; no Latin UI copy",
+  "skillSequence": "Pencil range -> falling cardboard stamp -> crayon shockwave and comic impact",
+  "newTuningParameters": [
+    "SparkColor",
+    "RayCount",
+    "ShockwaveSeconds",
+    "ImpactPunch",
+    "ImpactText",
+    "ImpactFont"
+  ],
+  "normalPeakQuads": 23,
+  "simplePeakQuads": 4,
+  "poolTransforms": 43,
+  "battleTransformsAcrossThreeRounds": 657,
+  "newRuntimeFontAtlas": {
+    "width": 256,
+    "height": 256,
+    "format": "Alpha8",
+    "pixelBytes": 65536
+  },
+  "newDemoFontAtlas": {
+    "width": 512,
+    "height": 512,
+    "format": "Alpha8",
+    "pixelBytes": 262144
+  },
+  "newEffectBitmapTextures": 0,
+  "approxMinutesThisRevision": 30,
+  "approxMinutesTotal": 145,
+  "reports": [
+    {
+      "job_id": "d7c09d3bfa9e4bde96e809541c34e143",
+      "status": "succeeded",
+      "mode": "PlayMode",
+      "started_unix_ms": 1795936230443,
+      "finished_unix_ms": 1795936264694,
+      "last_update_unix_ms": 1795936264694,
+      "progress": {
+        "completed": 2,
+        "total": 2,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": null,
+        "last_finished_test_full_name": "CardboardBattle.PlayTests.SkillFeedbackTests.BothQualitiesRenderPauseAndReuseWithoutMaterialClones",
+        "last_finished_unix_ms": 1795936264604,
+        "stuck_suspected": false,
+        "editor_is_focused": false,
+        "run_in_background": false,
+        "focus_nudge_attempts": null,
+        "focus_nudge_limit": null,
+        "focus_nudge_status": null,
+        "blocked_reason": null,
+        "failures_so_far": [],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": {
+        "mode": "PlayMode",
+        "summary": {
+          "total": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "durationSeconds": 32.627592,
+          "resultState": "Passed"
+        },
+        "results": [
+          {
+            "name": "ThreeRoundsThroughRealButtonsAndBackgroundPause",
+            "fullName": "CardboardBattle.PlayTests.BattleFlowTests.ThreeRoundsThroughRealButtonsAndBackgroundPause",
+            "state": "Passed",
+            "durationSeconds": 24.937307,
+            "message": null,
+            "stackTrace": null,
+            "output": "[Patch] 当前模式：EditorSimulateMode\r\n[Patch] 初始化资源包裹…\r\nYooAssetSettings loaded successfully.\r\nPackage 'DefaultPackage' created file system: 'YooAsset.EditorFileSystem'.\r\n[Patch] 请求资源版本…\r\n[Patch] 资源版本：Simulate\r\n[Patch] 加载资源清单…\r\n[Patch] 当前模式无需下载资源\r\n[HotUpdate] 热更入口已执行，包裹：DefaultPackage，热更程序集：HotUpdate\r\ncurrentUIRoot:UIRoot (QFramework.UIRoot)\r\n[YooAssetPanelLoader] 开始异步加载面板：MainPanel\r\n[YooAssetPanelLoader] 面板预制体加载完成：MainPanel\r\n[GameRoot] MainPanel 已就绪，保持当前场景。\r\n[YooAssetPanelLoader] 开始异步加载面板：BattleView\r\n[YooAssetPanelLoader] 面板预制体加载完成：BattleView\r\n[YooAssetPanelLoader] 开始异步加载面板：GameHUD\r\n[Launcher] MainPanel 已就绪，启动界面完成交接\r\n[YooAssetPanelLoader] 面板预制体加载完成：GameHUD\r\n[GameRoot] GameHUD 已就绪，保持当前场景。\r\n[YooAssetPanelLoader] 开始异步加载面板：GameEndPanel\r\n[YooAssetPanelLoader] 面板预制体加载完成：GameEndPanel\r\n[GameRoot] GameEndPanel 已就绪，保持当前场景。\r\nUI round 1: Won, 90.00s, HP 976, score 6188, pooled transforms 657\r\n[GameRoot] GameHUD 已就绪，保持当前场景。\r\n[GameRoot] GameEndPanel 已就绪，保持当前场景。\r\nUI round 2: Lost, 1.42s, HP 0, score 5, pooled transforms 657\r\n[GameRoot] GameHUD 已就绪，保持当前场景。\r\n[GameRoot] GameEndPanel 已就绪，保持当前场景。\r\nUI round 3: Won, 90.00s, HP 928, score 5834, pooled transforms 657\r\n"
+          },
+          {
+            "name": "BothQualitiesRenderPauseAndReuseWithoutMaterialClones",
+            "fullName": "CardboardBattle.PlayTests.SkillFeedbackTests.BothQualitiesRenderPauseAndReuseWithoutMaterialClones",
+            "state": "Passed",
+            "durationSeconds": 7.6436638,
+            "message": null,
+            "stackTrace": null,
+            "output": "Normal: peak visible quads 23, pooled transforms 43, shared material GraffitiStamp_Normal\r\nSimple: peak visible quads 4, pooled transforms 43, shared material GraffitiStamp_Simple\r\n"
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "6de3d9352e1c4ccf9b740b9075d52c62",
+      "status": "succeeded",
+      "mode": "PlayMode",
+      "started_unix_ms": 1795937082351,
+      "finished_unix_ms": 1795937092120,
+      "last_update_unix_ms": 1795937092120,
+      "progress": {
+        "completed": 1,
+        "total": 1,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": null,
+        "last_finished_test_full_name": "CardboardBattle.PlayTests.SkillFeedbackTests.BothQualitiesRenderPauseAndReuseWithoutMaterialClones",
+        "last_finished_unix_ms": 1795937092087,
+        "stuck_suspected": false,
+        "editor_is_focused": false,
+        "run_in_background": false,
+        "focus_nudge_attempts": null,
+        "focus_nudge_limit": null,
+        "focus_nudge_status": null,
+        "blocked_reason": null,
+        "failures_so_far": [],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": {
+        "mode": "PlayMode",
+        "summary": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "durationSeconds": 8.0718076,
+          "resultState": "Passed"
+        },
+        "results": [
+          {
+            "name": "BothQualitiesRenderPauseAndReuseWithoutMaterialClones",
+            "fullName": "CardboardBattle.PlayTests.SkillFeedbackTests.BothQualitiesRenderPauseAndReuseWithoutMaterialClones",
+            "state": "Passed",
+            "durationSeconds": 8.0226779,
+            "message": null,
+            "stackTrace": null,
+            "output": "Normal: peak visible quads 23, pooled transforms 43, shared material GraffitiStamp_Normal\r\nSimple: peak visible quads 4, pooled transforms 43, shared material GraffitiStamp_Simple\r\n"
+          }
+        ]
+      }
+    }
+  ]
+}

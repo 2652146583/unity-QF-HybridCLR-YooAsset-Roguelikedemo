@@ -1,0 +1,74 @@
+纸箱涂鸦堡垒 — GameHUD
+日期：2026-11-29，使用 Unity MCP 拼装并在编辑器中验证。
+
+入口
+打开 Assets/Scenes/Main.scene，Play，等待真实 EditorSimulateMode 加载结束，点击 MainPanel 的“开始游戏”。
+通过 QF UIManager.OpenUIAsync + YooAssetPanelLoaderPool 异步打开 GameHUD，显示后隐藏 MainPanel。
+全过程仍在同一场景；返回菜单与再次开始只切换面板可见性，复用已有面板。
+当前 TestGameHUD.unity 也已连入相同启动流程，旧 ResKit 测试器对象保持不激活。
+
+内容
+基地血量：数值 + 平滑血条，低血量变色。
+剩余时间：默认 01:30，以分:秒显示。
+得分：默认 0。
+范围技能按钮：点击反馈、冷却遮罩、剩余秒数、冷却/暂停时禁用。
+暂停按钮与模态界面：“继续守点”“返回主界面”。
+背景、基地与炮塔为静态预览，技能图形为 UI 反馈；没有新增角色动画或战斗模拟。
+
+文件
+Assets/HotUpdate/Prefabs/UI/GameHUD.prefab
+Assets/HotUpdate/Scripts/UI/GameHUD/GameHUD.cs
+Assets/HotUpdate/Scripts/UI/GameHUD/GameHUD.Designer.cs
+Assets/HotUpdate/Scripts/Game/GameRoot.cs
+Assets/Editor/MainMenu/GameHUDBuilder.cs
+重建菜单：纸箱堡垒/构建 GameHUD
+
+绑定
+使用 QFramework.Game.GameHUD : UIPanel，保持在 HotUpdate 程序集。
+18 个节点挂 QF Bind，Designer 通过官方 UIPanelDesignerTemplate 生成并写入组件引用。
+SafeArea、Content、ArenaPreview、ArenaBackground、AoeFeedback、
+HealthRail、HealthClip、HealthFill、HealthText、TimeText、PauseButton、
+ScoreText、SkillButton、SkillCooldownMask、SkillStateText、PauseOverlay、ResumeButton、HomeButton。
+
+业务接口
+SetHealth(int health, int maximum, bool immediate = false)
+SetRemainingTime(float seconds)
+SetScore(int score)
+SetSkillCooldown(float remaining, float duration)
+SetPaused(bool paused)
+
+GameHUDData 可传 MaxHealth、RoundSeconds、ShowArenaPreview，以及技能、暂停、继续、返回菜单回调。
+后续战斗世界接入时将 ShowArenaPreview=false，关闭 UI 内的静态战场；HUD 中央随之透明。
+当前时间、得分、血量与冷却均由业务层通过接口提供；视图不自行推进回合、刷怪或计算伤害。
+MainPanel 开始回调已经接入 HUD；GameRoot.StartGameRequested / SkillRequested 保留给战斗模块。
+技能按钮会发出请求并播放预览图形，不会伪造伤害结果或冷却进度。
+
+暂停
+GameRoot 管理暂停时间：暂停保存原 Time.timeScale 并设为 0，继续/返回菜单恢复原值。
+HUD 的 DOTween 反馈使用非缩放时间，按钮在暂停时仍可操作。
+Unity OnApplicationPause(true) / 真机 OnApplicationFocus(false) 会在 HUD 活跃时进入暂停。
+返回前台保持暂停界面，玩家点击“继续守点”后再恢复。
+编辑器自动失焦不触发焦点暂停，避免 Codex/编辑器窗口切换干扰；已通过显式生命周期信号检查确认流程。
+真实微信/抖音 SDK 生命周期和设备表现仍需在目标平台联调。
+
+布局与内存
+1080×1920 设计尺寸，顶部与底部均按安全区定位，支持高瘦屏。
+血条使用完整圆角九宫格 + RectMask2D 裁切，填充宽度保持 500，不随血量缩放形状。
+暂停卡使用牛皮纸面板；大号按钮完整保护圆角，避免拉长端部。
+背景、UI、角色、特效全部复用既有小图集；没有新增大图。
+新增一张 512×512 静态 HUDBody 字体图集，源 TTF 未进入 HUD 依赖。
+正式 PNG/JPG 的原始像素内存估算仍见 AssetManifest.json；字体、引擎及驱动开销单独计算。
+
+验证
+18 个 Bind 引用全部有效。
+Main.scene / TestGameHUD.unity 的开始 -> HUD 流程通过，场景数始终为 1。
+数据测试：650/1000、01:13、240 分、8s 冷却；血条裁切比例 0.65，填充宽度仍为 500，技能按钮禁用。
+暂停后 Time.timeScale=0；继续和返回菜单后恢复为 1。
+技能请求到达 GameRoot，计数变为 1。
+后台暂停信号生效；前台信号不会自行继续，确认按钮恢复。
+返回菜单再开始复用同一个 HUD，实例数量为 1，没有重复面板。
+540×960、540×1200 两种竖屏实际播放检查与截图完成，运行阶段 Console 无 Error / Warning。
+详情见 GameHUDValidation.json；实际截图位于 Documentation/Editor/GameHUD_Unity_*.png。
+
+范围与后续
+本轮范围是 HUD 及其面板流转，战斗规则、刷怪、伤害后续接入；结算 UI 和最高分保存现已完成，见 GameEndPanel_Integration.txt。

@@ -1,0 +1,168 @@
+{
+  "date": "2026-11-29",
+  "status": "PASS",
+  "qfBindings": {
+    "binds": [
+      {
+        "name": "SafeArea",
+        "type": "UnityEngine.RectTransform",
+        "assigned": true
+      },
+      {
+        "name": "Content",
+        "type": "UnityEngine.CanvasGroup",
+        "assigned": true
+      },
+      {
+        "name": "ArenaPreview",
+        "type": "UnityEngine.RectTransform",
+        "assigned": true
+      },
+      {
+        "name": "ArenaBackground",
+        "type": "UnityEngine.UI.Image",
+        "assigned": true
+      },
+      {
+        "name": "AoeFeedback",
+        "type": "UnityEngine.UI.Image",
+        "assigned": true
+      },
+      {
+        "name": "HealthRail",
+        "type": "UnityEngine.RectTransform",
+        "assigned": true
+      },
+      {
+        "name": "HealthClip",
+        "type": "UnityEngine.RectTransform",
+        "assigned": true
+      },
+      {
+        "name": "HealthFill",
+        "type": "UnityEngine.UI.Image",
+        "assigned": true
+      },
+      {
+        "name": "HealthText",
+        "type": "TMPro.TextMeshProUGUI",
+        "assigned": true
+      },
+      {
+        "name": "TimeText",
+        "type": "TMPro.TextMeshProUGUI",
+        "assigned": true
+      },
+      {
+        "name": "PauseButton",
+        "type": "UnityEngine.UI.Button",
+        "assigned": true
+      },
+      {
+        "name": "ScoreText",
+        "type": "TMPro.TextMeshProUGUI",
+        "assigned": true
+      },
+      {
+        "name": "SkillButton",
+        "type": "UnityEngine.UI.Button",
+        "assigned": true
+      },
+      {
+        "name": "SkillCooldownMask",
+        "type": "UnityEngine.UI.Image",
+        "assigned": true
+      },
+      {
+        "name": "SkillStateText",
+        "type": "TMPro.TextMeshProUGUI",
+        "assigned": true
+      },
+      {
+        "name": "PauseOverlay",
+        "type": "UnityEngine.RectTransform",
+        "assigned": true
+      },
+      {
+        "name": "ResumeButton",
+        "type": "UnityEngine.UI.Button",
+        "assigned": true
+      },
+      {
+        "name": "HomeButton",
+        "type": "UnityEngine.UI.Button",
+        "assigned": true
+      }
+    ],
+    "buttons": 4,
+    "scene": "Assets/Scenes/TestUIPanels/TestGameHUD.unity"
+  },
+  "canonicalEntry": {
+    "scene": "Assets/Scenes/Main.scene",
+    "scenes": 1,
+    "mainHidden": true,
+    "hud": true,
+    "screen": [
+      540,
+      960
+    ],
+    "id": -43154
+  },
+  "dataDisplay": {
+    "health": "650/1000",
+    "time": "01:13",
+    "score": "240",
+    "skill": "8s",
+    "skillDisabled": true,
+    "healthRatio": 0.65,
+    "fillWidth": 500,
+    "railWidth": 500
+  },
+  "pause": {
+    "timeScale": 0,
+    "paused": true,
+    "overlay": true
+  },
+  "resumeAndSkill": {
+    "timeScale": 1,
+    "overlayHidden": true,
+    "skillRequests": 1
+  },
+  "returnToMenu": {
+    "timeScale": 1,
+    "hudHidden": true,
+    "mainShown": true,
+    "scene": "Assets/Scenes/TestUIPanels/TestGameHUD.unity",
+    "scenes": 1
+  },
+  "lifecycle": {
+    "backgroundPaused": true,
+    "returnRequiresConfirmation": true,
+    "resumed": true,
+    "timeScale": 1
+  },
+  "reuse": {
+    "sameHud": true,
+    "visible": true,
+    "mainHidden": true,
+    "hudCount": 1,
+    "scenes": 1,
+    "timeScale": 1
+  },
+  "resolutions": [
+    [
+      540,
+      960
+    ],
+    [
+      540,
+      1200
+    ]
+  ],
+  "runtimeErrors": 0,
+  "runtimeWarnings": 0,
+  "limits": [
+    "HUD data and UI integration only. No automatic countdown, combat simulation, damage or result logic.",
+    "Lifecycle checked with explicit Unity callback signals; mini-game SDK and device testing pending."
+  ]
+}

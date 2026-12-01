@@ -1,0 +1,55 @@
+QFramework 属性监听与对象池接入（2026-11-29）
+
+Model
+BattleModel：Health、Score、RemainingSeconds 使用 BindableProperty<int>。
+RunProgressModel：Level、Experience、RequiredExperience 使用 BindableProperty<int>。
+GameAudioModel：MusicEnabled、SoundEnabled 使用 BindableProperty<bool>。
+对应 IModel 接口只暴露 IReadonlyBindableProperty<T>；调用方通过 .Value 读取，
+通过 Register / RegisterWithInitValue 监听，数值写入仍由 System 完成。
+
+TotalExperience 等无显示订阅需求的统计值、敌人位置、弹丸运动与连续技能计时
+继续使用普通数据；RemainingSeconds 是连续时间的整秒显示投影，不广播每个浮点步。
+
+HUD 与主界面
+GameRoot 在每局开始时建立六个 HUD 属性监听，移除原先的生命、分数、等级、经验轮询比较。
+回调只标记变化区域，在当前帧规则完成后合并刷新，防止同一固定步内先扣经验再升级
+导致界面读取中间状态。开局/结算等流程主动同步一次完整快照，技能遮罩保持连续显示。
+结束、回主界面、加载异常或根控制器销毁时注销监听；重开先清理再注册。
+MainPanel 显示时用 RegisterWithInitValue 读取音频偏好并监听变化，隐藏/销毁时注销。
+按钮只切换 System 中的偏好，标签及 AudioKit 播放器由属性变化自动同步。
+未修改第三方 QF、QF Bind Designer 或存档键。
+
+示例：
+  var model = this.GetModel<IBattleModel>();
+  IUnRegister handle = model.Health.RegisterWithInitValue(hp => { /* 更新生命显示 */ });
+  // 缓存面板隐藏或控制器销毁时：
+  handle.UnRegister();
+  handle = null;
+正式 HUD 先标记脏区域再统一刷新，不在模拟中途直接读取多字段组合。
+
+敌人和子弹
+BattleSystem 原本通过 Stack 复用逻辑对象，现统一为 QF SimpleObjectPool<T>。
+每个战斗系统独立拥有池，不使用全局单例，避免多测试架构互相占用或清空。
+预热 100 个 EnemyState 和 256 个 ProjectileState；它们对应配置校验允许的硬上限。
+Allocate 获取，Recycle 归还；重开复用已有对象，架构释放时 Clear。
+EnemyState.ResetForPool：清空编号、位置、生命、速度、攻击计时和 Definition 引用。
+ProjectileState.ResetForPool：清空敌我标记、目标、伤害、速度、寿命与溅射参数。
+敌人仅成功从活动列表移除后回收；弹丸所有结束路径走统一 RemoveBullet；重复 Stop 不重复入池。
+SimpleObjectPool 本身不防止重复回收，单线程 System 的活动列表是所有权边界。
+BattleView 的 UI 图像仍使用预热槽位复用，射击与死亡不会逐个 Instantiate/Destroy。
+
+代价
+预热使 356 个状态对象常驻，用少量额外托管内存避免战斗中首次达到上限时的 new。
+接入 QF 池是实现统一与状态重置，不能单凭更换池名宣称帧率提升。
+
+性能项
+另优化了 SelectTarget 和 FindEnemy 的线性重复查询，维护敌人 ID 与在途伤害索引。
+该项与池替换分开评估：对比基线同样已经使用 QF 池与属性绑定，仅没有查询索引。
+原始记录、限制及两档入口见 Performance/README.txt；一页说明在工程 output/pdf。
+
+核验
+39 项 EditMode：原规则回归、属性等值不通知、注销、倒计时暂停、成长阈值通知、
+100/256 满载对象跨三局复用与回收重置、索引与活动对象一致性。
+PlayMode 最终结果另存 ModelBindingsAndPoolsValidation.json。
+正式 BattleConfig.asset、既有 Designer 与 .meta 校验保持不变。
+

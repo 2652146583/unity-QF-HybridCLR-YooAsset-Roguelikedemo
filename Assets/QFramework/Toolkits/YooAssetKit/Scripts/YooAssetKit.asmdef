@@ -1,0 +1,20 @@
+{
+    "name": "YooAssetKit",
+    "rootNamespace": "QFramework",
+    "references": [
+        "QFramework",
+        "QFramework.CoreKit",
+        "UIKit",
+        "YooAsset",
+        "UniTask"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

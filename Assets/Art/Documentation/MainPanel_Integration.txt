@@ -1,0 +1,48 @@
+纸箱涂鸦堡垒 — MainPanel 与加载完成后的交接
+日期：2026-11-29，使用 Unity MCP 完成拼装和实际运行检查。
+
+入口与运行
+打开 Assets/Scenes/Main.scene 并 Play：
+GameLauncher -> YooAsset 编辑器模拟初始化/版本/清单 -> HybridCLR 编辑器程序集入口 -> GameRoot -> UIKit 异步打开 MainPanel -> 关闭 LaunchPanel 和启动器。
+全过程不调用运行时场景加载 API；主界面挂到已有 QFramework UIRoot/Common，加载页位于 UIRoot/Bg。
+MainPanel 就绪后等待一帧再撤加载页，避免交接空白。
+Assets/Scenes/TestUIPanels/TestMainPanel.unity 也已连上相同流程，原 ResKit 测试器对象已设为不激活。
+两个入口的 LaunchPanel 实例均关闭编辑器假进度；现在运行的是实际 EditorSimulateMode 流程。
+
+MainPanel
+预制体：Assets/HotUpdate/Prefabs/UI/MainPanel.prefab
+代码：Assets/HotUpdate/Scripts/UI/MainPanel/MainPanel.cs
+命名空间沿用用户通过 QF 生成的 QFramework.Game，程序集仍为 HotUpdate。
+只包含一个可交互按钮“开始游戏”，其余为标题、插画与规则/操作提示。
+QF Bind 实际标记并绑定 Background、SafeArea、Content、TitleLogo、StartButton，共 5 个组件。
+Designer 由 QFramework 的 UIPanelDesignerTemplate 与 BindSearchHelper 生成。
+UI 参考尺寸 1080×1920，安全区适配；底部按钮单独定位，圆角按完整九宫格保护区等比缩放。
+复用现有加载插画、标题与 UI 图集，没有新增大图；补充 MainBody 静态中文字体，图集 512×512，源 TTF 不进入面板依赖。
+DOTween 提供轻微标题浮动和开始按钮点击反馈。
+
+开始按钮
+MainPanelData.StartRequested -> GameRoot.OnStartRequested -> GameRoot.StartGameRequested。
+开始按钮已接入 GameRoot，异步打开 GameHUD 后隐藏 MainPanel；战斗模拟尚未接入。
+GameRoot.StartRequestCount 用于确认事件实际到达；后续战斗模块订阅 StartGameRequested 即可接入。
+返回菜单时隐藏 HUD 并显示 MainPanel，再开始会复用 HUD。详见 GameHUD_Integration.txt。
+
+加载与资源
+GameArchitecture 继续注入 YooAssetPanelLoaderPool。
+GameRoot 用 UniTaskCompletionSource 将 UIKit 异步回调接入 UniTask，保留取消处理。
+GameLauncher 通过 UIKit.GetPanel("MainPanel") 判断已加载面板，避免仅凭同名场景对象误判。
+新增 BundleCollectorSetting.asset 中 DefaultPackage/UI 收集规则：Assets/HotUpdate/Prefabs/UI，AddressByFileName，boot;ui 标签。
+美术以面板依赖进入资源包，没有增加 Art 根目录收集器。
+YooAsset、HybridCLR、QFramework、UniTask、DOTween 的包与框架源码保持现有配置。
+
+检查结果
+Main.scene：加载完成后 MainPanel 可见，LaunchPanel 和 GameLauncher 已销毁，场景路径始终是 Main.scene，场景数量始终 1。
+TestMainPanel.unity：相同交接流程通过，场景数量始终 1。
+面板只有 1 个 Button，5 个 QF Bind 引用有效。
+点击按钮后 StartRequestCount 从 0 变为 1。
+实际使用的加载器为 QFramework.YooAssetPanelLoaderPool。
+540×960、540×1200 两种竖屏尺寸已在播放模式检查；截图位于 Documentation/Editor/MainPanel_Unity_*.png。
+运行阶段 Console 无 Error / Warning；停止编辑器播放后 YooAsset 提示 DownloadSchedulerOperation 已取消，记录 1 条退出阶段 Warning，无 Error。
+未执行真实 CDN、Player HybridCLR 构建或小游戏真机显存测试。
+
+重建
+菜单“纸箱堡垒/构建主界面并连接加载流程”可以重新拼装并绑定当前场景和 Main.scene。

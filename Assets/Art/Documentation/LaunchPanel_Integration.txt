@@ -1,0 +1,62 @@
+纸箱涂鸦堡垒 — LaunchPanel 拼装与绑定
+2026-11-29，使用 Unity MCP 在实际编辑器中完成。
+
+查看方式
+打开 Assets/Scenes/Main.scene 并点击 Play；现在已连接真实 EditorSimulateMode 加载与主界面打开流程。
+加载完成后在同一场景内打开 MainPanel，确认就绪后关闭加载页；不再使用假进度演示。
+Main.scene 与 TestMainPanel.unity 中的加载页实例，以及 LaunchPanel.prefab，预览开关均关闭。
+完整说明见 MainPanel_Integration.txt。
+
+QFramework Bind
+LaunchPanel 继承 QFramework.ViewController，处于 AOT Launcher 程序集。
+下列节点实际挂有 QFramework.Bind，绑定类型已明确选择：
+Background -> UnityEngine.UI.Image
+Content -> UnityEngine.CanvasGroup
+TitleLogo -> UnityEngine.RectTransform
+StatusText -> TMPro.TextMeshProUGUI
+BarFill -> UnityEngine.UI.Image
+ProgressInterior -> UnityEngine.RectTransform
+ProgressClip -> UnityEngine.RectTransform
+Ember -> UnityEngine.CanvasGroup
+PercentText -> TMPro.TextMeshProUGUI
+DetailText -> TMPro.TextMeshProUGUI
+RetryButton -> UnityEngine.UI.Button
+
+Assets/Launcher/Scripts/LaunchPanel.Designer.cs 由 QFramework 的 BindSearchHelper 与 ViewControllerDesignerCodeTemplate 生成。
+拼装工具把相应组件对象写入 Designer 字段；运行时不按字符串搜索这些控件。
+可用菜单“纸箱堡垒/构建竖屏加载面板”重新拼装。
+已有节点重绑可选择根节点后使用“纸箱堡垒/重新生成 LaunchPanel QF 绑定”。
+常规新增 Bind 节点也可使用 QFramework ViewController Inspector 的代码生成功能。
+拼装工具只重建 LaunchPanel，保留其他场景对象；若当前场景存在 GameLauncher，会重新连接其 _panel 字段。
+
+技术边界
+QFramework：UIRoot 分层与 ViewController/Bind。
+HybridCLR + YooAsset：保留现有启动与热更链路。
+UniTask：预览阶段、取消、启动流程与等待主界面交接。
+DOTween：进度平滑、标题轻微浮动、内容淡入、进度星星呼吸；使用非缩放时间，禁用面板时停止 Tween。
+启动面板必须在 YooAsset 初始化前可见，因此本面板随 AOT 场景/预制体提供，不依赖尚未初始化的 UIKit 异步资源加载。
+GameLauncher 已订阅并解除订阅 RetryRequested，按钮和 R 键统一进入 Retry。
+交接超时也会进入可重试状态；取消令牌在重试或销毁时释放。
+LaunchConfig 的背景定位改为 loading_background；地址不在清单中时保留预制体内置的竖屏背景。
+本轮未执行真实 CDN 下载、HybridCLR Player 构建或小游戏发布，相关后续流程仍需结合正式游戏入口验收。
+
+布局与资源
+Canvas 参考尺寸 1080×1920；背景 Cover，标题与加载区在安全区内定位。
+高瘦屏会裁切背景两侧插画，标题、状态和交互组件保持独立。
+底框和填充使用 Sliced 保护完整圆角；ProgressClip 的 RectMask2D 按进度裁切，填充尺寸始终保持 780×40。
+重试按钮使用图集九宫格；状态、百分比、提示均为独立 TMP 文本。
+新增 CardboardBody 静态中文字体，512×512 图集，91 个字符；已有字体源文件不进入本面板依赖。
+素材依赖仅含加载背景、标题、UI 图集和 CardboardBody 字体，没有旧横屏背景或字体源 TTF。
+没有更换插件、包或程序集结构；没有改动 QFramework、UniTask、DOTween、YooAsset、HybridCLR 源码。
+
+实际检查
+脚本编译通过，最终 Console 0 Error / 0 Warning。
+11 个 Bind 标记与 Designer 字段全部指向正确的组件。
+Unity 实际导入正式美术 6 张贴图，Sprite 数量为 6+16+8+1+1+1=33。
+540×960、540×1200 两种分辨率均在播放模式检查并截图。
+失败状态显示提示与重试按钮；按钮回调能重启演示，EventSystem 和 Graphic Raycast 正常。
+Time.timeScale=0 时，DOTween 从 0 到 0.65 正常完成；DisplayedProgress、裁切比例和百分比分别为 0.65、0.65、65%，填充宽度固定 780。
+安全区代码已实现；尚未在带刘海/系统手势区的小游戏真机上测试。
+详见 LaunchPanelValidation.json；实际 Unity 截图在 Documentation/Editor/LaunchPanel_Unity_*.png。
+
+进度条变形修正：九宫格边界改为底框(24,10,24,10)、填充(18,12,18,12)，圆角等比缩放；0/50/100% 已实测。

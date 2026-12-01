@@ -1,0 +1,452 @@
+{
+  "sprites": 33.0,
+  "renderer": "System.Drawing: mechanical resize, packing and format conversion only",
+  "rgba32Bytes": 6619136.0,
+  "generatedAt": "2026-11-29T12:49:14.1201055+08:00",
+  "fileBytes": 1073033.0,
+  "assets": [
+    {
+      "alpha": true,
+      "path": "Assets/Art/Characters/characters.png",
+      "sprites": [
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 256,
+          "name": "base_intact",
+          "yTop": 0,
+          "border": null,
+          "x": 0,
+          "height": 256
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 256,
+          "name": "base_damaged",
+          "yTop": 0,
+          "border": null,
+          "x": 256,
+          "height": 256
+        },
+        {
+          "pivot": [
+            0.5,
+            0.35
+          ],
+          "width": 128,
+          "name": "turret_head",
+          "yTop": 256,
+          "border": null,
+          "x": 0,
+          "height": 128
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 128,
+          "name": "turret_mount",
+          "yTop": 256,
+          "border": null,
+          "x": 128,
+          "height": 128
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 128,
+          "name": "enemy_paper_plane",
+          "yTop": 256,
+          "border": null,
+          "x": 256,
+          "height": 128
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 128,
+          "name": "enemy_eraser_tank",
+          "yTop": 256,
+          "border": null,
+          "x": 384,
+          "height": 128
+        }
+      ],
+      "spriteCount": 6,
+      "fileBytes": 247622,
+      "rgba32Bytes": 786432,
+      "height": 384,
+      "width": 512
+    },
+    {
+      "alpha": true,
+      "path": "Assets/Art/UI/ui.png",
+      "sprites": [
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 121,
+          "name": "button_primary",
+          "yTop": 46,
+          "border": [
+            28,
+            14,
+            28,
+            14
+          ],
+          "x": 4,
+          "height": 52
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 120,
+          "name": "button_secondary",
+          "yTop": 47,
+          "border": [
+            28,
+            14,
+            28,
+            14
+          ],
+          "x": 132,
+          "height": 51
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 111,
+          "name": "panel_kraft",
+          "yTop": 14,
+          "border": 12,
+          "x": 264,
+          "height": 109
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 112,
+          "name": "panel_paper",
+          "yTop": 15,
+          "border": 12,
+          "x": 392,
+          "height": 108
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 107,
+          "name": "icon_health",
+          "yTop": 153,
+          "border": 0,
+          "x": 10,
+          "height": 98
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 97,
+          "name": "icon_timer",
+          "yTop": 144,
+          "border": 0,
+          "x": 143,
+          "height": 112
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 108,
+          "name": "icon_pause",
+          "yTop": 151,
+          "border": 0,
+          "x": 264,
+          "height": 103
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 112,
+          "name": "icon_restart",
+          "yTop": 148,
+          "border": 0,
+          "x": 390,
+          "height": 108
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 121,
+          "name": "button_skill",
+          "yTop": 267,
+          "border": 0,
+          "x": 3,
+          "height": 117
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 117,
+          "name": "icon_trophy",
+          "yTop": 273,
+          "border": 0,
+          "x": 134,
+          "height": 111
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 117,
+          "name": "icon_defeat",
+          "yTop": 277,
+          "border": 0,
+          "x": 260,
+          "height": 104
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 114,
+          "name": "icon_star",
+          "yTop": 275,
+          "border": 0,
+          "x": 391,
+          "height": 106
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 120,
+          "name": "progress_track",
+          "yTop": 431,
+          "border": [
+            24,
+            10,
+            24,
+            10
+          ],
+          "x": 4,
+          "height": 45
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 113,
+          "name": "progress_fill",
+          "yTop": 437,
+          "border": [
+            18,
+            12,
+            18,
+            12
+          ],
+          "x": 136,
+          "height": 33
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 94,
+          "name": "icon_flag",
+          "yTop": 398,
+          "border": 0,
+          "x": 273,
+          "height": 108
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 112,
+          "name": "icon_sound",
+          "yTop": 406,
+          "border": 0,
+          "x": 391,
+          "height": 99
+        }
+      ],
+      "spriteCount": 16,
+      "fileBytes": 321349,
+      "rgba32Bytes": 1048576,
+      "height": 512,
+      "width": 512
+    },
+    {
+      "alpha": true,
+      "path": "Assets/Art/VFX/effects.png",
+      "sprites": [
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 128,
+          "name": "projectile_crayon",
+          "yTop": 0,
+          "border": 0,
+          "x": 0,
+          "height": 128
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 128,
+          "name": "muzzle_flash",
+          "yTop": 0,
+          "border": 0,
+          "x": 128,
+          "height": 128
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 128,
+          "name": "hit_spark",
+          "yTop": 0,
+          "border": 0,
+          "x": 256,
+          "height": 128
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 128,
+          "name": "aoe_paint_splat",
+          "yTop": 0,
+          "border": 0,
+          "x": 384,
+          "height": 128
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 128,
+          "name": "aoe_radius_ring",
+          "yTop": 128,
+          "border": 0,
+          "x": 0,
+          "height": 128
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 128,
+          "name": "move_dust",
+          "yTop": 128,
+          "border": 0,
+          "x": 128,
+          "height": 128
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 128,
+          "name": "win_confetti",
+          "yTop": 128,
+          "border": 0,
+          "x": 256,
+          "height": 128
+        },
+        {
+          "pivot": [
+            0.5,
+            0.5
+          ],
+          "width": 128,
+          "name": "explosion_paper",
+          "yTop": 128,
+          "border": 0,
+          "x": 384,
+          "height": 128
+        }
+      ],
+      "spriteCount": 8,
+      "fileBytes": 114890,
+      "rgba32Bytes": 524288,
+      "height": 256,
+      "width": 512
+    },
+    {
+      "alpha": false,
+      "path": "Assets/Art/Environment/battlefield.jpg",
+      "sprites": [],
+      "spriteCount": 1,
+      "fileBytes": 86423,
+      "rgba32Bytes": 1867776,
+      "height": 912,
+      "width": 512
+    },
+    {
+      "alpha": false,
+      "path": "Assets/Art/Loading/loading_background.jpg",
+      "sprites": [],
+      "spriteCount": 1,
+      "fileBytes": 110687,
+      "rgba32Bytes": 1867776,
+      "height": 912,
+      "width": 512
+    },
+    {
+      "alpha": true,
+      "path": "Assets/Art/Loading/title_logo.png",
+      "sprites": [],
+      "spriteCount": 1,
+      "fileBytes": 192062,
+      "rgba32Bytes": 524288,
+      "height": 256,
+      "width": 512
+    }
+  ]
+}

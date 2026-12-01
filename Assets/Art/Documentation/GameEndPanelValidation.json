@@ -1,0 +1,166 @@
+{
+  "date": "2026-11-29",
+  "status": "PASS",
+  "bindings": {
+    "fields": [
+      {
+        "name": "Backdrop",
+        "type": "UnityEngine.UI.Image",
+        "assigned": true
+      },
+      {
+        "name": "SafeArea",
+        "type": "UnityEngine.RectTransform",
+        "assigned": true
+      },
+      {
+        "name": "Content",
+        "type": "UnityEngine.CanvasGroup",
+        "assigned": true
+      },
+      {
+        "name": "ResultCard",
+        "type": "UnityEngine.RectTransform",
+        "assigned": true
+      },
+      {
+        "name": "TitleText",
+        "type": "TMPro.TextMeshProUGUI",
+        "assigned": true
+      },
+      {
+        "name": "ResultIcon",
+        "type": "UnityEngine.UI.Image",
+        "assigned": true
+      },
+      {
+        "name": "SubtitleText",
+        "type": "TMPro.TextMeshProUGUI",
+        "assigned": true
+      },
+      {
+        "name": "ScoreText",
+        "type": "TMPro.TextMeshProUGUI",
+        "assigned": true
+      },
+      {
+        "name": "NewRecord",
+        "type": "UnityEngine.RectTransform",
+        "assigned": true
+      },
+      {
+        "name": "BestScoreText",
+        "type": "TMPro.TextMeshProUGUI",
+        "assigned": true
+      },
+      {
+        "name": "SurvivedText",
+        "type": "TMPro.TextMeshProUGUI",
+        "assigned": true
+      },
+      {
+        "name": "RetryButton",
+        "type": "UnityEngine.UI.Button",
+        "assigned": true
+      },
+      {
+        "name": "RetryLabel",
+        "type": "TMPro.TextMeshProUGUI",
+        "assigned": true
+      },
+      {
+        "name": "HomeButton",
+        "type": "UnityEngine.UI.Button",
+        "assigned": true
+      }
+    ],
+    "buttons": 2
+  },
+  "requestGuard": {
+    "accepted": true,
+    "duplicateAccepted": false,
+    "timeScale": 0
+  },
+  "victory": {
+    "title": "守点成功",
+    "score": "1,200",
+    "best": "最高分 1,200",
+    "newRecord": true,
+    "saved": 1200,
+    "hudHidden": true,
+    "scene": "Assets/Scenes/TestUIPanels/TestGameEndPanel.unity",
+    "scenes": 1,
+    "timeScale": 0
+  },
+  "restart": {
+    "hud": true,
+    "resultHidden": true,
+    "timeScale": 1,
+    "hp": "1000/1000",
+    "starts": 2,
+    "inputRestored": true
+  },
+  "defeat": {
+    "title": "基地失守",
+    "score": "480",
+    "best": "最高分 1,200",
+    "newRecord": false,
+    "retryLabel": "重新开始",
+    "saved": 1200
+  },
+  "home": {
+    "main": true,
+    "hudHidden": true,
+    "resultHidden": true,
+    "timeScale": 1,
+    "scenes": 1
+  },
+  "thirdRound": {
+    "accepted": true,
+    "starts": 3,
+    "saved": 1800
+  },
+  "reuse": {
+    "instances": 1,
+    "title": "守点成功",
+    "record": true
+  },
+  "previewIsolation": {
+    "saved": 1800,
+    "previewDoesNotSave": true
+  },
+  "persistAfterStop": {
+    "savedAcrossPlayStop": 1800,
+    "playing": false
+  },
+  "persistAcrossNewPlayAndRestore": {
+    "savedAcrossNewPlay": 1800,
+    "restoredHasKey": false,
+    "restoredValue": 0
+  },
+  "canonical": {
+    "result": {
+      "scene": "Assets/Scenes/Main.scene",
+      "scenes": 1,
+      "resultVisible": true,
+      "savedKeyUntouched": true
+    },
+    "returnedToMain": true,
+    "timeScale": 1
+  },
+  "checkedResolutions": [
+    [
+      540,
+      960
+    ],
+    [
+      540,
+      1200
+    ]
+  ],
+  "runtimeErrors": 0,
+  "runtimeWarnings": 0,
+  "editorStopMessage": "Async operation 'DownloadSchedulerOperation' has been aborted.",
+  "scope": "Result presentation, persistence and UI flow only. Battle simulation must call GameRoot.EndGame.",
+  "realMiniGameDeviceTest": false
+}

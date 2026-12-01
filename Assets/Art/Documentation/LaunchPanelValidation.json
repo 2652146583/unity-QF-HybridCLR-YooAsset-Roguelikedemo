@@ -1,0 +1,132 @@
+{
+  "date": "2026-11-29",
+  "tool": "Unity MCP",
+  "status": "PASS",
+  "bindingValidation": {
+    "bindings": [
+      {
+        "name": "Background",
+        "type": "UnityEngine.UI.Image",
+        "assigned": true
+      },
+      {
+        "name": "Content",
+        "type": "UnityEngine.CanvasGroup",
+        "assigned": true
+      },
+      {
+        "name": "TitleLogo",
+        "type": "UnityEngine.RectTransform",
+        "assigned": true
+      },
+      {
+        "name": "StatusText",
+        "type": "TMPro.TextMeshProUGUI",
+        "assigned": true
+      },
+      {
+        "name": "BarFill",
+        "type": "UnityEngine.UI.Image",
+        "assigned": true
+      },
+      {
+        "name": "Ember",
+        "type": "UnityEngine.CanvasGroup",
+        "assigned": true
+      },
+      {
+        "name": "PercentText",
+        "type": "TMPro.TextMeshProUGUI",
+        "assigned": true
+      },
+      {
+        "name": "DetailText",
+        "type": "TMPro.TextMeshProUGUI",
+        "assigned": true
+      },
+      {
+        "name": "RetryButton",
+        "type": "UnityEngine.UI.Button",
+        "assigned": true
+      },
+      {
+        "name": "ProgressInterior",
+        "type": "UnityEngine.RectTransform",
+        "assigned": true
+      },
+      {
+        "name": "ProgressClip",
+        "type": "UnityEngine.RectTransform",
+        "assigned": true
+      }
+    ],
+    "prefabPreview": false,
+    "scenePreview": false,
+    "progress": 0.65,
+    "percent": "65%",
+    "dependencies": [
+      "Assets/Art/Loading/loading_background.jpg",
+      "Assets/Art/UI/ui.png",
+      "Assets/Art/Loading/title_logo.png",
+      "Assets/Launcher/Fonts/CardboardBody.asset"
+    ],
+    "imports": [
+      {
+        "path": "Assets/Art/Characters/characters.png",
+        "sprites": 6
+      },
+      {
+        "path": "Assets/Art/UI/ui.png",
+        "sprites": 16
+      },
+      {
+        "path": "Assets/Art/VFX/effects.png",
+        "sprites": 8
+      },
+      {
+        "path": "Assets/Art/Environment/battlefield.jpg",
+        "sprites": 1
+      },
+      {
+        "path": "Assets/Art/Loading/loading_background.jpg",
+        "sprites": 1
+      },
+      {
+        "path": "Assets/Art/Loading/title_logo.png",
+        "sprites": 1
+      }
+    ],
+    "fontStatic": "Static",
+    "fontSourceStripped": true,
+    "clipRatio": 0.65
+  },
+  "playModeChecks": {
+    "resolutions": [
+      [
+        540,
+        960
+      ],
+      [
+        540,
+        1200
+      ]
+    ],
+    "errorMessageAndRetryVisibility": true,
+    "retryButtonRestartsEditorPreview": true,
+    "eventSystemAndRaycastTarget": true,
+    "unscaledDOTween": {
+      "timeScale": 0,
+      "target": 0.65,
+      "actualProgress": 0.65,
+      "clipRatio": 0.65,
+      "fixedFillWidth": 780,
+      "actualPercent": "65%"
+    },
+    "consoleErrors": 0,
+    "consoleWarnings": 0
+  },
+  "limitations": [
+    "CDN download, HybridCLR player build and mini-game device profiling were not run.",
+    "Main.scene now uses real EditorSimulateMode and opens MainPanel without switching scenes. See MainPanelValidation.json."
+  ]
+}

@@ -1,0 +1,221 @@
+{
+  "date": "2026-11-29",
+  "project": "纸箱涂鸦堡垒",
+  "config": "Assets/HotUpdate/Configs/BattleConfig.asset",
+  "qfBind": {
+    "count": 9,
+    "missingReferences": []
+  },
+  "newTextureMemoryBytes": 0,
+  "playModeRounds": [
+    {
+      "result": "Won",
+      "seconds": 90,
+      "hp": 1000,
+      "score": 5740
+    },
+    {
+      "result": "Lost",
+      "seconds": 1.22,
+      "hp": 0,
+      "score": 5,
+      "temporaryFailureConfig": true
+    },
+    {
+      "result": "Won",
+      "seconds": 90,
+      "hp": 928,
+      "score": 5464
+    }
+  ],
+  "pooledTransformsEachRound": 614,
+  "preferencesRestored": true,
+  "productionConfigRestored": true,
+  "timeScaleAfterQA": 1,
+  "buildOrDeviceValidation": false,
+  "approxMinutesThisTurn": 20,
+  "approxMinutesTotal": 95,
+  "testReports": [
+    {
+      "job_id": "a1604ce50a704b688b505c18522d18d3",
+      "status": "succeeded",
+      "mode": "EditMode",
+      "started_unix_ms": 1795933971629,
+      "finished_unix_ms": 1795933975059,
+      "last_update_unix_ms": 1795933975059,
+      "progress": {
+        "completed": 11,
+        "total": 11,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": null,
+        "last_finished_test_full_name": "CardboardBattle.Tests.BattleTests.TurretProjectilesActuallyKillAndAwardPoints",
+        "last_finished_unix_ms": 1795933974624,
+        "stuck_suspected": false,
+        "editor_is_focused": false,
+        "run_in_background": false,
+        "focus_nudge_attempts": null,
+        "focus_nudge_limit": null,
+        "focus_nudge_status": null,
+        "blocked_reason": null,
+        "failures_so_far": [],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": {
+        "mode": "EditMode",
+        "summary": {
+          "total": 11,
+          "passed": 11,
+          "failed": 0,
+          "skipped": 0,
+          "durationSeconds": 0.5669737,
+          "resultState": "Passed"
+        },
+        "results": [
+          {
+            "name": "AreaSkillDamagesKillsAndRejectsCooldownAndPause",
+            "fullName": "CardboardBattle.Tests.BattleTests.AreaSkillDamagesKillsAndRejectsCooldownAndPause",
+            "state": "Passed",
+            "durationSeconds": 0.0422066,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "BackgroundPauseDoesNotAdvanceOrAccumulateSpawns",
+            "fullName": "CardboardBattle.Tests.BattleTests.BackgroundPauseDoesNotAdvanceOrAccumulateSpawns",
+            "state": "Passed",
+            "durationSeconds": 0.0067825,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "BaseDestroyedLosesBeforeDeadline",
+            "fullName": "CardboardBattle.Tests.BattleTests.BaseDestroyedLosesBeforeDeadline",
+            "state": "Passed",
+            "durationSeconds": 0.0008493,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "ConfigValidationAndCapacityLimitsPreventRunawaySpawning",
+            "fullName": "CardboardBattle.Tests.BattleTests.ConfigValidationAndCapacityLimitsPreventRunawaySpawning",
+            "state": "Passed",
+            "durationSeconds": 0.0021516,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "ContactAndRangedEnemiesUseDifferentAttacks",
+            "fullName": "CardboardBattle.Tests.BattleTests.ContactAndRangedEnemiesUseDifferentAttacks",
+            "state": "Passed",
+            "durationSeconds": 0.0013799,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "NinetySecondsWinAndEndEventOnlyOnce",
+            "fullName": "CardboardBattle.Tests.BattleTests.NinetySecondsWinAndEndEventOnlyOnce",
+            "state": "Passed",
+            "durationSeconds": 0.0094358,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "RestartClearsAllRoundStateAndConfigIsSnapshot",
+            "fullName": "CardboardBattle.Tests.BattleTests.RestartClearsAllRoundStateAndConfigIsSnapshot",
+            "state": "Passed",
+            "durationSeconds": 0.0014797,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(17)",
+            "fullName": "CardboardBattle.Tests.BattleTests.ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(17)",
+            "state": "Passed",
+            "durationSeconds": 0.0155232,
+            "message": null,
+            "stackTrace": null,
+            "output": "seed 17, round 1: Won, HP 1000, score 5720, kills 105, skills 6\r\nseed 17, round 2: Won, HP 1000, score 5720, kills 105, skills 6\r\nseed 17, round 3: Won, HP 1000, score 5720, kills 105, skills 6\r\n"
+          },
+          {
+            "name": "ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(42)",
+            "fullName": "CardboardBattle.Tests.BattleTests.ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(42)",
+            "state": "Passed",
+            "durationSeconds": 0.0173114,
+            "message": null,
+            "stackTrace": null,
+            "output": "seed 42, round 1: Won, HP 880, score 5880, kills 103, skills 6\r\nseed 42, round 2: Won, HP 880, score 5880, kills 103, skills 6\r\nseed 42, round 3: Won, HP 880, score 5880, kills 103, skills 6\r\n"
+          },
+          {
+            "name": "ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(101)",
+            "fullName": "CardboardBattle.Tests.BattleTests.ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(101)",
+            "state": "Passed",
+            "durationSeconds": 0.0155978,
+            "message": null,
+            "stackTrace": null,
+            "output": "seed 101, round 1: Won, HP 1000, score 5670, kills 101, skills 6\r\nseed 101, round 2: Won, HP 1000, score 5670, kills 101, skills 6\r\nseed 101, round 3: Won, HP 1000, score 5670, kills 101, skills 6\r\n"
+          },
+          {
+            "name": "TurretProjectilesActuallyKillAndAwardPoints",
+            "fullName": "CardboardBattle.Tests.BattleTests.TurretProjectilesActuallyKillAndAwardPoints",
+            "state": "Passed",
+            "durationSeconds": 0.0007589,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "4ca30b8b195e4d3a8fd7930bdb5435fa",
+      "status": "succeeded",
+      "mode": "PlayMode",
+      "started_unix_ms": 1795933897442,
+      "finished_unix_ms": 1795933923752,
+      "last_update_unix_ms": 1795933923752,
+      "progress": {
+        "completed": 1,
+        "total": 1,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": null,
+        "last_finished_test_full_name": "CardboardBattle.PlayTests.BattleFlowTests.ThreeRoundsThroughRealButtonsAndBackgroundPause",
+        "last_finished_unix_ms": 1795933923691,
+        "stuck_suspected": false,
+        "editor_is_focused": false,
+        "run_in_background": false,
+        "focus_nudge_attempts": null,
+        "focus_nudge_limit": null,
+        "focus_nudge_status": null,
+        "blocked_reason": null,
+        "failures_so_far": [],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": {
+        "mode": "PlayMode",
+        "summary": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "durationSeconds": 24.7231099,
+          "resultState": "Passed"
+        },
+        "results": [{
+          "fullName": "CardboardBattle.PlayTests.BattleFlowTests.ThreeRoundsThroughRealButtonsAndBackgroundPause",
+          "state": "Passed",
+          "durationSeconds": 24.6867552,
+          "output": "UI round 1: Won, 90.00s, HP 1000, score 5740, pooled transforms 614\nUI round 2: Lost, 1.22s, HP 0, score 5, pooled transforms 614\nUI round 3: Won, 90.00s, HP 928, score 5464, pooled transforms 614"
+        }]
+      }
+    }
+  ]
+}

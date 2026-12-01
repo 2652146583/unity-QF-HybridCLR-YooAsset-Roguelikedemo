@@ -1,0 +1,75 @@
+纸箱涂鸦堡垒：热更新 Editor 适配与中文注释
+日期：2026-11-29。
+
+本轮已完成
+1. HotUpdateToolPaths 使用 Assets/Scenes/Main.scene；不再生成旧项目的关卡、Stage 或额外 Launch 场景。
+2. LaunchSceneSetupTool 改为补齐现有启动引用，重复执行保留场景内容、CDN 和下载配置；构建入口只有 Main.scene。
+3. HybridCLR 原先热更程序集列表为空，现登记：
+   YooAssetKit → CardboardSkill.Runtime → HotUpdate。
+   LaunchConfig 的 HotUpdateDllLocations 与之同步，避免独立 VFX 模块被漏掉。
+4. YooAsset 收集入口为：
+   UI：Assets/HotUpdate/Prefabs/UI，标签 boot;ui。
+   Audio：Assets/HotUpdate/Configs/Audio，标签 audio。
+   Boot：Assets/HotUpdate/Dlls、Assets/HotUpdate/AOTMeta，标签 boot。
+   Loading：Assets/Art/Loading/loading_background.jpg，标签 boot。
+   配置、字体、贴图、材质作为面板/音频库依赖；未递归收集 Art 根目录。
+5. 移除旧项目关卡文本校验，改为 GameTextCoverageValidator：
+   校验五个游戏面板、启动面板、动态强化名称/描述和波次提示。
+   新校验读取每个 TMP 组件实际使用的字体，不把其它字体里的字误算为可用。
+6. 收集器校验同时检查实际配置和文件存在；有音频文件但缺少 Audio 收集器也会报错。
+   编辑器模拟允许未准备 DLL；真正构建时严格检查 DLL/AOT 地址。
+7. 启动背景显式收集为单文件入口，已在运行测试中真实按 loading_background 地址加载。
+8. 编译/拷贝 DLL 遇到缺失文件会停止，避免部分覆盖；构建资源包前重新编译当前源码。
+9. 增加 HotUpdateBuildState：记录目标平台、代码/程序集/插件与包清单内容哈希及真实 AOT 清单。
+   未在当前工程生成、平台不符、源码变化或 AOT 文件缺失时阻止正式构建，避免沿用复制工程的旧产物。
+10. 新增工具4a，通过 HybridCLR 正式 GenerateAll 链路生成裁剪 AOT、link.xml、桥接和泛型引用，
+    再按生成结果同步 LaunchConfig.AOTMetaDllLocations 与 .dll.bytes。
+    没有手工伪造 AOTGenericReferences 或拿编辑器程序集冒充裁剪产物。
+11. 清理本地旧构建产物前验证绝对路径位于本工程 Bundles 下；自动资源版本细化到秒。
+12. CDN 平台覆盖现在由 LaunchConfig.GetCdnFolder 统一应用，构建、本地服务器和运行时请求保持一致。
+    现有 BaseUrl / FallbackBaseUrl / CdnPathTemplate 保留，没有执行任何资源上传。
+13. 补丁重试复用已初始化包裹；相同版本清单已就绪时不重复替换资源映射。
+    DLL 缺失或真正的 AOT 补充失败会停止启动；重试时允许已经补充过的 AOT 元数据。
+    真实 DLL 加载返回本次加载的入口程序集，不回退到编辑器中碰巧存在的旧同名入口。
+
+中文注释
+29个非 Designer 热更新脚本均有中文 XML 职责注释。
+重点补充：Utility/Model/System 分工、配置快照、固定步结算顺序、出生属性、在途弹丸、
+经验溢出与令牌校验、异步面板竞争、暂停与选卡的叠加、AudioKit 并发和后台行为。
+自动生成 Designer 不添加容易被覆盖的手写注释；第三方框架注释未批量改写。
+
+本轮验证
+33项 EditMode通过（含3项新增工具回归）：
+  收集器重复执行不漂移；故意移除 Audio 收集器能被检出；
+  场景入口重复修复不产生旧场景或占位物、不覆盖 CDN 参数；
+  平台覆盖对应的构建目录与运行时 URL 一致。
+4项 PlayMode通过：AudioKit、三局胜/败/胜与重开、升级后台恢复、补丁重复请求。
+清单复用优化后单独复测补丁重试通过，没有重复初始化或重载已使用清单的警告。
+Windows 编辑器目标的3个热更 DLL 编译通过。
+另用微信目标编译（枚举别名在本引擎显示为 MiniGame），3个热更 DLL 均通过；
+读取微信目标 Assembly-CSharp.dll 的 CurrentPlayMode IL，确认返回 WebPlayMode（枚举值4）。
+最终 Assets/HotUpdate/Dlls 里同步的是微信目标的3个 DLL：
+  YooAssetKit.dll.bytes：22016字节
+  CardboardSkill.Runtime.dll.bytes：23552字节
+  HotUpdate.dll.bytes：96256字节
+编辑器活动目标仍为 StandaloneWindows64，没有为了检查脚本编译强制切换整套平台资源。
+
+正式小游戏构建前
+本轮完成脚本编译及 Unity 流程，尚未生成发布平台 AOT/桥接、构建小游戏播放器或运行开发者工具。
+现有 HybridCLR/Generate/AOTGenericReferences.cs 来自旧工程，须由4a重生成，不能作为本轮准备完成的依据。
+当前缺少 CardboardBuildState，严格构建检查会明确提示执行4a；这不会阻止日常 EditorSimulateMode 开发。
+
+建议操作顺序：
+  ① 在 Unity Build Settings 切到工程使用的微信小游戏目标（本引擎内部显示 MiniGame）。
+  ② 热更工具/0、1、2、3：目录、收集器、程序集、单场景入口。
+  ③ 热更工具/4a. 生成目标平台 AOT 与桥接并同步。
+     HybridCLR Installer 当前已安装；4a仍需目标平台工具链完整。
+  ④ 热更工具/6. 一键：编译 DLL 并构建资源包，或5更新首包。
+     只出补丁选择8，不更新首包。
+  ⑤ 热更工具/检查当前守点工程：查看运行配置与平台准备状态。
+  ⑥ 核对 LaunchConfig 中的实际 CDN 地址与上传目录，再进行平台构建和开发者工具验收。
+
+记录
+HotUpdateEditorValidation.json：工具状态、DLL 编译目标/体积、IL证据、测试结果。
+已有 Test Framework 1.1.33 在测试退出时出现 BackgroundWatcher 清理回调空引用，
+以及 YooAsset 调度器退出中止提示；结束测试后重载脚本域清理，没有修改这些第三方包来屏蔽。

@@ -1,0 +1,98 @@
+{
+  "date": "2026-11-29",
+  "stageMinutesApprox": 3,
+  "cumulativeMinutesApprox": 240,
+  "source": "Assets/HotUpdate/Scripts/Services/BestScoreStore.cs",
+  "destination": "Assets/HotUpdate/Scripts/Utility/BestScoreStore.cs",
+  "scriptGuid": "0b7077f54a41bd9428084c2277aaa8f6",
+  "servicesRemoved": true,
+  "namespace": "HotUpdate.Utility",
+  "registeredUtilities": [
+    "IPreferenceStorage / PlayerPrefsStorage",
+    "IBestScoreStore / BestScoreStore"
+  ],
+  "saveKeysUnchanged": [
+    "CardboardKeep.BestScore.v1",
+    "CardboardKeep.Audio.Music.v1",
+    "CardboardKeep.Audio.Sound.v1"
+  ],
+  "tests": {
+    "result": {
+      "success": true,
+      "message": "Test job status retrieved.",
+      "error": null,
+      "data": {
+        "job_id": "9b67b4ede5d34ba0ac3cd1b2562201f4",
+        "status": "succeeded",
+        "mode": "PlayMode",
+        "started_unix_ms": 1795944415535,
+        "finished_unix_ms": 1795944461847,
+        "last_update_unix_ms": 1795944461847,
+        "progress": {
+          "completed": 3,
+          "total": 3,
+          "current_test_full_name": null,
+          "current_test_started_unix_ms": null,
+          "last_finished_test_full_name": "CardboardBattle.PlayTests.RoguelikeFlowTests.HorizontalCardsHandlePauseOverflowSelectionAnimationAndRestart",
+          "last_finished_unix_ms": 1795944461815,
+          "stuck_suspected": false,
+          "editor_is_focused": false,
+          "run_in_background": false,
+          "focus_nudge_attempts": null,
+          "focus_nudge_limit": null,
+          "focus_nudge_status": null,
+          "blocked_reason": null,
+          "failures_so_far": [],
+          "failures_capped": false
+        },
+        "error": null,
+        "result": {
+          "mode": "PlayMode",
+          "summary": {
+            "total": 3,
+            "passed": 3,
+            "failed": 0,
+            "skipped": 0,
+            "durationSeconds": 44.1365317,
+            "resultState": "Passed"
+          },
+          "results": [
+            {
+              "name": "AudioKitPlaybackResumesPositionDucksAndReusesItsPool",
+              "fullName": "CardboardBattle.PlayTests.AudioFlowTests.AudioKitPlaybackResumesPositionDucksAndReusesItsPool",
+              "state": "Passed",
+              "durationSeconds": 3.7190166,
+              "message": null,
+              "stackTrace": null,
+              "output": "[Patch] 当前模式：EditorSimulateMode\r\n[Patch] 初始化资源包裹…\r\nYooAssetSettings loaded successfully.\r\nPackage 'DefaultPackage' created file system: 'YooAsset.EditorFileSystem'.\r\n[Patch] 请求资源版本…\r\n[Patch] 资源版本：Simulate\r\n[Patch] 加载资源清单…\r\n[Patch] 当前模式无需下载资源\r\n[HotUpdate] 热更入口已执行，包裹：DefaultPackage，热更程序集：HotUpdate\r\ncurrentUIRoot:UIRoot (QFramework.UIRoot)\r\n[YooAssetPanelLoader] 开始异步加载面板：MainPanel\r\n[YooAssetPanelLoader] 面板预制体加载完成：MainPanel\r\n[GameRoot] MainPanel 已就绪，保持当前场景。\r\n[Launcher] MainPanel 已就绪，启动界面完成交接\r\n[YooAssetPanelLoader] 开始异步加载面板：BattleView\r\n[YooAssetPanelLoader] 面板预制体加载完成：BattleView\r\n[YooAssetPanelLoader] 开始异步加载面板：GameHUD\r\n[YooAssetPanelLoader] 面板预制体加载完成：GameHUD\r\n[GameRoot] GameHUD 已就绪，保持当前场景。\r\nAudioKit实际播放、保留游标的暂停恢复、选卡压低音乐、并发池复用、音量开关保存、战斗及危急音乐切换通过。\r\n"
+            },
+            {
+              "name": "ThreeRoundsThroughRealButtonsAndBackgroundPause",
+              "fullName": "CardboardBattle.PlayTests.BattleFlowTests.ThreeRoundsThroughRealButtonsAndBackgroundPause",
+              "state": "Passed",
+              "durationSeconds": 36.522819,
+              "message": null,
+              "stackTrace": null,
+              "output": "[GameRoot] GameHUD 已就绪，保持当前场景。\r\n[YooAssetPanelLoader] 开始异步加载面板：UpgradePanel\r\n[YooAssetPanelLoader] 面板预制体加载完成：UpgradePanel\r\n[YooAssetPanelLoader] 开始异步加载面板：GameEndPanel\r\n[YooAssetPanelLoader] 面板预制体加载完成：GameEndPanel\r\n[GameRoot] GameEndPanel 已就绪，保持当前场景。\r\nUI round 1: Won, 90.00s, HP 1000, score 6750, pooled transforms 657\r\n[GameRoot] GameHUD 已就绪，保持当前场景。\r\n[GameRoot] GameEndPanel 已就绪，保持当前场景。\r\nUI round 2: Lost, 0.92s, HP 0, score 0, pooled transforms 657\r\n[GameRoot] GameHUD 已就绪，保持当前场景。\r\n[GameRoot] GameEndPanel 已就绪，保持当前场景。\r\nUI round 3: Won, 90.00s, HP 1000, score 6750, pooled transforms 657\r\n"
+            },
+            {
+              "name": "HorizontalCardsHandlePauseOverflowSelectionAnimationAndRestart",
+              "fullName": "CardboardBattle.PlayTests.RoguelikeFlowTests.HorizontalCardsHandlePauseOverflowSelectionAnimationAndRestart",
+              "state": "Passed",
+              "durationSeconds": 3.7976886,
+              "message": null,
+              "stackTrace": null,
+              "output": "[GameRoot] GameHUD 已就绪，保持当前场景。\r\n[GameRoot] GameHUD 已就绪，保持当前场景。\r\n横排三卡、DOTween入场和选择、超额经验连续升级、切后台确认继续、重开清空强化均通过。\r\n"
+            }
+          ]
+        }
+      },
+      "hint": null
+    }
+  },
+  "notes": [
+    "Runtime PlayerPrefs calls now exist only inside Utility/PlayerPrefsStorage.cs.",
+    "Controller accesses IBestScoreStore via QF GetUtility; GameAudioModel accesses IPreferenceStorage.",
+    "Existing Unity Test Framework 1.1.33 BackgroundWatcher cleanup callback cleared by domain reload after tests."
+  ]
+}

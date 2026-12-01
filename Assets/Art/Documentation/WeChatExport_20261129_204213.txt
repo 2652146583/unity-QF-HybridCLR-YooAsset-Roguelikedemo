@@ -1,0 +1,41 @@
+微信小游戏出包记录：20261129.204213
+
+输出：D:\UnityProject\竖屏守点导出\minigame
+UOS 资源：D:\UnityProject\竖屏守点\Bundles\MiniGame\DefaultPackage\UOCCDN\MiniGame\1.0.0
+平台：MiniGame，团结引擎 2022.3.62t16，现有 New WeChat Profile 1。
+
+本次包含
+1. 统一设备安全区和微信胶囊避让；HUD、战场、主界面、三选一及结算接入。
+2. 游戏整数存储在微信运行时改用 SDK WX.StorageGetIntSync/StorageSetIntSync。
+   最高分、音乐和音效设置沿用原键名；Unity 编辑器仍用 PlayerPrefs。
+   微信 SDK 自行排队落盘；突然强制终止进程前尚未完成的写入不作完成保证。
+3. Profile 的自动连接 Profiler、脚本调试关闭；Development 和性能面板保留。
+4. 引擎启动数据使用压缩小游戏分包，YooAsset 游戏资源仍从 UOS 按需加载。
+
+执行及验证
+真实 HybridCLR GenerateAll 成功，平台裁剪 DLL、AOT/桥接、热更 DLL 已重新同步。
+HotUpdateBuildState 问题列表为空。
+YooAsset 构建成功并更新首包，StreamingAssets 与上传目录版本均为 20261129.204213。
+使用微信 Profile 完整构建和转换，返回 Succeeded。
+最终播放器 BuildReport：Succeeded，0 errors、0 warnings。
+构建选项不含 ConnectWithProfiler 或 AllowDebugging。
+底层编译器仍输出过 HybridCLR/SDK 的原生警告；没有修改第三方包来屏蔽。
+通过 dnlib 检查当前 MiniGame HotUpdate.dll.bytes：
+  GameHUD.FitLayout 调用 PlatformSafeArea.Normalized。
+  PlatformSafeArea 调用 WX.GetWindowInfo 和 WX.GetMenuButtonBoundingClientRect。
+  PlayerPrefsStorage.GetInt/SetInt 调用 WXBase.StorageGetIntSync/StorageSetIntSync。
+之前 7 项安全区 EditMode 测试已通过，实际 HUD 预制体边界及背景覆盖通过。
+导出 SDK storage.js 在 mock wx 存储中验证缺省值、零值偏好和模块重载后读取，通过。
+这些检查不替代微信环境中的冷启动、切后台、停止重开与持久化实测。
+
+文件核对
+minigame 目录共 67 文件，约 16.39 MiB（按文件字节统计）。
+代码：wasmcode/1e1622322acde6a3.webgl.wasm.code.unityweb.wasm.br，9597349 字节。
+启动数据：data-package/8c659cefc7d0fbdb.webgl.data.unityweb.bin.br，6024676 字节。
+game.js 的代码/数据文件标识与实际文件一致，压缩与分包开关均为 true。
+
+使用
+微信开发者工具导入或重新编译 D:\UnityProject\竖屏守点导出\minigame。
+必须把本次资源目录上传到 UOS 的 UOCCDN/MiniGame/1.0.0，才能读取本轮修改后的热更代码。
+上传顺序：bundle、manifest/hash 等文件先完成，最后更新 DefaultPackage.version。
+本轮没有执行云端上传，没有操作微信开发者工具；需用新包和新资源复测胶囊避让与重启存档。

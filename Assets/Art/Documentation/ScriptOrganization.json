@@ -1,0 +1,208 @@
+{
+  "date": "2026-11-29",
+  "scope": "HotUpdate/Scripts: organize by QFramework responsibility; keep namespace, assembly and behavior",
+  "moves": [
+    {
+      "from": "Assets/HotUpdate/Scripts/Entry.cs",
+      "to": "Assets/HotUpdate/Scripts/Game/Entry.cs",
+      "guid": "WnIdsiysUHlPmWZmxJmM+Tv3xxUCSQuxPA0eXna6Pnd2626T0vvXQTo="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/GameRoot.cs",
+      "to": "Assets/HotUpdate/Scripts/Game/GameRoot.cs",
+      "guid": "XihNsH75B3xokJdP/21MYfqaBxrYRTk8da3ICyAGUdZAelKsLgQqm+g="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/Battle/BattleModel.cs",
+      "to": "Assets/HotUpdate/Scripts/Model/BattleModel.cs",
+      "guid": "CXgYsCz/BS+KWLPQfFswgb5UlV9tnhEUtAJG1mOEZWCFHzy0ZPCRz9Q="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/Battle/BattleSystem.cs",
+      "to": "Assets/HotUpdate/Scripts/System/BattleSystem.cs",
+      "guid": "XHgc5C//Vy+tC0l5xWdgm4ZGOcSIU6t584Y4TTEKaRz/GXyD2lDY7zQ="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/Battle/BattleCommands.cs",
+      "to": "Assets/HotUpdate/Scripts/Command/BattleCommands.cs",
+      "guid": "CS4X5CmqU3t/lLh9tyIA73sE+gRJouq6skVhcc9ywCK0ftbA5si4Agw="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/Battle/RunProgression.cs",
+      "to": "Assets/HotUpdate/Scripts/Battle/GrowthSettings.cs",
+      "guid": "Cn1OtCr+BXwuvJA1rcSkD3/mVijyFW954dOo98qpwA4gWXLQDBt2K+o="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/Audio/GameAudioSystem.cs",
+      "to": "Assets/HotUpdate/Scripts/System/GameAudioSystem.cs",
+      "guid": "WSkX53uuW3qMl3vefdscJj9dB89knHcV33OuB8ndzPkrxvrkCZsZ7/g="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/UI/MainPanel.cs",
+      "to": "Assets/HotUpdate/Scripts/UI/MainPanel/MainPanel.cs",
+      "guid": "DCgY5CurW3sCI+xRHlFR+SYoXrS5CSkI6Mz+iUydIAeSPh6MOdER4+c="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/UI/MainPanel.Designer.cs",
+      "to": "Assets/HotUpdate/Scripts/UI/MainPanel/MainPanel.Designer.cs",
+      "guid": "CytJsXyoVXuZgWWLN9OZQxGnvr6g2kB+YRvMqFUuVW7KgoHEZ3tDzAc="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/UI/GameHUD.cs",
+      "to": "Assets/HotUpdate/Scripts/UI/GameHUD/GameHUD.cs",
+      "guid": "CXwevC+uWi3H9UXzJS1GjZXVlLTQLA5XYPvQQiKZCd66OgfbWb7qGZM="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/UI/GameHUD.Designer.cs",
+      "to": "Assets/HotUpdate/Scripts/UI/GameHUD/GameHUD.Designer.cs",
+      "guid": "W3oYsX/4WnMbDXpx8ZEcXlsYhKYxfWFyq7PnmIiyWke79gcKq2PpINw="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/UI/GameEndPanel.cs",
+      "to": "Assets/HotUpdate/Scripts/UI/GameEndPanel/GameEndPanel.cs",
+      "guid": "DiwfsXyrVi64d9rcOwCY2Jf9tujFCo/b4IGIwhO2pIw3YwFSj6yPDJM="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/UI/GameEndPanel.Designer.cs",
+      "to": "Assets/HotUpdate/Scripts/UI/GameEndPanel/GameEndPanel.Designer.cs",
+      "guid": "BixMtSKvAX1R5EUXPzUPreK71YS5jsTMb4oUadpvnZZeWwor5gOUYfk="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/UI/UpgradePanel.cs",
+      "to": "Assets/HotUpdate/Scripts/UI/UpgradePanel/UpgradePanel.cs",
+      "guid": "DCwetHisVXP44Z1C2N5uYEM8lR0YV9k+P7c9p6qtDDSL4X16IQYFXIM="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/UI/UpgradePanel.Designer.cs",
+      "to": "Assets/HotUpdate/Scripts/UI/UpgradePanel/UpgradePanel.Designer.cs",
+      "guid": "XixK5CysASknM7vp+I7ZEgjANsIpNeEBo/IPmxSNyhGRg3hciKuhbvw="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/UI/BattleView.cs",
+      "to": "Assets/HotUpdate/Scripts/UI/BattleView/BattleView.cs",
+      "guid": "CSgetSP7VX03bK6q9UAjc+pRnPwMLF4q5bCBRzATVw4TT9mPaEaoZC8="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/UI/BattleView.Designer.cs",
+      "to": "Assets/HotUpdate/Scripts/UI/BattleView/BattleView.Designer.cs",
+      "guid": "XH1LtCytAXpv++3p0391M4S/oHAZwEDiOFboaz45cFtxYu4nPqSIV74="
+    },
+    {
+      "from": "Assets/HotUpdate/Scripts/Services/BestScoreStore.cs",
+      "to": "Assets/HotUpdate/Scripts/Utility/BestScoreStore.cs",
+      "guid": "DygYtS2qBX7Lxf9LvutcbpqFwQ40xtFuKeccJ70uCPCsXWc+URAtqug="
+    }
+  ],
+  "extracted": [
+    "Assets/HotUpdate/Scripts/Gameplay/BattleState.cs",
+    "Assets/HotUpdate/Scripts/Event/BattleEvents.cs",
+    "Assets/HotUpdate/Scripts/Gameplay/RunModifiers.cs",
+    "Assets/HotUpdate/Scripts/Event/UpgradeOfferedEvent.cs",
+    "Assets/HotUpdate/Scripts/Model/RunProgressModel.cs",
+    "Assets/HotUpdate/Scripts/System/RunProgressSystem.cs",
+    "Assets/HotUpdate/Scripts/Model/GameAudioModel.cs"
+  ],
+  "moveValidation": [
+    {
+      "path": "Assets/HotUpdate/Scripts/Game/Entry.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Game/GameRoot.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Model/BattleModel.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/System/BattleSystem.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Command/BattleCommands.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Battle/GrowthSettings.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/System/GameAudioSystem.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/UI/MainPanel/MainPanel.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/UI/MainPanel/MainPanel.Designer.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/UI/GameHUD/GameHUD.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/UI/GameHUD/GameHUD.Designer.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/UI/GameEndPanel/GameEndPanel.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/UI/GameEndPanel/GameEndPanel.Designer.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/UI/UpgradePanel/UpgradePanel.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/UI/UpgradePanel/UpgradePanel.Designer.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/UI/BattleView/BattleView.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/UI/BattleView/BattleView.Designer.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Utility/BestScoreStore.cs",
+      "oldAbsent": true,
+      "guidPreserved": true
+    }
+  ],
+  "moveCount": 18,
+  "guidPreserved": true,
+  "storageMigration": {
+    "namespace": "HotUpdate.Utility",
+    "servicesFolderRemoved": true,
+    "utilities": [
+      "IPreferenceStorage / PlayerPrefsStorage",
+      "IBestScoreStore / BestScoreStore"
+    ],
+    "saveKeysUnchanged": true
+  }
+}

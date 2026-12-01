@@ -1,0 +1,29 @@
+{
+    "name": "HotUpdate",
+    "rootNamespace": "HotUpdate",
+    "references": [
+        "CardboardSkill.Runtime",
+        "QFramework",
+        "QFramework.CoreKit",
+        "ResKit",
+        "UIKit",
+        "AudioKit",
+        "YooAssetKit",
+        "YooAsset",
+        "UniTask",
+        "HybridCLR.Runtime",
+        "Unity.TextMeshPro",
+        "UnityEngine.UI",
+        "DOTween.Modules",
+        "Wx"
+    ],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": false,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

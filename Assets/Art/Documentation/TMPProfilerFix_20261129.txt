@@ -1,0 +1,24 @@
+TMP Profiler 配对修复与采样包
+
+报错：Non-matching Profiler.EndSample: TMP.SetArraySizes。
+定位：团结版 TMP 3.0.9 的 SetArraySizes 包装函数 Begin/End，
+但内部 SetArraySizesWithoutATP 在普通及首选尺寸提前返回处也调用 End，造成一次 Begin 两次 End。
+修复：Package Manager Embed TMP 包；包装函数 try/finally 独占采样生命周期，删除内层两处 End。
+没有修改文字内容、网格、字体或布局计算。具体补丁保存在 Packages/com.unity.textmeshpro/LOCAL_PATCH.txt。
+官方问题记录：https://issuereporter.unity.cn/issue/IBW-784
+
+验证：编辑器采样开启时，200轮首选尺寸计算和200轮 ForceMeshUpdate，新增配对错误为0，文字尺寸及网格非空。
+采样包 AOT GenerateAll、YooAsset首包构建、微信导出均成功；最终 Player BuildReport 0 errors。
+Development + ConnectWithProfiler 开启；脚本调试、Deep Profiling 关闭，性能面板保留。
+资源与首包版本：20261129.214911。
+小游戏目录：D:\UnityProject\竖屏守点导出\minigame
+UOS待上传：D:\UnityProject\竖屏守点\Bundles\MiniGame\DefaultPackage\UOCCDN\MiniGame\1.0.0
+WASM：26e9904de3167d4f.webgl.wasm.code.unityweb.wasm.br，9603723字节。
+数据：6c675e3618b6cde0.webgl.data.unityweb.bin.br，6027863字节。
+包内连接IP：192.168.1.2；实际手机是否连通和无采样配对错误，待新包扫码复测。
+本轮没有云端上传，也没有将编辑器测试结果作为手机性能报告。
+
+排查记录：第一次构建前遇到 TypeDbJsonGenerator OutOfMemoryException；
+无法据此确认由 Profiler 内存直接造成。关闭采样后重启编辑器，后续构建没有再出现该异常。
+另一次构建日志记录 TaskCanceledException（构建被取消），不能仅凭 MCP 30秒响应超时判定其原因。
+最终已检查 SessionState成功标记、BuildReport和实际导出文件，避免把请求超时当作构建结果。

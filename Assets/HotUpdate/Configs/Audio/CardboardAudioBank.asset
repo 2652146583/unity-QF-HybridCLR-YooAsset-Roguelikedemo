@@ -1,0 +1,162 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: eb8d80f073c0ed44b9453021fb0e4238, type: 3}
+  m_Name: CardboardAudioBank
+  m_EditorClassIdentifier: 
+  MenuMusic: {fileID: 8300000, guid: fe6ac679268f73345b288f1b00738236, type: 3}
+  BattleMusic: {fileID: 8300000, guid: f65a4b19c996081488d03067abfc258e, type: 3}
+  DangerMusic: {fileID: 8300000, guid: 7647e03d205f5694f9dba8d596287887, type: 3}
+  MusicVolume: 0.32
+  SoundVolume: 0.65
+  ChoosingMusicRatio: 0.36
+  SkillMusicRatio: 0.58
+  CrossfadeSeconds: 0.65
+  VoiceCount: 10
+  DangerPhaseIndex: 3
+  Cues:
+  - Cue: 0
+    Clips:
+    - {fileID: 8300000, guid: 6f22071ece2632743a9b277b339c81cd, type: 3}
+    Volume: 0.5
+    PitchVariation: 0
+    MinimumInterval: 0.06
+    Priority: 70
+  - Cue: 1
+    Clips:
+    - {fileID: 8300000, guid: 5e0ab184af92d2b47a0498783f0050b4, type: 3}
+    Volume: 0.7
+    PitchVariation: 0
+    MinimumInterval: 0.2
+    Priority: 80
+  - Cue: 2
+    Clips:
+    - {fileID: 8300000, guid: 01046990c88c49742a5c263bc117613a, type: 3}
+    - {fileID: 8300000, guid: fa328145b796c8440917eab1f5f1082d, type: 3}
+    - {fileID: 8300000, guid: bb8961856b188924fb6028ba1056c781, type: 3}
+    Volume: 0.3
+    PitchVariation: 0.045
+    MinimumInterval: 0.065
+    Priority: 10
+  - Cue: 3
+    Clips:
+    - {fileID: 8300000, guid: 28aceb0698295a144b4e1600f88f7317, type: 3}
+    - {fileID: 8300000, guid: 17a1ac78d5691f040bf562cd8b60fb9b, type: 3}
+    Volume: 0.19
+    PitchVariation: 0.045
+    MinimumInterval: 0.09
+    Priority: 5
+  - Cue: 4
+    Clips:
+    - {fileID: 8300000, guid: 8b377f9e8ca1d174e966f7f151c914e3, type: 3}
+    - {fileID: 8300000, guid: e63c81b1592de3b48b48b12d190a3f11, type: 3}
+    Volume: 0.35
+    PitchVariation: 0.045
+    MinimumInterval: 0.1
+    Priority: 20
+  - Cue: 5
+    Clips:
+    - {fileID: 8300000, guid: faaae28cb8b73e5489ae3b39923e9f3a, type: 3}
+    Volume: 0.45
+    PitchVariation: 0.045
+    MinimumInterval: 0.12
+    Priority: 25
+  - Cue: 6
+    Clips:
+    - {fileID: 8300000, guid: 7c73bde43ce6ad441919d17bf1bc8efe, type: 3}
+    Volume: 0.68
+    PitchVariation: 0.045
+    MinimumInterval: 0.18
+    Priority: 55
+  - Cue: 7
+    Clips:
+    - {fileID: 8300000, guid: 6f86c72fb00c8214583411d16b17d0bb, type: 3}
+    Volume: 0.65
+    PitchVariation: 0
+    MinimumInterval: 0.1
+    Priority: 85
+  - Cue: 8
+    Clips:
+    - {fileID: 8300000, guid: 3262d8248a21fb6469c083b6902356a9, type: 3}
+    Volume: 0.7
+    PitchVariation: 0
+    MinimumInterval: 0.1
+    Priority: 85
+  - Cue: 9
+    Clips:
+    - {fileID: 8300000, guid: 214705b66645d654daf536255dd47669, type: 3}
+    Volume: 0.95
+    PitchVariation: 0
+    MinimumInterval: 0.1
+    Priority: 100
+  - Cue: 10
+    Clips:
+    - {fileID: 8300000, guid: 01c8b7e4ed30a0e49ad7d43be7b61103, type: 3}
+    Volume: 0.28
+    PitchVariation: 0.045
+    MinimumInterval: 0.1
+    Priority: 15
+  - Cue: 11
+    Clips:
+    - {fileID: 8300000, guid: c28573e9a224a0049a471e180263ba74, type: 3}
+    Volume: 0.72
+    PitchVariation: 0
+    MinimumInterval: 0.15
+    Priority: 90
+  - Cue: 12
+    Clips:
+    - {fileID: 8300000, guid: 6394ed6a7036336459f73d5d78c6f259, type: 3}
+    Volume: 0.45
+    PitchVariation: 0.045
+    MinimumInterval: 0.04
+    Priority: 60
+  - Cue: 13
+    Clips:
+    - {fileID: 8300000, guid: 0971bfe9160fa7c42a4b192fbe6b7005, type: 3}
+    Volume: 0.7
+    PitchVariation: 0
+    MinimumInterval: 0.1
+    Priority: 85
+  - Cue: 14
+    Clips:
+    - {fileID: 8300000, guid: 8a8630234d0f5ec4099126bd5cbc522a, type: 3}
+    Volume: 0.7
+    PitchVariation: 0
+    MinimumInterval: 0.2
+    Priority: 75
+  - Cue: 15
+    Clips:
+    - {fileID: 8300000, guid: 92f922693dffbb54bbf019173530fa6a, type: 3}
+    Volume: 0.45
+    PitchVariation: 0
+    MinimumInterval: 0.1
+    Priority: 70
+  - Cue: 16
+    Clips:
+    - {fileID: 8300000, guid: b87b55031bbe4ea41bb613eb80d14a8e, type: 3}
+    Volume: 0.45
+    PitchVariation: 0
+    MinimumInterval: 0.1
+    Priority: 70
+  - Cue: 17
+    Clips:
+    - {fileID: 8300000, guid: e521149416dc3044494ac776958518e6, type: 3}
+    Volume: 0.85
+    PitchVariation: 0
+    MinimumInterval: 0.5
+    Priority: 100
+  - Cue: 18
+    Clips:
+    - {fileID: 8300000, guid: 10f419f3e6656094d9d36fb719d6b87d, type: 3}
+    Volume: 0.8
+    PitchVariation: 0
+    MinimumInterval: 0.5
+    Priority: 100

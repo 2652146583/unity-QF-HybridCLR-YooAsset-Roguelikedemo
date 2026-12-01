@@ -1,0 +1,53 @@
+# 团结/Unity 生成物：可重建，不进版本库
+/[Ll]ibrary/
+/[Tt]emp/
+/[Oo]bj/
+/[Bb]uild/
+/[Bb]uilds/
+/[Ll]ogs/
+/[Uu]serSettings/
+/[Mm]emoryCaptures/
+/[Rr]ecordings/
+/[Hh]ybrid[Cc]LR[Dd]ata/
+/[Bb]undles/
+/[Tt]extToolDatas/
+/output/*
+!/output/pdf/
+/output/pdf/*
+!/output/pdf/PerformanceReport_Device.pdf
+/tmp/
+
+# YooAsset 构建产物：每次重建换哈希，进仓库只会越长越大
+/Assets/StreamingAssets/yoo/
+
+# 本地资源缓存与导入产物
+/Assets/AssetStoreTools*
+*.tmp
+*.user
+*.userprefs
+*.pidb
+*.booproj
+*.svd
+*.pdb
+*.mdb
+*.opendb
+*.VC.db
+*.asset.meta.bak
+
+# 解决方案/工程文件由 Unity 重写，不入库
+*.sln
+*.suo
+*.csproj
+*.unityproj
+*.booproj
+
+# IDE 与系统
+.idea/
+.vs/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 崩溃报告
+sysinfo.txt
+crashlytics.init

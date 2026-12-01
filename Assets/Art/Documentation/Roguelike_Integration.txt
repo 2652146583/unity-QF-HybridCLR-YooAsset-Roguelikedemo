@@ -1,0 +1,86 @@
+纸箱涂鸦堡垒：肉鸽成长与横排三选一卡牌
+后续调参已更新：当前经验曲线、敌军分阶段属性和最新测试以 Balance_Integration.txt / BalanceValidation.json 为准。
+日期：2026-11-29。
+本阶段在团结引擎/Unity Editor 实现及验证；尚未进行本阶段微信构建与开发者工具验收。
+
+体验入口
+打开 Assets/Scenes/Main.scene 并播放，点击“开始守卫”。击杀敌人增加经验，达到阈值时冻结战斗并显示横排三张卡牌。
+每次选一项，选中动画结束后生效并恢复战斗；升级、手动暂停、切后台期间不消耗90秒战斗时间。
+超额经验保留，足够时连续打开下一次升级。达到12级后显示已满级。重开清空本局经验、等级和强化，最高分仍沿用原保存逻辑。
+截图：Editor/Roguelike_Choice.png（真实 PlayMode UI 截图，临时低阈值用于覆盖连续升级，测试结束恢复正式配置）。
+正常游玩截图：Editor/Roguelike_Final.png，正式配置约6.92秒时自然触发首级升级，三个按钮已完成入场并可点击，Console无异常。
+
+配置入口
+Assets/HotUpdate/Configs/BattleConfig.asset > Settings
+  RoundSeconds、Phases、Plane、Tank、Turret、Skill：原有时长、节奏、敌人及技能配置。
+  Plane.Experience=10；Tank.Experience=25：每次实际击杀的经验奖励，不使用得分代替经验。
+  Growth.Enabled：关闭成长时隐藏经验条。
+  Growth.MaxLevel=12。
+  Growth.ExperienceCurve=40,60,90,120,160,210,270,340,420,510,610；
+    每一项为当前级升到下一级所需经验；数组不足时按 CurveGrowth=1.25 延展，最高需求限制100万。
+  Growth.Upgrades：Kind、Name、Description、Amount、Radius、MaxStacks、Weight 均可编辑。
+    MaxStacks=0 表示不限次数；Weight=0 不进入普通候选池；同次三张不重复同一 Kind。
+    满血不出现应急胶带；达到硬上限后不再出现相应强化。
+    Description 支持 {percent}、{amount}、{radius} 占位符，文案跟随当前配置。
+    更改中文名称/描述后执行菜单“纸箱堡垒/构建肉鸽成长界面”扩充静态字库，重建后等待编译完成再播放。
+  Growth.MaxExtraShots=2；MaxSplashRatio=1.5；MaxCooldownReduction=0.65；
+    MinimumFireInterval=0.08；MinimumSkillCooldown=0.3：策划可调硬上限/下限。
+    若初始配置间隔更短，则保留原有初始间隔，避免强化使数值反向变差。
+  Growth.SupplyScore=50；SupplyRepairRatio=0.2：
+    自定义池过小或强化封顶时，补入战利品印章、备用修补包、备用颜料罐，保证三种不同选择；
+    修补包满血、颜料罐技能已就绪时转为得分。补给使用独立类型，不绕过普通强化叠加上限。
+每局对配置做快照；Inspector 修改在下一局生效。运行时强化不会污染配置资源。
+
+默认九项强化（数值为基础属性加成，各次相加）
+蜡笔加粗：炮塔伤害 +25%，不限次数。
+发条加速：炮塔攻击速度 +18%，不限次数；实际攻击间隔=基础间隔/(1+累计攻速加成)。
+双联炮架：额外攻击1个不同目标，最多2次，权重0.7；敌人不足时不重复攻击同一目标。
+颜料开花：炮弹命中时，在1.3逻辑单位内对其他敌人造成35%额外伤害，最多3次，权重0.8。
+重磅印章：技能伤害 +40%，最多4次。
+大号画圈：技能范围 +15%，最多3次。
+速干颜料：技能冷却减少10个百分点，最多5次；当前剩余冷却同步按比例缩短。
+纸箱加固：基础生命上限 +20%，并补充新增的生命，不限次数。
+应急胶带：恢复当前最大生命的30%，不限次数，权重0.6。
+炮弹在发射时记录伤害及溅射属性；溅射不递归触发，击杀经验只计一次。
+伤害、生命取整显示；接近强化硬上限时卡牌文案显示本次实际可增加的数值。
+
+现有两种敌人的差异
+纸飞机：生命45，速度1.25，近战接触攻击，范围0.8，伤害18，间隔0.9秒，击杀经验10。
+橡皮坦克：生命170，速度0.65，远程弹丸攻击，范围4，伤害24，间隔1.8秒，击杀经验25。
+生命、速度、攻击方式三项均明确不同；伤害、频率、射程和奖励也不同。本阶段没有新增敌人类型。
+
+QFramework 与 UI
+RunProgressModel 保存等级/经验/候选/叠层/加成；RunProgressSystem 负责经验阈值、加权候选与选择令牌。
+BattleSystem 负责真实伤害、额外射击、溅射、修复与战斗状态；每个固定步末尾先判定败/胜，再触发升级。
+GameRoot 通过 UpgradeOfferedEvent 编排界面，通过 ChooseUpgradeCommand 提交选择，拒绝旧令牌和重复点击。
+UpgradePanel 使用原生 QF UIManager.OpenUIAsync + YooAsset 加载，UniTask 等待；不切换场景。
+UpgradePanel 有21个 QF Bind；GameHUD 有25个 QF Bind，Designer 由官方模板生成。
+Builder 位于 Editor/Roguelike/RoguelikeUIBuilder.cs；原 GameHUD Builder 已接入扩展，重建 HUD 不丢经验条绑定。
+卡牌横向三列；DOTween 使用 unscaled 更新，在 timeScale=0 时正常播完：
+  入场：下方180px/0.72倍缩放/轻微旋转，0.09秒交错，0.36秒 OutBack 回弹。
+  0.65秒后开启点击，避免入场误触。
+  选择：当前卡放大至1.09倍并上移40px，其余两卡淡出/缩小/下移，结束后提交。
+  隐藏时清理 Tween；动画中切后台不会偷偷提交选择。
+后台暂停叠加在升级状态上，回来必须点击“继续”；若仍有未选强化则重新显示卡牌，保持时间冻结。
+退出菜单/重开恢复原时间倍率，清空升级状态与本局加成，卡牌预制体复用。
+
+新增美术与内存
+Art/UI/Cards/upgrade_card_kraft.png：内置 image_gen 新生成，纸板堡垒、海军蓝涂鸦、胶带和红旗；实际透明 alpha。
+原稿887×1774，Pillow 仅缩小为256×512，RGBA32。PNG磁盘168706字节。
+三个选项共用同一张卡框；单份纹理像素数据524288字节（0.5MiB），无 mip、不可读。
+RoguelikeBody 字体共用512×512 Alpha8 图集，像素数据262144字节（0.25MiB），移除源 TTF 运行时引用。
+Editor Profiler.GetRuntimeMemorySizeLong 卡框测得1049616字节，含Editor/驱动统计开销；像素数据估算不代表平台实际驻留内存。
+没有把高分辨率原稿放入 Assets。复用现有图标，预览文件在 Editor 目录，不应进入小游戏资源包。
+生成原稿路径、完整提示词与生成模式见 RoguelikeValidation.json，mode=新建生成、透明背景。
+
+验证
+24项 EditMode 通过：原战斗回归、可配置经验、精准阈值、超额连续升级、旧令牌/重复选择拒绝、
+配置快照与重开清空、候选权重/封顶/不足补给、实际多目标射击/溅射、强化数值上限及文案。
+2项 PlayMode 通过：
+  三局真实按钮流程：90秒胜利 / 人为配置快速失败路径 / 重开90秒胜利，同时检查后台暂停、技能、对象池不增长。
+  横排三卡实际 prefab、DOTween 入场与选择、切后台中断选择、确认继续、超额经验连续升级、重复点击、
+  血量与伤害立即更新、原时间倍率恢复、同场景重开后属性清空。
+测试用配置及最高分会恢复；最终正式配置90秒、四阶段、纸飞机45生命、九项默认强化、首级经验40。
+测试结束后，Unity Test Framework 1.1.33 的 BackgroundWatcher 残留回调在退出播放时抛出空引用，已通过脚本域重载清理，没有改动框架包。
+YooAsset 在退出播放销毁异步调度器时会记录 DownloadSchedulerOperation 已中止的提示；不是战斗或卡牌加载失败。
+详细结果与作业ID见 RoguelikeValidation.json。

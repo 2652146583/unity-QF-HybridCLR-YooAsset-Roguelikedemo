@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00e8d8a2e4db85d44a89f746e341d260, type: 3}
+  m_Name: Stress
+  m_EditorClassIdentifier: 
+  Settings:
+    RoundSeconds: 90
+    BaseHealth: 100000
+    RandomSeed: 42
+    HalfWidth: 4.4
+    SpawnY: 14
+    MaxEnemies: 100
+    MaxProjectiles: 256
+    Plane:
+      Name: "\u7EB8\u98DE\u673A"
+      Attack: 0
+      Health: 100000
+      Speed: 0.25
+      Damage: 18
+      AttackInterval: 0.9
+      AttackRange: 0.8
+      ProjectileSpeed: 4.5
+      Score: 30
+      Experience: 10
+    Tank:
+      Name: "\u6A61\u76AE\u5766\u514B"
+      Attack: 1
+      Health: 100000
+      Speed: 0.25
+      Damage: 24
+      AttackInterval: 0.2
+      AttackRange: 20
+      ProjectileSpeed: 0.1
+      Score: 100
+      Experience: 25
+    Phases:
+    - StartSecond: 0
+      Interval: 0.05
+      Batch: 8
+      TankChance: 0.35
+      HealthMultiplier: 1
+      DamageMultiplier: 1
+      SpeedMultiplier: 1
+    Turret:
+      Damage: 1
+      FireInterval: 0.05
+      Range: 30
+      ProjectileSpeed: 0.1
+    Skill:
+      WarningSeconds: 0.45
+      ImpactDelay: 0.12
+      Cooldown: 12
+      Damage: 150
+      Radius: 3.2
+    Growth:
+      Enabled: 0
+      MaxLevel: 12
+      ExperienceCurve: 640000008c000000be000000fa0000004001000090010000ea0100004e020000bc02000034030000b6030000
+      CurveGrowth: 1.25
+      MaxExtraShots: 2
+      MaxSplashRatio: 1.5
+      MaxCooldownReduction: 0.65
+      MinimumFireInterval: 0.08
+      MinimumSkillCooldown: 0.3
+      SupplyScore: 50
+      SupplyRepairRatio: 0.2
+      Upgrades:
+      - Kind: 0
+        Name: "\u8721\u7B14\u52A0\u7C97"
+        Description: "\u70AE\u5854\u4F24\u5BB3\u589E\u52A0{percent}%"
+        Amount: 0.25
+        Radius: 1.3
+        MaxStacks: 0
+        Weight: 1
+      - Kind: 1
+        Name: "\u53D1\u6761\u52A0\u901F"
+        Description: "\u70AE\u5854\u653B\u51FB\u901F\u5EA6\u589E\u52A0{percent}%"
+        Amount: 0.18
+        Radius: 1.3
+        MaxStacks: 0
+        Weight: 1
+      - Kind: 2
+        Name: "\u53CC\u8054\u70AE\u67B6"
+        Description: "\u6BCF\u8F6E\u989D\u5916\u653B\u51FB{amount}\u4E2A\u4E0D\u540C\u76EE\u6807"
+        Amount: 1
+        Radius: 1.3
+        MaxStacks: 2
+        Weight: 0.7
+      - Kind: 3
+        Name: "\u989C\u6599\u5F00\u82B1"
+        Description: "\u70AE\u5F39\u547D\u4E2D\u540E\u5728{radius}\u683C\u5185\u9020\u6210{percent}%\u989D\u5916\u4F24\u5BB3"
+        Amount: 0.35
+        Radius: 1.3
+        MaxStacks: 3
+        Weight: 0.8
+      - Kind: 4
+        Name: "\u91CD\u78C5\u5370\u7AE0"
+        Description: "\u6D82\u9E26\u51B2\u51FB\u4F24\u5BB3\u589E\u52A0{percent}%"
+        Amount: 0.4
+        Radius: 1.3
+        MaxStacks: 4
+        Weight: 1
+      - Kind: 5
+        Name: "\u5927\u53F7\u753B\u5708"
+        Description: "\u6D82\u9E26\u51B2\u51FB\u8303\u56F4\u589E\u52A0{percent}%"
+        Amount: 0.15
+        Radius: 1.3
+        MaxStacks: 3
+        Weight: 1
+      - Kind: 6
+        Name: "\u901F\u5E72\u989C\u6599"
+        Description: "\u6280\u80FD\u51B7\u5374\u51CF\u5C11{percent}%\uFF0C\u7ACB\u5373\u7F29\u77ED\u5269\u4F59\u51B7\u5374"
+        Amount: 0.1
+        Radius: 1.3
+        MaxStacks: 5
+        Weight: 1
+      - Kind: 7
+        Name: "\u7EB8\u7BB1\u52A0\u56FA"
+        Description: "\u751F\u547D\u4E0A\u9650\u589E\u52A0{percent}%\uFF0C\u5E76\u8865\u5145\u589E\u52A0\u7684\u751F\u547D"
+        Amount: 0.2
+        Radius: 1.3
+        MaxStacks: 0
+        Weight: 1
+      - Kind: 8
+        Name: "\u5E94\u6025\u80F6\u5E26"
+        Description: "\u7ACB\u5373\u4FEE\u590D{percent}%\u57FA\u5730\u751F\u547D"
+        Amount: 0.3
+        Radius: 1.3
+        MaxStacks: 0
+        Weight: 0.6

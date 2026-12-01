@@ -1,0 +1,85 @@
+纸箱涂鸦堡垒 — 可复用 TA 技能反馈（Unity 阶段）
+2026-11-29
+
+查看效果
+实战：打开 Assets/Scenes/Main.scene，Play，开始游戏后点击涂鸦冲击。
+独立演示：菜单“纸箱堡垒/TA/打开技能演示场景”，然后 Play。
+演示场景 Assets/Scenes/SkillFeedbackDemo.unity 有 NORMAL、SIMPLE、CAST AGAIN、PAUSE 按钮。
+普通/简化可以即时切换；切档不丢失正在显示的提示圈，也不影响战斗时间或伤害规则。
+也可以选中 SkillFeedbackConfig，在 Inspector 用“切普通档 / 切简化档”作用于正在运行的反馈组件。
+Unity 实际捕获动图：Editor/TA_Comparison.gif（左右分别普通 / 简化），TA_Normal.gif、TA_Simple.gif。
+关键帧：Editor/TA_Normal_05.png、TA_Normal_11.png、TA_Normal_15.png，以及同名 Simple 版本。
+
+三个阶段
+1. 范围提示：固定实际伤害半径的青色手绘圈、半透明填充，普通档带圆周进度和网点。
+2. 释放：提示结束后盖下橙色墨印，普通档另有向外扩散的冲击环、飞散纸屑。
+3. 命中：释放后延迟到达命中点，真正结算范围伤害，并在受伤敌人的位置播放闪星。
+默认时间：提示 .45s，释放到命中 .12s；逻辑以 .02s 固定步长推进，时间会向步长量化。
+提示和释放阶段均不提前扣血；伤害依据命中时敌人是否仍在提示范围内判定。
+目标点在按下技能时锁定，不在蓄力过程中偷偷移动；范围提示的边界与逻辑范围一致。
+后台暂停冻结提示、释放延迟、材质动画和纸屑；重开/回菜单清除未命中的技能与残留表现。
+演示场景的目标不运行战斗模拟，仅用于单独观察材质和三个阶段；实战由 QF System 的事件驱动。
+
+参数入口
+Assets/HotUpdate/Configs/BattleConfig.asset > Settings > Skill：
+Radius 实际伤害半径，WarningSeconds 范围提示时间，ImpactDelay 释放到命中的延迟，Damage 伤害，Cooldown 冷却。
+战斗配置开局复制快照，修改后在下一局生效。
+Assets/HotUpdate/Configs/SkillFeedbackConfig.asset：
+DefaultQuality：启动默认档位；运行时用 SetQuality 或 Inspector 按钮切档。
+WarningColor / ReleaseColor / HitColor / PaperColor：四类表现颜色。
+Intensity：0~2 的透明度强度，不使用 HDR。
+ReleaseSeconds / HitSeconds / PaperSeconds：墨印、命中、纸屑的表现时长。
+HitScale：命中闪星大小。
+NormalHitLimit / SimpleHitLimit：一次技能的命中反馈数量上限，默认8/2。
+PaperCount：普通档纸屑数，默认8。
+PreviewRadius / PreviewWarningSeconds / PreviewImpactDelay：仅独立演示的参数，实战以 BattleConfig 为准。
+颜色和时长在下一次播放时读取，强度也可在播放中调整。
+Assets/Art/VFX/Materials/GraffitiStamp_Normal.mat：
+Marker outline 墨色、Hand drawn edge 手绘边缘强度、Halftone density 网点密度。
+简化材质使用同一 Shader 的 SKILL_SIMPLE 变体，手绘/网点相关参数在该档被编译移除。
+
+关键实现
+Shader：Assets/Art/VFX/Shaders/GraffitiStamp.shader，手写 HLSL/CG。
+用距离场构造提示圈、墨印轮廓和命中闪星；普通档叠加手绘边缘扰动、网点和颗粒阈值溶解。
+进度由 C# 显式传入，没有使用 _Time，确保暂停和重放一致。
+SkillStampGraphic 用一张四边形的 UV0.zw 编码进度、阶段和强度，顶点颜色传入颜色；无需额外 Canvas 顶点通道。
+所有面片共享一个档位材质，不为每个命中或每帧复制材质。
+保留 UGUI Stencil、RectMask2D 的裁剪实现；不用 GrabPass、深度纹理、RenderTexture、后处理或新贴图。
+两个档位材质均被配置资产直接引用，普通/简化 Shader 变体都有资源依赖。
+
+复用方式与架构
+拖入 Assets/HotUpdate/Prefabs/VFX/SkillFeedback.prefab 到任意 Canvas。
+SkillFeedbackPlayer 的公共 API（位置和半径以父 UI 的局部坐标/像素单位传入）：
+Initialize()
+ShowWarning(center, radiusPixels, warningSeconds)
+Release(center, radiusPixels)
+Hit(hitPosition)
+SetQuality(SkillEffectQuality.Normal / Simple)
+Clear()
+命中不由表现组件计算，它只消费调用者提供的位置。
+组件在 CardboardSkill.Runtime 独立表现库中，不依赖 QF、战斗 Model、YooAsset 或场景查找，便于复用。
+实战规则、三阶段计时仍在 HotUpdate 的 QF BattleModel / BattleSystem / Command 中。
+BattleView 通过 SkillWarning / Skill / SkillHit 类型事件调用复用组件；现有 Bind 由官方 QF Designer 生成，共10个。
+Prefab、配置、两档材质、Shader 作为 BattleView 的依赖沿用 YooAsset UI 包加载。
+渲染核心为基础表现库；规则仍在热更程序集，配置/材质/Shader 可随资源包更新。本轮没有生成新的 Player DLL 或 AOT 产物。
+
+两档取舍
+普通：手绘轮廓、圆周进度、网点、颗粒溶解、扩散环、飞散纸屑，默认最多8个独立命中闪星。
+简化：干净圆环/圆形墨印、简单菱形命中；去掉角度运算、三角函数扰动、网点和颗粒计算，取消扩散环与飞散纸屑，默认最多2个独立命中反馈。
+代价：简化档纸感较弱，密集敌群中不能逐个看到独立闪星；逻辑范围、伤害、提示和命中时机完全一致。
+敌人的通用死亡反馈仍保留，不属于本组件取消的纸屑。
+同一三目标演示下，普通档峰值13个效果面片，简化档3个；这是可见面片数，不是 Draw Call 或小游戏 GPU 时间。
+两档复用同一个27面片池（28个Transform，含根节点），预留内存没有随切档释放；简化主要降低片元复杂度和活动覆盖层数。
+新增效果纹理数为0，运行中不创建临时材质、不在每次技能中创建/销毁 GameObject。
+
+验证与范围
+EditMode 12/12：新增提示→释放→命中顺序、提示时不扣血、蓄力暂停和重开取消；原战斗测试通过。
+PlayMode 2/2：真实按钮连续三局（胜利/失败/胜利），以及两档渲染、暂停、即时切档、池复用、共享材质检查。
+三局 BattleView 均为642个Transform，面板实例复用；技能组件自身池为28个Transform。
+Shader 在当前 Unity 编辑器图形后端编译成功，Console 无编译/运行 Error。
+停止播放时可能出现 YooAsset 下载调度操作 aborted 的取消提示。
+测试结束恢复 Time.timeScale=1、采集帧率、后台运行设置、正式战斗配置与测试前最高分。
+按照用户最新要求，本次先完成 Unity 内实现；没有切换构建目标或提交微信运行结果。
+微信开发者工具运行已确认可作为后续平台验收方式，但该项尚未执行。
+
+用时

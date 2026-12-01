@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &1
+MonoBehaviour:
+  m_ObjectHideFlags: 53
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e189374413a3f00468e49d51d8b27a09, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enable: 1
+  useGlobalIl2cpp: 0
+  hybridclrRepoURL: https://gitee.com/focus-creative-games/hybridclr
+  il2cppPlusRepoURL: https://gitee.com/focus-creative-games/il2cpp_plus
+  hotUpdateAssemblyDefinitions:
+  - {fileID: 5897886265953266890, guid: d59125dd353b31e46afa4156c128d072, type: 3}
+  - {fileID: 5897886265953266890, guid: c7ccb8213b38c9a48a44c725d062c8dd, type: 3}
+  - {fileID: 5897886265953266890, guid: f55e6df5b2f2cfc40944f937af89866f, type: 3}
+  hotUpdateAssemblies: []
+  preserveHotUpdateAssemblies: []
+  externalHotUpdateAssembliyDirs: []
+  linkPreserveLevel: 0
+  outputLinkFile: HybridCLR/Generate/link.xml
+  outputAOTGenericReferenceFile: HybridCLR/Generate/AOTGenericReferences.cs
+  maxGenericReferenceIteration: 10
+  maxMethodBridgeGenericIteration: 10

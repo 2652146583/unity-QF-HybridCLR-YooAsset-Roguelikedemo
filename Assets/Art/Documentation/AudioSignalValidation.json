@@ -1,0 +1,250 @@
+{
+  "passed": true,
+  "count": 27,
+  "method": "Read all 16-bit WAV sample buffers: finite, mono/22050, non-clipping, non-silent, exact duration, loop boundary/one-shot fades",
+  "clips": [
+    {
+      "name": "CK_Music_DeskParade",
+      "peak": 0.719970703125,
+      "rms": 0.09624784425682273,
+      "dc": -4.498055732709751e-09,
+      "loop": true,
+      "boundaryStep": 9.1552734375e-05,
+      "passed": true
+    },
+    {
+      "name": "CK_Music_CrayonMarch",
+      "peak": 0.719970703125,
+      "rms": 0.10480413792079264,
+      "dc": 4.93056109162415e-09,
+      "loop": true,
+      "boundaryStep": 0.002044677734375,
+      "passed": true
+    },
+    {
+      "name": "CK_Music_LastPaperWall",
+      "peak": 0.719970703125,
+      "rms": 0.10866973740700764,
+      "dc": -1.3321165054563492e-08,
+      "loop": true,
+      "boundaryStep": 0.002593994140625,
+      "passed": true
+    },
+    {
+      "name": "CK_Shot_1",
+      "peak": 0.602630615234375,
+      "rms": 0.10463910984698357,
+      "dc": -0.0013829494781543569,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_Shot_2",
+      "peak": 0.617279052734375,
+      "rms": 0.11262324620644748,
+      "dc": -0.0012522883734967202,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_Shot_3",
+      "peak": 0.499847412109375,
+      "rms": 0.09079734131149443,
+      "dc": -0.0009772940519213638,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_Hit_1",
+      "peak": 0.649993896484375,
+      "rms": 0.0986379148860458,
+      "dc": -0.0009404333504612264,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_EnemyPop_1",
+      "peak": 0.649993896484375,
+      "rms": 0.0733640943132981,
+      "dc": 9.431615528155707e-05,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_Hit_2",
+      "peak": 0.649993896484375,
+      "rms": 0.11182535874076965,
+      "dc": -0.0005615298263858601,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_EnemyPop_2",
+      "peak": 0.649993896484375,
+      "rms": 0.06364645385133902,
+      "dc": 8.458190133692366e-05,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_TankShot",
+      "peak": 0.55999755859375,
+      "rms": 0.10307286651378879,
+      "dc": -0.0009697332403827417,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_BaseHit",
+      "peak": 0.634063720703125,
+      "rms": 0.08894259806074324,
+      "dc": -0.0005761861464737453,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_SkillDraw",
+      "peak": 0.649993896484375,
+      "rms": 0.12161790118016395,
+      "dc": -1.0831438553682343e-07,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_SkillSwing",
+      "peak": 0.649993896484375,
+      "rms": 0.11939221464143529,
+      "dc": -2.0375808019967247e-06,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_SkillStamp",
+      "peak": 0.649993896484375,
+      "rms": 0.07755865284061964,
+      "dc": -0.0003541461259431934,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_Splash",
+      "peak": 0.649993896484375,
+      "rms": 0.061863612416730156,
+      "dc": -0.0005137627057096559,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_Click",
+      "peak": 0.649993896484375,
+      "rms": 0.1664034344519155,
+      "dc": -0.00014802063403486395,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_CardDeal",
+      "peak": 0.649993896484375,
+      "rms": 0.14134558871239725,
+      "dc": -1.2210287326620433e-07,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_CardPick",
+      "peak": 0.649993896484375,
+      "rms": 0.12502577352561467,
+      "dc": -0.0001685732886904762,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_LevelUp",
+      "peak": 0.649993896484375,
+      "rms": 0.1408061556338127,
+      "dc": -1.112347085122143e-05,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_Wave",
+      "peak": 0.649993896484375,
+      "rms": 0.14954874711329705,
+      "dc": -0.00011121039127456539,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_Start",
+      "peak": 0.649993896484375,
+      "rms": 0.1361872458710723,
+      "dc": -8.346392304028092e-05,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_Pause",
+      "peak": 0.649993896484375,
+      "rms": 0.1259722755595318,
+      "dc": 1.051598464113838e-05,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_Resume",
+      "peak": 0.649993896484375,
+      "rms": 0.1263062101917557,
+      "dc": -1.8020811351982968e-05,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_Win",
+      "peak": 0.649993896484375,
+      "rms": 0.09258229280593033,
+      "dc": -4.028218332289056e-06,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_Lose",
+      "peak": 0.649993896484375,
+      "rms": 0.10489532708121752,
+      "dc": -2.1479946145124716e-06,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    },
+    {
+      "name": "CK_Audio_Showcase",
+      "peak": 0.719970703125,
+      "rms": 0.08306036082879222,
+      "dc": -9.38577520259998e-06,
+      "loop": false,
+      "boundaryStep": 0.0,
+      "passed": true
+    }
+  ]
+}

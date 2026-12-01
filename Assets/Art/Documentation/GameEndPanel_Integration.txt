@@ -1,0 +1,66 @@
+纸箱涂鸦堡垒 — GameEndPanel
+日期：2026-11-29；使用 Unity MCP 拼装并检查实际面板流转。
+
+内容
+胜利：“守点成功”、奖杯、得分、新纪录提示、最高分、坚持秒数、“再守一局”“返回主界面”。
+失败：“基地失守”、破心、得分、最高分、坚持秒数、“重新开始”“返回主界面”。
+较低得分不会覆盖最高分；输赢均可刷新个人最高分。
+数值滚动、纸板弹入和图标反馈使用 DOTween 非缩放时间，结算冻结战斗时间时仍可播放。
+复用既有战场背景与 UI 图集，没有新增大图；补充 EndBody 512×512 静态字体，源 TTF 不进入运行时依赖。
+
+位置与绑定
+Assets/HotUpdate/Prefabs/UI/GameEndPanel.prefab
+Assets/HotUpdate/Scripts/UI/GameEndPanel/GameEndPanel.cs
+Assets/HotUpdate/Scripts/UI/GameEndPanel/GameEndPanel.Designer.cs
+Assets/Editor/MainMenu/GameEndPanelBuilder.cs
+继承 QFramework.Game.GameEndPanel : UIPanel，仍在 HotUpdate 程序集。
+14 个 QF Bind：Backdrop、SafeArea、Content、ResultCard、TitleText、ResultIcon、SubtitleText、
+ScoreText、NewRecord、BestScoreText、SurvivedText、RetryButton、RetryLabel、HomeButton。
+Designer 通过 QFramework 官方 UIPanelDesignerTemplate 生成。
+
+运行流程
+MainPanel -> 开始 -> GameHUD -> EndGame(...) -> GameEndPanel -> 重开或返回菜单。
+继续使用 QF UIManager.OpenUIAsync + YooAssetPanelLoaderPool；通过 UniTask 等待异步打开。
+HUD 显示后隐藏 MainPanel，结算显示后隐藏 HUD。所有面板流转不切换场景。
+已打开的 HUD 和结算面板会复用，避免重复实例或重复监听。
+
+战斗接入
+GameRoot.EndGame(bool won, int score, float survivedSeconds) 返回是否接受本次结算。
+例如：EndGame(true, 1200, 90f)。
+只能在 HUD 活跃且没有面板切换/结算进行时提交；连续提交只接受一次。
+战斗模块应在坚持时间到达或基地生命耗尽时调用此接口。当前 UI 仍不自行计时、刷怪或判断胜负。
+GameRoot.GameEnded(bool,int) 可供战斗模块停止本局；MenuRequested 可供返回主界面时清理世界。
+结算时保存并冻结 Time.timeScale；重开、回菜单和宿主销毁时恢复原值。
+HUD 输入在结算打开期间禁用，下一局会正确恢复并重置显示。
+
+存档
+Assets/HotUpdate/Scripts/Utility/BestScoreStore.cs 通过 QF IUtility 管理最高分。
+PlayerPrefs key：CardboardKeep.BestScore.v1。
+只有更高得分才 SetInt + Save，结算视图不直接读写存档。
+重开时最高分保留；新增结果会重新加载并比较已保存数值。
+编辑器停止/重新播放已验证保留；真实小游戏关闭重进及存储适配仍需目标平台验收。
+
+编辑器预览
+打开 Main.scene，Play，进入 HUD 后：
+纸箱堡垒/预览结算/胜利（先进入 HUD）
+纸箱堡垒/预览结算/失败（先进入 HUD）
+预览调用仅编辑器编译的 PreviewEndGame，显示样例数据，不写入玩家最高分。
+重建面板使用“纸箱堡垒/构建 GameEndPanel”。
+
+检查结果
+14 个 Bind 引用有效，两颗按钮正常。
+胜利 1200 分保存为最高 1200，并显示新纪录。
+重开回 HUD，血量恢复 1000/1000，输入和时间恢复；连续点击不会多开一局。
+失败 480 分保留最高 1200，切换为破心与失败文案，新纪录标记隐藏。
+第三次结算 1800 分更新最高分；面板实例仍为 1。
+重复提交分数 9999 的结算请求被拒绝，未污染最高分。
+预览 9000 分没有改写已保存的 1800。
+停止并重新播放后读到 1800；QA 完成后已恢复测试前的存档状态。
+暂停中进入结算可正常重开/回菜单；恢复 Time.timeScale=1。
+Main.scene、TestGameEndPanel.unity 的流转场景数始终为 1。
+540×960、540×1200 已实际检查，截图在 Documentation/Editor/GameEndPanel_*.png。
+运行中 Console 无 Error / Warning。停止播放时观察到 YooAsset DownloadSchedulerOperation 取消提示。
+详见 GameEndPanelValidation.json；没有执行真实 CDN、HybridCLR Player 构建或小游戏真机测试。
+
+范围与后续
+UI 闭环与结果提交接口已连通；战斗规则与模拟仍由后续模块接入。

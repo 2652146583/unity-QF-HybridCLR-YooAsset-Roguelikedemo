@@ -1,0 +1,54 @@
+{
+  "date": "2026-11-29",
+  "status": "PASS",
+  "tool": "Unity MCP",
+  "editorMode": "EditorSimulateMode",
+  "mainPrefab": "Assets/HotUpdate/Prefabs/UI/MainPanel.prefab",
+  "namespace": "QFramework.Game",
+  "qfBindings": [
+    "Background",
+    "SafeArea",
+    "Content",
+    "TitleLogo",
+    "StartButton"
+  ],
+  "singleSceneEntry": {
+    "scene": "Assets/Scenes/Main.scene",
+    "scenes": 1,
+    "main": true,
+    "loading": false,
+    "launcher": false
+  },
+  "startButton": {
+    "panel": "QFramework.Game.MainPanel",
+    "before": 0,
+    "after": 1,
+    "buttons": 1,
+    "scene": "Assets/Scenes/TestUIPanels/TestMainPanel.unity",
+    "loadedSceneCount": 1,
+    "screen": [
+      540,
+      960
+    ],
+    "pool": "QFramework.YooAssetPanelLoaderPool"
+  },
+  "checkedResolutions": [
+    [
+      540,
+      960
+    ],
+    [
+      540,
+      1200
+    ]
+  ],
+  "consoleErrors": 0,
+  "consoleWarnings": 1,
+  "scope": "MainPanel UI and loading handoff. StartGameRequested is an event hook; battle gameplay is not implemented by this UI change.",
+  "notRun": [
+    "CDN/player HybridCLR build",
+    "Mini-game device profiling"
+  ],
+  "runtimeConsoleWarnings": 0,
+  "editorStopWarning": "Async operation 'DownloadSchedulerOperation' has been aborted."
+}

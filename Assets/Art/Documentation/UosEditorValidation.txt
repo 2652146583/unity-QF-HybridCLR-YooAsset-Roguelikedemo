@@ -1,0 +1,30 @@
+UOS 编辑器联机验证（2026-11-29）
+
+问题
+MiniGame 活动构建目标下，EditorPlayMode 被设为 HostPlayMode。
+YooAsset 3.0.7 的 Builtin/Sandbox 初始化代码受 UNITY_WEBGL 限制，编辑器也会拒绝该模式。
+因此启动在初始化阶段失败，尚未请求云端版本。AudioKit 的初始化日志与此错误无关。
+
+修改
+LaunchConfig.asset：EditorPlayMode = WebPlayMode；LoadDllFromBundleInEditor = false。
+保留现有 UOS 地址、平台目录映射、版本目录和运行时模式字段。
+LaunchConfig.CurrentPlayMode：UNITY_EDITOR && UNITY_WEBGL 下将误设的 HostPlayMode 映射为 WebPlayMode。
+EditorSimulateMode 保持原有行为，桌面目标仍使用 HostPlayMode。
+PatchService 的 Web 成功提示明确说明资源随后按需下载，避免误解为不访问网络。
+
+实测
+团结引擎 2022.3.62t16，WindowsEditor，活动目标 MiniGame，Main.scene。
+模式选择回归测试 3/3 通过，脚本编译成功。
+实际 WebNetworkFileSystem 初始化成功，UOS 返回资源版本 20261129.195235。
+远程资源清单加载成功，GameRoot.IsMainPanelReady = true。
+原 BuiltinFileSystem 平台错误不再发生。
+已退出播放，保留 Main.scene；临时开启的后台运行设置已恢复。
+
+限制与后续构建
+本次加载的是 MiniGame 资源包，Windows 编辑器实际出现 CK_* 音频格式不支持错误。
+这次验证证明远程版本、清单、UI 加载链路可用，不代表目标平台音频验证完成。
+完整小游戏声音效果应在微信开发者工具验证；完整 Windows 编辑器云端测试应构建并上传 PC 资源。
+没有修改音频质量、源素材或线上资源，没有执行云端上传。
+本次启动器源码修改会使 HotUpdateBuildState 指纹过期。
+再次导出小游戏前先执行“热更工具/4a”，然后重新构建资源包及播放器。
+当前云端 20261129.195235 不包含本次启动器代码；启动器为随包发布的 AOT 代码。

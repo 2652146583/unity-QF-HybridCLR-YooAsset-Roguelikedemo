@@ -1,0 +1,13 @@
+团结 TextMeshPro 3.0.9 本地修复：IBW-784
+
+修改文件：Scripts/Runtime/TMPro_UGUI_Private.cs
+原 SetArraySizes 执行 Begin/End；它调用的 SetArraySizesWithoutATP 也在正常及提前返回处执行 End。
+普通 UGUI 文字路径因此一次 Begin 对应两次 End，Profiler 报 TMP.SetArraySizes 不匹配。
+
+修复：保留外层 Begin，用 try/finally 确保唯一 End；移除内层普通排版方法中的两处 End。
+字体、字形、布局、材质和渲染计算未改动；3D TMP 路径未做无关修改。
+包通过 Unity Package Manager Embed 保存在工程 Packages 目录，避免 Library 缓存重建丢失修复。
+升级 TMP／团结引擎时应核对上游是否已修复，再决定是否保留该补丁。
+
+官方问题记录：https://issuereporter.unity.cn/issue/IBW-784
+本地修改日期：2026-11-29。

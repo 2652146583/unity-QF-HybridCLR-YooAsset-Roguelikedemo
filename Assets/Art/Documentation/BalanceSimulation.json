@@ -1,0 +1,1862 @@
+{
+    "Samples": [
+        {
+            "Seed": 1,
+            "UseSkill": false,
+            "Choices": "rotating",
+            "Result": "Lost",
+            "Seconds": 58.941158294677737,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1200,
+            "Level": 3,
+            "Kills": 38,
+            "SkillCasts": 0,
+            "PeakEnemies": 28,
+            "UpgradeSeconds": [
+                14.520142555236817,
+                34.78060531616211
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1200,
+                1200,
+                1080
+            ],
+            "Upgrades": [
+                "纸箱加固",
+                "蜡笔加粗"
+            ]
+        },
+        {
+            "Seed": 1,
+            "UseSkill": false,
+            "Choices": "offensive",
+            "Result": "Lost",
+            "Seconds": 85.79761505126953,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1200,
+            "Level": 6,
+            "Kills": 85,
+            "SkillCasts": 0,
+            "PeakEnemies": 31,
+            "UpgradeSeconds": [
+                14.520142555236817,
+                31.04051971435547,
+                40.7607421875,
+                56.6211051940918,
+                76.47917938232422
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                506
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "蜡笔加粗",
+                "发条加速",
+                "重磅印章",
+                "纸箱加固"
+            ]
+        },
+        {
+            "Seed": 1,
+            "UseSkill": true,
+            "Choices": "rotating",
+            "Result": "Lost",
+            "Seconds": 76.47917938232422,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1200,
+            "Level": 6,
+            "Kills": 75,
+            "SkillCasts": 5,
+            "PeakEnemies": 23,
+            "UpgradeSeconds": [
+                14.520142555236817,
+                33.38057327270508,
+                47.26089096069336,
+                59.98118209838867,
+                75.65931701660156
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1200,
+                1200,
+                1200,
+                1170,
+                10
+            ],
+            "Upgrades": [
+                "纸箱加固",
+                "蜡笔加粗",
+                "重磅印章",
+                "速干颜料",
+                "蜡笔加粗"
+            ]
+        },
+        {
+            "Seed": 1,
+            "UseSkill": true,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 0.9139999747276306,
+            "Health": 914,
+            "MaxHealth": 1000,
+            "Level": 7,
+            "Kills": 104,
+            "SkillCasts": 6,
+            "PeakEnemies": 22,
+            "UpgradeSeconds": [
+                14.520142555236817,
+                30.860515594482423,
+                39.30070877075195,
+                54.42105484008789,
+                71.6399917602539,
+                87.23737335205078
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                962,
+                914
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "蜡笔加粗",
+                "发条加速",
+                "重磅印章",
+                "蜡笔加粗",
+                "发条加速"
+            ]
+        },
+        {
+            "Seed": 17,
+            "UseSkill": false,
+            "Choices": "rotating",
+            "Result": "Lost",
+            "Seconds": 61.14120864868164,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1200,
+            "Level": 4,
+            "Kills": 43,
+            "SkillCasts": 0,
+            "PeakEnemies": 25,
+            "UpgradeSeconds": [
+                14.420140266418457,
+                32.400550842285159,
+                59.78117752075195
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1170,
+                278
+            ],
+            "Upgrades": [
+                "重磅印章",
+                "纸箱加固",
+                "重磅印章"
+            ]
+        },
+        {
+            "Seed": 17,
+            "UseSkill": false,
+            "Choices": "offensive",
+            "Result": "Lost",
+            "Seconds": 69.44036102294922,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1000,
+            "Level": 4,
+            "Kills": 56,
+            "SkillCasts": 0,
+            "PeakEnemies": 25,
+            "UpgradeSeconds": [
+                14.420140266418457,
+                32.400550842285159,
+                50.620967864990237
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                880
+            ],
+            "Upgrades": [
+                "重磅印章",
+                "蜡笔加粗",
+                "发条加速"
+            ]
+        },
+        {
+            "Seed": 17,
+            "UseSkill": true,
+            "Choices": "rotating",
+            "Result": "Lost",
+            "Seconds": 79.51866912841797,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1400,
+            "Level": 5,
+            "Kills": 74,
+            "SkillCasts": 5,
+            "PeakEnemies": 29,
+            "UpgradeSeconds": [
+                14.420140266418457,
+                30.860515594482423,
+                46.6608772277832,
+                64.8811264038086
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1200,
+                1200,
+                568
+            ],
+            "Upgrades": [
+                "重磅印章",
+                "纸箱加固",
+                "大号画圈",
+                "纸箱加固"
+            ]
+        },
+        {
+            "Seed": 17,
+            "UseSkill": true,
+            "Choices": "offensive",
+            "Result": "Lost",
+            "Seconds": 80.93843078613281,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1000,
+            "Level": 5,
+            "Kills": 79,
+            "SkillCasts": 5,
+            "PeakEnemies": 27,
+            "UpgradeSeconds": [
+                14.420140266418457,
+                30.860515594482423,
+                44.860836029052737,
+                65.60100555419922
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                354
+            ],
+            "Upgrades": [
+                "重磅印章",
+                "蜡笔加粗",
+                "发条加速",
+                "蜡笔加粗"
+            ]
+        },
+        {
+            "Seed": 42,
+            "UseSkill": false,
+            "Choices": "rotating",
+            "Result": "Lost",
+            "Seconds": 59.14116287231445,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1200,
+            "Level": 3,
+            "Kills": 39,
+            "SkillCasts": 0,
+            "PeakEnemies": 27,
+            "UpgradeSeconds": [
+                14.56014347076416,
+                34.740604400634769
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1200,
+                1200,
+                1080
+            ],
+            "Upgrades": [
+                "纸箱加固",
+                "大号画圈"
+            ]
+        },
+        {
+            "Seed": 42,
+            "UseSkill": false,
+            "Choices": "offensive",
+            "Result": "Lost",
+            "Seconds": 64.72115325927735,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1000,
+            "Level": 4,
+            "Kills": 49,
+            "SkillCasts": 0,
+            "PeakEnemies": 25,
+            "UpgradeSeconds": [
+                14.56014347076416,
+                33.90058517456055,
+                49.020931243896487
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                970,
+                610
+            ],
+            "Upgrades": [
+                "颜料开花",
+                "蜡笔加粗",
+                "蜡笔加粗"
+            ]
+        },
+        {
+            "Seed": 42,
+            "UseSkill": true,
+            "Choices": "rotating",
+            "Result": "Lost",
+            "Seconds": 70.50018310546875,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1200,
+            "Level": 5,
+            "Kills": 57,
+            "SkillCasts": 4,
+            "PeakEnemies": 26,
+            "UpgradeSeconds": [
+                14.56014347076416,
+                34.2205924987793,
+                47.640899658203128,
+                63.90127182006836
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1200,
+                1200,
+                1200,
+                1170
+            ],
+            "Upgrades": [
+                "纸箱加固",
+                "大号画圈",
+                "蜡笔加粗",
+                "重磅印章"
+            ]
+        },
+        {
+            "Seed": 42,
+            "UseSkill": true,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 0.9620000123977661,
+            "Health": 962,
+            "MaxHealth": 1000,
+            "Level": 7,
+            "Kills": 110,
+            "SkillCasts": 6,
+            "PeakEnemies": 18,
+            "UpgradeSeconds": [
+                14.56014347076416,
+                32.96056365966797,
+                45.200843811035159,
+                59.64117431640625,
+                70.52017974853516,
+                83.63797760009766
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                962
+            ],
+            "Upgrades": [
+                "颜料开花",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "双联炮架",
+                "颜料开花",
+                "发条加速"
+            ]
+        },
+        {
+            "Seed": 101,
+            "UseSkill": false,
+            "Choices": "rotating",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1200,
+            "MaxHealth": 1200,
+            "Level": 7,
+            "Kills": 110,
+            "SkillCasts": 0,
+            "PeakEnemies": 16,
+            "UpgradeSeconds": [
+                14.280137062072754,
+                29.940494537353517,
+                43.10079574584961,
+                55.421077728271487,
+                69.76030731201172,
+                87.21737670898438
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1200
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "颜料开花",
+                "双联炮架",
+                "重磅印章",
+                "颜料开花",
+                "纸箱加固"
+            ]
+        },
+        {
+            "Seed": 101,
+            "UseSkill": false,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 7,
+            "Kills": 113,
+            "SkillCasts": 0,
+            "PeakEnemies": 13,
+            "UpgradeSeconds": [
+                14.280137062072754,
+                29.940494537353517,
+                43.10079574584961,
+                55.421077728271487,
+                68.14057922363281,
+                86.83744049072266
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "颜料开花",
+                "双联炮架",
+                "发条加速",
+                "发条加速",
+                "蜡笔加粗"
+            ]
+        },
+        {
+            "Seed": 101,
+            "UseSkill": true,
+            "Choices": "rotating",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1200,
+            "MaxHealth": 1200,
+            "Level": 7,
+            "Kills": 115,
+            "SkillCasts": 6,
+            "PeakEnemies": 12,
+            "UpgradeSeconds": [
+                14.280137062072754,
+                28.740467071533204,
+                41.9007682800293,
+                55.441078186035159,
+                68.22056579589844,
+                83.91793060302735
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1200
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "颜料开花",
+                "双联炮架",
+                "重磅印章",
+                "颜料开花",
+                "纸箱加固"
+            ]
+        },
+        {
+            "Seed": 101,
+            "UseSkill": true,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 7,
+            "Kills": 116,
+            "SkillCasts": 6,
+            "PeakEnemies": 11,
+            "UpgradeSeconds": [
+                14.280137062072754,
+                28.740467071533204,
+                41.9007682800293,
+                55.441078186035159,
+                67.82063293457031,
+                83.63797760009766
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "颜料开花",
+                "双联炮架",
+                "发条加速",
+                "发条加速",
+                "蜡笔加粗"
+            ]
+        },
+        {
+            "Seed": 203,
+            "UseSkill": false,
+            "Choices": "rotating",
+            "Result": "Lost",
+            "Seconds": 62.10123062133789,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1200,
+            "Level": 4,
+            "Kills": 43,
+            "SkillCasts": 0,
+            "PeakEnemies": 27,
+            "UpgradeSeconds": [
+                14.300137519836426,
+                33.06056594848633,
+                54.40105438232422
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1140,
+                240
+            ],
+            "Upgrades": [
+                "颜料开花",
+                "纸箱加固",
+                "重磅印章"
+            ]
+        },
+        {
+            "Seed": 203,
+            "UseSkill": false,
+            "Choices": "offensive",
+            "Result": "Lost",
+            "Seconds": 65.16107940673828,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1000,
+            "Level": 4,
+            "Kills": 50,
+            "SkillCasts": 0,
+            "PeakEnemies": 25,
+            "UpgradeSeconds": [
+                14.300137519836426,
+                31.440528869628908,
+                50.56096649169922
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                550
+            ],
+            "Upgrades": [
+                "蜡笔加粗",
+                "颜料开花",
+                "发条加速"
+            ]
+        },
+        {
+            "Seed": 203,
+            "UseSkill": true,
+            "Choices": "rotating",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 0.6614285707473755,
+            "Health": 926,
+            "MaxHealth": 1400,
+            "Level": 7,
+            "Kills": 103,
+            "SkillCasts": 6,
+            "PeakEnemies": 22,
+            "UpgradeSeconds": [
+                14.300137519836426,
+                30.060497283935548,
+                47.640899658203128,
+                59.64117431640625,
+                71.6399917602539,
+                86.89743041992188
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1200,
+                1110,
+                1022,
+                926
+            ],
+            "Upgrades": [
+                "颜料开花",
+                "纸箱加固",
+                "重磅印章",
+                "双联炮架",
+                "纸箱加固",
+                "蜡笔加粗"
+            ]
+        },
+        {
+            "Seed": 203,
+            "UseSkill": true,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 7,
+            "Kills": 113,
+            "SkillCasts": 6,
+            "PeakEnemies": 15,
+            "UpgradeSeconds": [
+                14.300137519836426,
+                29.260478973388673,
+                42.58078384399414,
+                58.081138610839847,
+                70.3202133178711,
+                82.93809509277344
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "蜡笔加粗",
+                "颜料开花",
+                "发条加速",
+                "双联炮架",
+                "双联炮架",
+                "蜡笔加粗"
+            ]
+        },
+        {
+            "Seed": 404,
+            "UseSkill": false,
+            "Choices": "rotating",
+            "Result": "Lost",
+            "Seconds": 54.00104522705078,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1000,
+            "Level": 3,
+            "Kills": 36,
+            "SkillCasts": 0,
+            "PeakEnemies": 21,
+            "UpgradeSeconds": [
+                14.580143928527832,
+                33.28057098388672
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                940
+            ],
+            "Upgrades": [
+                "重磅印章",
+                "大号画圈"
+            ]
+        },
+        {
+            "Seed": 404,
+            "UseSkill": false,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 7,
+            "Kills": 114,
+            "SkillCasts": 0,
+            "PeakEnemies": 14,
+            "UpgradeSeconds": [
+                14.580143928527832,
+                29.960494995117189,
+                41.64076232910156,
+                58.1811408996582,
+                71.14007568359375,
+                88.5571517944336
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "双联炮架",
+                "发条加速",
+                "蜡笔加粗"
+            ]
+        },
+        {
+            "Seed": 404,
+            "UseSkill": true,
+            "Choices": "rotating",
+            "Result": "Lost",
+            "Seconds": 88.63713836669922,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1000,
+            "Level": 6,
+            "Kills": 100,
+            "SkillCasts": 6,
+            "PeakEnemies": 26,
+            "UpgradeSeconds": [
+                14.580143928527832,
+                32.920562744140628,
+                47.640899658203128,
+                62.64124298095703,
+                75.89927673339844
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                910,
+                568
+            ],
+            "Upgrades": [
+                "重磅印章",
+                "大号画圈",
+                "颜料开花",
+                "颜料开花",
+                "重磅印章"
+            ]
+        },
+        {
+            "Seed": 404,
+            "UseSkill": true,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 7,
+            "Kills": 116,
+            "SkillCasts": 6,
+            "PeakEnemies": 11,
+            "UpgradeSeconds": [
+                14.580143928527832,
+                30.020496368408204,
+                41.18075180053711,
+                57.681129455566409,
+                71.14007568359375,
+                86.3575210571289
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "双联炮架",
+                "发条加速",
+                "蜡笔加粗"
+            ]
+        }
+    ],
+    "Baseline": [
+        {
+            "Seed": 1,
+            "UseSkill": false,
+            "Choices": "rotating",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 0.46000000834465029,
+            "Health": 552,
+            "MaxHealth": 1200,
+            "Level": 8,
+            "Kills": 96,
+            "SkillCasts": 0,
+            "PeakEnemies": 25,
+            "UpgradeSeconds": [
+                7.279994010925293,
+                14.520142555236817,
+                27.180431365966798,
+                36.20063781738281,
+                52.241004943847659,
+                65.46102905273438,
+                75.1194076538086
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1200,
+                1200,
+                1200,
+                1056,
+                552,
+                552
+            ],
+            "Upgrades": [
+                "纸箱加固",
+                "蜡笔加粗",
+                "重磅印章",
+                "速干颜料",
+                "蜡笔加粗",
+                "发条加速",
+                "大号画圈"
+            ]
+        },
+        {
+            "Seed": 1,
+            "UseSkill": false,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 9,
+            "Kills": 113,
+            "SkillCasts": 0,
+            "PeakEnemies": 11,
+            "UpgradeSeconds": [
+                7.279994010925293,
+                14.520142555236817,
+                27.180431365966798,
+                32.84056091308594,
+                41.74076461791992,
+                52.70101547241211,
+                68.66049194335938,
+                83.1580581665039
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "蜡笔加粗",
+                "发条加速",
+                "重磅印章",
+                "蜡笔加粗",
+                "发条加速",
+                "重磅印章",
+                "蜡笔加粗"
+            ]
+        },
+        {
+            "Seed": 1,
+            "UseSkill": true,
+            "Choices": "rotating",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1200,
+            "MaxHealth": 1200,
+            "Level": 9,
+            "Kills": 119,
+            "SkillCasts": 7,
+            "PeakEnemies": 12,
+            "UpgradeSeconds": [
+                7.279994010925293,
+                14.520142555236817,
+                25.08038330078125,
+                35.10061264038086,
+                43.40080261230469,
+                53.86104202270508,
+                68.00060272216797,
+                78.79878997802735
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1200,
+                1200,
+                1200,
+                1200,
+                1200,
+                1200
+            ],
+            "Upgrades": [
+                "纸箱加固",
+                "蜡笔加粗",
+                "重磅印章",
+                "速干颜料",
+                "蜡笔加粗",
+                "发条加速",
+                "重磅印章",
+                "重磅印章"
+            ]
+        },
+        {
+            "Seed": 1,
+            "UseSkill": true,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 9,
+            "Kills": 113,
+            "SkillCasts": 6,
+            "PeakEnemies": 11,
+            "UpgradeSeconds": [
+                7.279994010925293,
+                14.520142555236817,
+                25.08038330078125,
+                32.84056091308594,
+                41.74076461791992,
+                52.70101547241211,
+                68.66049194335938,
+                83.1580581665039
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "蜡笔加粗",
+                "发条加速",
+                "重磅印章",
+                "蜡笔加粗",
+                "发条加速",
+                "重磅印章",
+                "蜡笔加粗"
+            ]
+        },
+        {
+            "Seed": 17,
+            "UseSkill": false,
+            "Choices": "rotating",
+            "Result": "Lost",
+            "Seconds": 81.17839050292969,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1400,
+            "Level": 7,
+            "Kills": 74,
+            "SkillCasts": 0,
+            "PeakEnemies": 29,
+            "UpgradeSeconds": [
+                6.999994277954102,
+                14.420140266418457,
+                25.240386962890626,
+                36.640647888183597,
+                52.321006774902347,
+                72.67981719970703
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1200,
+                1200,
+                1400,
+                1400,
+                674
+            ],
+            "Upgrades": [
+                "重磅印章",
+                "纸箱加固",
+                "大号画圈",
+                "纸箱加固",
+                "大号画圈",
+                "颜料开花"
+            ]
+        },
+        {
+            "Seed": 17,
+            "UseSkill": false,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 9,
+            "Kills": 115,
+            "SkillCasts": 0,
+            "PeakEnemies": 9,
+            "UpgradeSeconds": [
+                6.999994277954102,
+                14.420140266418457,
+                25.240386962890626,
+                35.680625915527347,
+                45.22084426879883,
+                57.681129455566409,
+                68.16057586669922,
+                85.27770233154297
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "重磅印章",
+                "蜡笔加粗",
+                "发条加速",
+                "双联炮架",
+                "发条加速",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "双联炮架"
+            ]
+        },
+        {
+            "Seed": 17,
+            "UseSkill": true,
+            "Choices": "rotating",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1400,
+            "MaxHealth": 1400,
+            "Level": 9,
+            "Kills": 110,
+            "SkillCasts": 6,
+            "PeakEnemies": 15,
+            "UpgradeSeconds": [
+                6.999994277954102,
+                14.420140266418457,
+                24.400367736816408,
+                34.640602111816409,
+                46.64087677001953,
+                58.641151428222659,
+                70.6401596069336,
+                84.77778625488281
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1200,
+                1200,
+                1400,
+                1400,
+                1400,
+                1400
+            ],
+            "Upgrades": [
+                "重磅印章",
+                "纸箱加固",
+                "大号画圈",
+                "纸箱加固",
+                "大号画圈",
+                "颜料开花",
+                "蜡笔加粗",
+                "速干颜料"
+            ]
+        },
+        {
+            "Seed": 17,
+            "UseSkill": true,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 9,
+            "Kills": 115,
+            "SkillCasts": 6,
+            "PeakEnemies": 8,
+            "UpgradeSeconds": [
+                6.999994277954102,
+                14.420140266418457,
+                24.400367736816408,
+                34.640602111816409,
+                45.22084426879883,
+                57.681129455566409,
+                68.16057586669922,
+                82.63814544677735
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "重磅印章",
+                "蜡笔加粗",
+                "发条加速",
+                "双联炮架",
+                "发条加速",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "双联炮架"
+            ]
+        },
+        {
+            "Seed": 42,
+            "UseSkill": false,
+            "Choices": "rotating",
+            "Result": "Lost",
+            "Seconds": 78.69880676269531,
+            "HealthRatio": 0.0,
+            "Health": 0,
+            "MaxHealth": 1400,
+            "Level": 7,
+            "Kills": 68,
+            "SkillCasts": 0,
+            "PeakEnemies": 30,
+            "UpgradeSeconds": [
+                6.9399943351745609,
+                14.56014347076416,
+                25.040382385253908,
+                37.64067077636719,
+                49.680946350097659,
+                72.01992797851563
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1200,
+                1200,
+                1200,
+                1376,
+                464
+            ],
+            "Upgrades": [
+                "纸箱加固",
+                "大号画圈",
+                "蜡笔加粗",
+                "重磅印章",
+                "纸箱加固",
+                "发条加速"
+            ]
+        },
+        {
+            "Seed": 42,
+            "UseSkill": false,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 9,
+            "Kills": 116,
+            "SkillCasts": 0,
+            "PeakEnemies": 7,
+            "UpgradeSeconds": [
+                6.9399943351745609,
+                14.56014347076416,
+                25.040382385253908,
+                34.58060073852539,
+                42.22077560424805,
+                55.841087341308597,
+                66.68082427978516,
+                82.11823272705078
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "颜料开花",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "双联炮架",
+                "颜料开花",
+                "发条加速",
+                "蜡笔加粗",
+                "发条加速"
+            ]
+        },
+        {
+            "Seed": 42,
+            "UseSkill": true,
+            "Choices": "rotating",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1400,
+            "MaxHealth": 1400,
+            "Level": 9,
+            "Kills": 116,
+            "SkillCasts": 6,
+            "PeakEnemies": 11,
+            "UpgradeSeconds": [
+                6.9399943351745609,
+                14.56014347076416,
+                23.500347137451173,
+                35.5006217956543,
+                46.44087219238281,
+                58.0411376953125,
+                70.48018646240235,
+                82.11823272705078
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1200,
+                1200,
+                1200,
+                1400,
+                1400,
+                1400
+            ],
+            "Upgrades": [
+                "纸箱加固",
+                "大号画圈",
+                "蜡笔加粗",
+                "重磅印章",
+                "纸箱加固",
+                "发条加速",
+                "蜡笔加粗",
+                "发条加速"
+            ]
+        },
+        {
+            "Seed": 42,
+            "UseSkill": true,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 9,
+            "Kills": 116,
+            "SkillCasts": 6,
+            "PeakEnemies": 7,
+            "UpgradeSeconds": [
+                6.9399943351745609,
+                14.56014347076416,
+                23.500347137451173,
+                34.58060073852539,
+                42.22077560424805,
+                55.841087341308597,
+                66.68082427978516,
+                82.11823272705078
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "颜料开花",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "双联炮架",
+                "颜料开花",
+                "发条加速",
+                "蜡笔加粗",
+                "发条加速"
+            ]
+        },
+        {
+            "Seed": 101,
+            "UseSkill": false,
+            "Choices": "rotating",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1200,
+            "MaxHealth": 1200,
+            "Level": 9,
+            "Kills": 113,
+            "SkillCasts": 0,
+            "PeakEnemies": 9,
+            "UpgradeSeconds": [
+                6.859994411468506,
+                14.280137062072754,
+                26.56041717529297,
+                31.420528411865236,
+                42.78078842163086,
+                54.02104568481445,
+                66.70082092285156,
+                84.77778625488281
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1200,
+                1200,
+                1200
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "颜料开花",
+                "双联炮架",
+                "重磅印章",
+                "颜料开花",
+                "纸箱加固",
+                "速干颜料",
+                "速干颜料"
+            ]
+        },
+        {
+            "Seed": 101,
+            "UseSkill": false,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 9,
+            "Kills": 114,
+            "SkillCasts": 0,
+            "PeakEnemies": 9,
+            "UpgradeSeconds": [
+                6.859994411468506,
+                14.280137062072754,
+                26.56041717529297,
+                31.420528411865236,
+                42.420780181884769,
+                53.98104476928711,
+                66.62083435058594,
+                84.37785339355469
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "颜料开花",
+                "双联炮架",
+                "发条加速",
+                "发条加速",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "发条加速"
+            ]
+        },
+        {
+            "Seed": 101,
+            "UseSkill": true,
+            "Choices": "rotating",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1200,
+            "MaxHealth": 1200,
+            "Level": 9,
+            "Kills": 113,
+            "SkillCasts": 6,
+            "PeakEnemies": 8,
+            "UpgradeSeconds": [
+                6.859994411468506,
+                14.280137062072754,
+                24.44036865234375,
+                31.60053253173828,
+                42.6807861328125,
+                54.02104568481445,
+                66.70082092285156,
+                81.8782730102539
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1200,
+                1200,
+                1200
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "颜料开花",
+                "双联炮架",
+                "重磅印章",
+                "颜料开花",
+                "纸箱加固",
+                "速干颜料",
+                "速干颜料"
+            ]
+        },
+        {
+            "Seed": 101,
+            "UseSkill": true,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 9,
+            "Kills": 114,
+            "SkillCasts": 6,
+            "PeakEnemies": 8,
+            "UpgradeSeconds": [
+                6.859994411468506,
+                14.280137062072754,
+                24.44036865234375,
+                31.60053253173828,
+                42.6807861328125,
+                53.98104476928711,
+                66.62083435058594,
+                83.49800109863281
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "颜料开花",
+                "双联炮架",
+                "发条加速",
+                "发条加速",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "发条加速"
+            ]
+        },
+        {
+            "Seed": 203,
+            "UseSkill": false,
+            "Choices": "rotating",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1400,
+            "MaxHealth": 1400,
+            "Level": 9,
+            "Kills": 113,
+            "SkillCasts": 0,
+            "PeakEnemies": 11,
+            "UpgradeSeconds": [
+                7.059994220733643,
+                14.300137519836426,
+                25.040382385253908,
+                38.02067947387695,
+                46.0208625793457,
+                55.24107360839844,
+                65.46102905273438,
+                80.95842742919922
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1200,
+                1200,
+                1200,
+                1400,
+                1400,
+                1400
+            ],
+            "Upgrades": [
+                "颜料开花",
+                "纸箱加固",
+                "重磅印章",
+                "双联炮架",
+                "纸箱加固",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "重磅印章"
+            ]
+        },
+        {
+            "Seed": 203,
+            "UseSkill": false,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 9,
+            "Kills": 113,
+            "SkillCasts": 0,
+            "PeakEnemies": 8,
+            "UpgradeSeconds": [
+                7.059994220733643,
+                14.300137519836426,
+                24.64037322998047,
+                36.980655670166019,
+                43.600807189941409,
+                53.76103973388672,
+                64.72115325927735,
+                80.71846771240235
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "蜡笔加粗",
+                "颜料开花",
+                "发条加速",
+                "双联炮架",
+                "双联炮架",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "发条加速"
+            ]
+        },
+        {
+            "Seed": 203,
+            "UseSkill": true,
+            "Choices": "rotating",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1400,
+            "MaxHealth": 1400,
+            "Level": 9,
+            "Kills": 113,
+            "SkillCasts": 6,
+            "PeakEnemies": 9,
+            "UpgradeSeconds": [
+                7.059994220733643,
+                14.300137519836426,
+                23.500347137451173,
+                35.5006217956543,
+                43.84081268310547,
+                54.12104797363281,
+                64.9211196899414,
+                80.95842742919922
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1200,
+                1200,
+                1400,
+                1400,
+                1400,
+                1400
+            ],
+            "Upgrades": [
+                "颜料开花",
+                "纸箱加固",
+                "重磅印章",
+                "双联炮架",
+                "纸箱加固",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "重磅印章"
+            ]
+        },
+        {
+            "Seed": 203,
+            "UseSkill": true,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 9,
+            "Kills": 113,
+            "SkillCasts": 6,
+            "PeakEnemies": 8,
+            "UpgradeSeconds": [
+                7.059994220733643,
+                14.300137519836426,
+                23.500347137451173,
+                35.5006217956543,
+                43.600807189941409,
+                53.54103469848633,
+                64.72115325927735,
+                80.71846771240235
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "蜡笔加粗",
+                "颜料开花",
+                "发条加速",
+                "双联炮架",
+                "双联炮架",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "发条加速"
+            ]
+        },
+        {
+            "Seed": 404,
+            "UseSkill": false,
+            "Choices": "rotating",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 8,
+            "Kills": 103,
+            "SkillCasts": 0,
+            "PeakEnemies": 19,
+            "UpgradeSeconds": [
+                7.199994087219238,
+                14.580143928527832,
+                25.580394744873048,
+                34.420597076416019,
+                46.6608772277832,
+                62.06122970581055,
+                76.45918273925781
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "重磅印章",
+                "大号画圈",
+                "颜料开花",
+                "颜料开花",
+                "重磅印章",
+                "蜡笔加粗",
+                "速干颜料"
+            ]
+        },
+        {
+            "Seed": 404,
+            "UseSkill": false,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 9,
+            "Kills": 115,
+            "SkillCasts": 0,
+            "PeakEnemies": 8,
+            "UpgradeSeconds": [
+                7.199994087219238,
+                14.580143928527832,
+                25.580394744873048,
+                32.00054168701172,
+                43.280799865722659,
+                57.82113265991211,
+                68.84046173095703,
+                84.7577896118164
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "双联炮架",
+                "发条加速",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "发条加速"
+            ]
+        },
+        {
+            "Seed": 404,
+            "UseSkill": true,
+            "Choices": "rotating",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 9,
+            "Kills": 110,
+            "SkillCasts": 6,
+            "PeakEnemies": 13,
+            "UpgradeSeconds": [
+                7.199994087219238,
+                14.580143928527832,
+                23.500347137451173,
+                33.760581970214847,
+                43.920814514160159,
+                58.68115234375,
+                71.50001525878906,
+                85.25770568847656
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "重磅印章",
+                "大号画圈",
+                "颜料开花",
+                "颜料开花",
+                "重磅印章",
+                "蜡笔加粗",
+                "速干颜料",
+                "重磅印章"
+            ]
+        },
+        {
+            "Seed": 404,
+            "UseSkill": true,
+            "Choices": "offensive",
+            "Result": "Won",
+            "Seconds": 90.0,
+            "HealthRatio": 1.0,
+            "Health": 1000,
+            "MaxHealth": 1000,
+            "Level": 9,
+            "Kills": 115,
+            "SkillCasts": 6,
+            "PeakEnemies": 8,
+            "UpgradeSeconds": [
+                7.199994087219238,
+                14.580143928527832,
+                23.500347137451173,
+                32.00054168701172,
+                43.280799865722659,
+                57.82113265991211,
+                68.84046173095703,
+                84.13789367675781
+            ],
+            "HealthAtSeconds": [
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000,
+                1000
+            ],
+            "Upgrades": [
+                "双联炮架",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "双联炮架",
+                "发条加速",
+                "蜡笔加粗",
+                "蜡笔加粗",
+                "发条加速"
+            ]
+        }
+    ]
+}

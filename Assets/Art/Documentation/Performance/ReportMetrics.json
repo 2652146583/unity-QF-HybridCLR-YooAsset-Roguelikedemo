@@ -1,0 +1,55 @@
+{
+  "normalFullTick": [
+    0.8980833333333333,
+    0.7897833333333333,
+    1.4,
+    1.2
+  ],
+  "stressFullTick": [
+    41.44935,
+    32.89298333333333,
+    45.4,
+    38.2
+  ],
+  "stressQueryAt20Seconds": {
+    "scenario": "Stress",
+    "battleSecond": 20.000267028808594,
+    "enemies": 100,
+    "projectiles": 256,
+    "friendlyProjectiles": 29,
+    "beforeMeanMicroseconds": 12.486435000000002,
+    "afterMeanMicroseconds": 3.77241,
+    "beforeP95Microseconds": 14.0824,
+    "afterP95Microseconds": 4.02745,
+    "beforeWindowsMicroseconds": [
+      12.1769,
+      12.48425,
+      12.13225,
+      12.338700000000001,
+      14.062899999999999,
+      14.0824,
+      12.00445,
+      11.876,
+      11.83825,
+      11.86825
+    ],
+    "afterWindowsMicroseconds": [
+      3.7994,
+      3.6209000000000002,
+      4.02745,
+      3.6674499999999997,
+      3.9455999999999998,
+      3.672,
+      3.80005,
+      3.6816500000000003,
+      3.88565,
+      3.62395
+    ],
+    "beforeRecordsVisited": 955,
+    "afterRecordsOrIndexLookups": 132,
+    "semanticChecks": 105
+  },
+  "fullRuleStatesCompared": 12000,
+  "reportPageCount": 1,
+  "pdf": "D:\\UnityProject\\竖屏守点\\output\\pdf\\PerformanceReport.pdf"
+}

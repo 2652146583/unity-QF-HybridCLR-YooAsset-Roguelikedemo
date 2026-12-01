@@ -1,0 +1,279 @@
+{
+  "date": "2026-11-29",
+  "scope": "Unity implementation and validation only; WeChat validation deferred per latest user instruction",
+  "uniqueTestsPassed": 14,
+  "shader": "Assets/Art/VFX/Shaders/GraffitiStamp.shader",
+  "config": "Assets/HotUpdate/Configs/SkillFeedbackConfig.asset",
+  "gameplayConfig": "Assets/HotUpdate/Configs/BattleConfig.asset",
+  "demoScene": "Assets/Scenes/SkillFeedbackDemo.unity",
+  "prefab": "Assets/HotUpdate/Prefabs/VFX/SkillFeedback.prefab",
+  "qfBindCount": 10,
+  "materials": [
+    "GraffitiStamp_Normal",
+    "GraffitiStamp_Simple"
+  ],
+  "newEffectTextures": 0,
+  "qualityDemo": {
+    "targets": 3,
+    "normalPeakQuads": 13,
+    "simplePeakQuads": 3,
+    "pooledTransformsPerPlayer": 28,
+    "temporaryMaterialClones": false
+  },
+  "approxMinutesThisStage": 20,
+  "approxMinutesTotal": 115,
+  "reports": [
+    {
+      "job_id": "044e7ffad7a34a9cbea2a807542bf3fc",
+      "status": "succeeded",
+      "mode": "EditMode",
+      "started_unix_ms": 1795935044331,
+      "finished_unix_ms": 1795935047688,
+      "last_update_unix_ms": 1795935047688,
+      "progress": {
+        "completed": 12,
+        "total": 12,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": null,
+        "last_finished_test_full_name": "CardboardBattle.Tests.BattleTests.TurretProjectilesActuallyKillAndAwardPoints",
+        "last_finished_unix_ms": 1795935047306,
+        "stuck_suspected": false,
+        "editor_is_focused": true,
+        "run_in_background": false,
+        "focus_nudge_attempts": null,
+        "focus_nudge_limit": null,
+        "focus_nudge_status": null,
+        "blocked_reason": null,
+        "failures_so_far": [],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": {
+        "mode": "EditMode",
+        "summary": {
+          "total": 12,
+          "passed": 12,
+          "failed": 0,
+          "skipped": 0,
+          "durationSeconds": 0.5780026,
+          "resultState": "Passed"
+        },
+        "results": [
+          {
+            "name": "AreaSkillDamagesKillsAndRejectsCooldownAndPause",
+            "fullName": "CardboardBattle.Tests.BattleTests.AreaSkillDamagesKillsAndRejectsCooldownAndPause",
+            "state": "Passed",
+            "durationSeconds": 0.0529366,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "BackgroundPauseDoesNotAdvanceOrAccumulateSpawns",
+            "fullName": "CardboardBattle.Tests.BattleTests.BackgroundPauseDoesNotAdvanceOrAccumulateSpawns",
+            "state": "Passed",
+            "durationSeconds": 0.009088,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "BaseDestroyedLosesBeforeDeadline",
+            "fullName": "CardboardBattle.Tests.BattleTests.BaseDestroyedLosesBeforeDeadline",
+            "state": "Passed",
+            "durationSeconds": 0.0008544,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "ConfigValidationAndCapacityLimitsPreventRunawaySpawning",
+            "fullName": "CardboardBattle.Tests.BattleTests.ConfigValidationAndCapacityLimitsPreventRunawaySpawning",
+            "state": "Passed",
+            "durationSeconds": 0.0021675,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "ContactAndRangedEnemiesUseDifferentAttacks",
+            "fullName": "CardboardBattle.Tests.BattleTests.ContactAndRangedEnemiesUseDifferentAttacks",
+            "state": "Passed",
+            "durationSeconds": 0.0013509,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "NinetySecondsWinAndEndEventOnlyOnce",
+            "fullName": "CardboardBattle.Tests.BattleTests.NinetySecondsWinAndEndEventOnlyOnce",
+            "state": "Passed",
+            "durationSeconds": 0.0093339,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "RestartClearsAllRoundStateAndConfigIsSnapshot",
+            "fullName": "CardboardBattle.Tests.BattleTests.RestartClearsAllRoundStateAndConfigIsSnapshot",
+            "state": "Passed",
+            "durationSeconds": 0.0011745,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "SkillWarningPrecedesReleaseAndHitsAndPendingCastIsCancelledByRestart",
+            "fullName": "CardboardBattle.Tests.BattleTests.SkillWarningPrecedesReleaseAndHitsAndPendingCastIsCancelledByRestart",
+            "state": "Passed",
+            "durationSeconds": 0.002045,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          },
+          {
+            "name": "ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(17)",
+            "fullName": "CardboardBattle.Tests.BattleTests.ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(17)",
+            "state": "Passed",
+            "durationSeconds": 0.0159353,
+            "message": null,
+            "stackTrace": null,
+            "output": "seed 17, round 1: Won, HP 1000, score 5780, kills 107, skills 6\r\nseed 17, round 2: Won, HP 1000, score 5780, kills 107, skills 6\r\nseed 17, round 3: Won, HP 1000, score 5780, kills 107, skills 6\r\n"
+          },
+          {
+            "name": "ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(42)",
+            "fullName": "CardboardBattle.Tests.BattleTests.ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(42)",
+            "state": "Passed",
+            "durationSeconds": 0.0176913,
+            "message": null,
+            "stackTrace": null,
+            "output": "seed 42, round 1: Won, HP 832, score 5856, kills 103, skills 6\r\nseed 42, round 2: Won, HP 832, score 5856, kills 103, skills 6\r\nseed 42, round 3: Won, HP 832, score 5856, kills 103, skills 6\r\n"
+          },
+          {
+            "name": "ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(101)",
+            "fullName": "CardboardBattle.Tests.BattleTests.ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(101)",
+            "state": "Passed",
+            "durationSeconds": 0.0163415,
+            "message": null,
+            "stackTrace": null,
+            "output": "seed 101, round 1: Won, HP 1000, score 5630, kills 102, skills 6\r\nseed 101, round 2: Won, HP 1000, score 5630, kills 102, skills 6\r\nseed 101, round 3: Won, HP 1000, score 5630, kills 102, skills 6\r\n"
+          },
+          {
+            "name": "TurretProjectilesActuallyKillAndAwardPoints",
+            "fullName": "CardboardBattle.Tests.BattleTests.TurretProjectilesActuallyKillAndAwardPoints",
+            "state": "Passed",
+            "durationSeconds": 0.0007393,
+            "message": null,
+            "stackTrace": null,
+            "output": ""
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "954b0cf9d6f54cb18c59206f838c664e",
+      "status": "succeeded",
+      "mode": "PlayMode",
+      "started_unix_ms": 1795935064317,
+      "finished_unix_ms": 1795935103618,
+      "last_update_unix_ms": 1795935103618,
+      "progress": {
+        "completed": 2,
+        "total": 2,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": null,
+        "last_finished_test_full_name": "CardboardBattle.PlayTests.SkillFeedbackTests.BothQualitiesRenderPauseAndReuseWithoutMaterialClones",
+        "last_finished_unix_ms": 1795935103569,
+        "stuck_suspected": false,
+        "editor_is_focused": true,
+        "run_in_background": false,
+        "focus_nudge_attempts": null,
+        "focus_nudge_limit": null,
+        "focus_nudge_status": null,
+        "blocked_reason": null,
+        "failures_so_far": [],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": {
+        "mode": "PlayMode",
+        "summary": {
+          "total": 2,
+          "passed": 2,
+          "failed": 0,
+          "skipped": 0,
+          "durationSeconds": 38.0653062,
+          "resultState": "Passed"
+        },
+        "results": [
+          {
+            "name": "ThreeRoundsThroughRealButtonsAndBackgroundPause",
+            "fullName": "CardboardBattle.PlayTests.BattleFlowTests.ThreeRoundsThroughRealButtonsAndBackgroundPause",
+            "state": "Passed",
+            "durationSeconds": 24.4681305,
+            "message": null,
+            "stackTrace": null,
+            "output": "[Patch] 当前模式：EditorSimulateMode\r\n[Patch] 初始化资源包裹…\r\nYooAssetSettings loaded successfully.\r\nPackage 'DefaultPackage' created file system: 'YooAsset.EditorFileSystem'.\r\n[Patch] 请求资源版本…\r\n[Patch] 资源版本：Simulate\r\n[Patch] 加载资源清单…\r\n[Patch] 当前模式无需下载资源\r\n[HotUpdate] 热更入口已执行，包裹：DefaultPackage，热更程序集：HotUpdate\r\ncurrentUIRoot:UIRoot (QFramework.UIRoot)\r\n[YooAssetPanelLoader] 开始异步加载面板：MainPanel\r\n[YooAssetPanelLoader] 面板预制体加载完成：MainPanel\r\n[GameRoot] MainPanel 已就绪，保持当前场景。\r\n[YooAssetPanelLoader] 开始异步加载面板：BattleView\r\n[YooAssetPanelLoader] 面板预制体加载完成：BattleView\r\n[YooAssetPanelLoader] 开始异步加载面板：GameHUD\r\n[Launcher] MainPanel 已就绪，启动界面完成交接\r\n[YooAssetPanelLoader] 面板预制体加载完成：GameHUD\r\n[GameRoot] GameHUD 已就绪，保持当前场景。\r\n[YooAssetPanelLoader] 开始异步加载面板：GameEndPanel\r\n[YooAssetPanelLoader] 面板预制体加载完成：GameEndPanel\r\n[GameRoot] GameEndPanel 已就绪，保持当前场景。\r\nUI round 1: Won, 90.00s, HP 832, score 5706, pooled transforms 642\r\n[GameRoot] GameHUD 已就绪，保持当前场景。\r\n[GameRoot] GameEndPanel 已就绪，保持当前场景。\r\nUI round 2: Lost, 0.92s, HP 0, score 0, pooled transforms 642\r\n[GameRoot] GameHUD 已就绪，保持当前场景。\r\n[GameRoot] GameEndPanel 已就绪，保持当前场景。\r\nUI round 3: Won, 90.00s, HP 1000, score 5830, pooled transforms 642\r\n"
+          },
+          {
+            "name": "BothQualitiesRenderPauseAndReuseWithoutMaterialClones",
+            "fullName": "CardboardBattle.PlayTests.SkillFeedbackTests.BothQualitiesRenderPauseAndReuseWithoutMaterialClones",
+            "state": "Passed",
+            "durationSeconds": 13.5778461,
+            "message": null,
+            "stackTrace": null,
+            "output": "Normal: peak visible quads 13, pooled transforms 28, shared material GraffitiStamp_Normal\r\nSimple: peak visible quads 3, pooled transforms 28, shared material GraffitiStamp_Simple\r\n"
+          }
+        ]
+      }
+    },
+    {
+      "job_id": "f1a4f0ae8f114de9ad36f229e9b2386c",
+      "status": "succeeded",
+      "mode": "PlayMode",
+      "started_unix_ms": 1795935313059,
+      "finished_unix_ms": 1795935322356,
+      "last_update_unix_ms": 1795935322356,
+      "progress": {
+        "completed": 1,
+        "total": 1,
+        "current_test_full_name": null,
+        "current_test_started_unix_ms": null,
+        "last_finished_test_full_name": "CardboardBattle.PlayTests.SkillFeedbackTests.BothQualitiesRenderPauseAndReuseWithoutMaterialClones",
+        "last_finished_unix_ms": 1795935322262,
+        "stuck_suspected": false,
+        "editor_is_focused": false,
+        "run_in_background": false,
+        "focus_nudge_attempts": null,
+        "focus_nudge_limit": null,
+        "focus_nudge_status": null,
+        "blocked_reason": null,
+        "failures_so_far": [],
+        "failures_capped": false
+      },
+      "error": null,
+      "result": {
+        "mode": "PlayMode",
+        "summary": {
+          "total": 1,
+          "passed": 1,
+          "failed": 0,
+          "skipped": 0,
+          "durationSeconds": 7.6662949,
+          "resultState": "Passed"
+        },
+        "results": [
+          {
+            "name": "BothQualitiesRenderPauseAndReuseWithoutMaterialClones",
+            "fullName": "CardboardBattle.PlayTests.SkillFeedbackTests.BothQualitiesRenderPauseAndReuseWithoutMaterialClones",
+            "state": "Passed",
+            "durationSeconds": 7.6291958,
+            "message": null,
+            "stackTrace": null,
+            "output": "Normal: peak visible quads 13, pooled transforms 28, shared material GraffitiStamp_Normal\r\nSimple: peak visible quads 3, pooled transforms 28, shared material GraffitiStamp_Simple\r\n"
+          }
+        ]
+      }
+    }
+  ]
+}

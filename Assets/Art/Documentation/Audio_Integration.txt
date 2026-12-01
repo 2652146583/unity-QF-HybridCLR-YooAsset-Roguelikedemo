@@ -1,0 +1,95 @@
+纸箱涂鸦堡垒：原创音效与背景音乐
+日期：2026-11-29。
+本轮只在 Unity / 团结编辑器验证，未执行微信或抖音小游戏构建与开发者工具运行。
+
+听觉方向
+“桌面玩具乐队”：瓶盖钟琴、蜡笔盒拨弦、纸盒鼓、纸刷和橡皮低音。
+音乐为原创120 BPM旋律与编曲；音效通过加法/模态合成、包络和滤波噪声设计。
+没有使用旧 Resources/Audio/PaperTheatre 的录音，也没有下载第三方音频。
+Unity MCP 的在线生成服务未配置，所以本轮采用本地原创程序合成；不是在线AI音频生成结果。
+完整可复现脚本：Editor/Audio/ComposeCardboardAudio.py。NumPy 2.3.4、固定种子271829。
+重新制作：在 Assets 目录运行 python Editor/Audio/ComposeCardboardAudio.py，再执行“纸箱堡垒/构建音频配置与开关”。
+
+音乐（三首循环）
+Art/Audio/Music/CK_Music_DeskParade.wav：桌角集结，16秒/8小节，菜单用轻巧瓶盖钟琴与纸刷。
+Art/Audio/Music/CK_Music_CrayonMarch.wav：蜡笔行军，32秒/16小节，战斗用动机变奏、橡皮低音与纸盒军鼓。
+Art/Audio/Music/CK_Music_LastPaperWall.wav：最后一道纸墙，16秒/8小节，同调同速、增加切分与纸刷密度。
+默认70秒进入最后刷怪阶段时切换危急音乐。更改配置 DangerPhaseIndex 可调整触发阶段。
+曲目切换采用单音乐声部淡出后淡入，总过渡时间0.65秒；不是两个音乐源重叠交叉淡化。
+尾音以循环方式混入下一轮开头；三段 WAV 都保留精确小节长度，没有手动淡出造成的循环空白。
+循环接缝已做源PCM检查；平台压缩后的听感仍需在最终构建中复听。
+
+音效（23个文件，19个事件）
+CK_Shot_1/2/3：蜡笔短弹响三变体；CK_Hit_1/2：纸片轻拍；
+CK_EnemyPop_1/2：折纸散开；CK_TankShot：低沉盒筒弹响；CK_BaseHit：纸箱受击。
+技能三段：CK_SkillDraw 画圈蓄力、CK_SkillSwing 印章下挥、CK_SkillStamp 厚纸板盖章重击。
+CK_Splash：颜料开花；CK_LevelUp：四音上行；CK_CardDeal：卡纸滑入；CK_CardPick：轻扣与双音确认。
+CK_Wave：敌军增强提示；CK_Click：瓶盖按钮；CK_Start：开战；CK_Resume：继续。
+CK_Win/CK_Lose：同调胜败短终止式。CK_Pause 是预留暂停短音，当前手动暂停立即停止所有短音尾巴。
+技能落地使用新增 BattleEffect.SkillImpact 逻辑事件：命中时只播一次，空放也有落点声；
+不依赖第一个受击敌人，不会因多目标重复叠加重击，也不靠实时时钟猜测技能的暂停/恢复时机。
+范围、释放、命中伤害时机仍由 BattleConfig.Skill 决定，音频没有更改伤害规则。
+
+试听
+Art/Audio/Editor/CK_Audio_Showcase.wav：22秒试听拼接，菜单4秒 + 战斗8秒 + 危急8秒 + 胜利收尾，
+叠加几项代表性音效。此文件在 Editor 目录，不是运行时音频库依赖。
+Editor/Audio_MainControls.png：Unity正常启动主界面的两个音频开关。
+
+实际使用 AudioKit
+IGameAudioModel / GameAudioModel：音乐与音效偏好；IGameAudioSystem / GameAudioSystem：QF表现系统。
+偏好持久化已统一通过 HotUpdate.Utility.IPreferenceStorage，由 PlayerPrefsStorage 实现并在 GameArchitecture 注册；Model 不直接调用 PlayerPrefs。
+音频库通过 YooAsset 地址 CardboardAudioBank 异步加载，UniTask等待；系统持有句柄并在反初始化释放。
+CardboardAudioPlayer 仅负责调度，不创建自己的 AudioSource：
+  AudioKit.PlayMusic(AudioClip) 播放循环，AudioKit.PlaySound(AudioClip) 播放短音；
+  PauseMusic / ResumeMusic 控制暂停，MusicPlayer.VolumeScale 调整过渡和压低音乐。
+使用 AudioClip 重载避免误走工程旧版 ResKit 字符串音频加载器。
+AudioKit 原有声音池预热10个；自定义调度最多10声部，重要技能/结算优先，低优先命中不能抢断它们。
+射击/命中/死亡分别限频，少量音高变化和轮换变体减少机械重复；没有每次射击 Instantiate。
+进入选卡保留UI短音、停止战斗尾音并将音乐压到36%；技能重击时短暂压到58%。
+手动/后台暂停音乐并停止短音，回前台仍由原游戏流程确认继续；选卡在timeScale=0时可播放UI声音。
+第一次触摸/点击前不输出声音；Start和音频开关也会主动标记已交互。
+此交互门槛在Unity已验证；最终小游戏SDK/浏览器的音频上下文限制尚未做平台验收。
+
+AudioKit 的本地修正
+QFramework/Toolkits/AudioKit/Scripts/Player/AudioSourceController.cs：
+增加保留采样位置的Resume路径；真实暂停恢复使用AudioSource.UnPause，避免Play/SetClip从头开始。
+尚未首次播放就被暂停的异步声音仍走Play路径，保留原首次启动语义。
+Architecture/Utility/AudioPlayerExtensions.cs：Resume路由到上述恢复路径。
+Player/AbstractAudioPlayer.cs：提供只读 AudioSource 诊断属性，测试验证调用确实来自AudioKit。
+退出播放时避免从OnDestroy调用静态接口重新创建AudioManager单例，已验证没有新增的场景清理错误。
+
+配置与开关
+Assets/HotUpdate/Configs/Audio/CardboardAudioBank.asset：
+  MusicVolume=0.32，SoundVolume=0.65，ChoosingMusicRatio=0.36，SkillMusicRatio=0.58；
+  CrossfadeSeconds=0.65（实际淡出/淡入总时长）、VoiceCount=10、DangerPhaseIndex=3。
+  每项Cue可编辑剪辑、音量、音高变化、最短间隔与优先级。
+主界面增加“音乐：开/关”“音效：开/关”，均走QF Bind和官方Designer生成流程。
+两个开关分别保存至 CardboardKeep.Audio.Music.v1 / CardboardKeep.Audio.Sound.v1。
+底层继续乘以工程 AudioKit.Settings 的全局主音量；本轮默认没有覆盖这些已有全局设置。
+MainMenuBuilder重建后会调用音频扩展保留开关。
+YooAsset新增Audio收集组，入口目录 Assets/HotUpdate/Configs/Audio，按文件名寻址，标签audio。
+音频作为库的依赖加载；重跑HotUpdate收集器时仍保留这条规则，不把整个Art根目录打入同包。
+
+资源占用与质量检查
+26个运行时WAV（3音乐+23短音），22.05kHz/单声道/16位源PCM，总文件约3.15MiB。
+音乐导入Vorbis质量0.5、CompressedInMemory；短音ADPCM、DecompressOnLoad；无后台导入线程依赖。
+源PCM像素类比无意义：音频运行时占用与文件大小不同。全部展开float样本约6.30MiB。
+本次Editor对26个已加载AudioClip的 Profiler.GetRuntimeMemorySizeLong 合计 765851 字节（约0.73MiB）；
+此数值不含设备驱动/混音器/解码缓存，不等同小游戏平台总音频内存。
+新静态开关字库256×256 Alpha8，像素数据64KiB；无新增运行时贴图大图。
+AudioManifest.json记录各片段时长/峰值/RMS/接缝/源字节；
+AudioSignalValidation.json实际读取27个WAV（含试听），验证非静音、无削波、单声道采样率、长度、首尾渐变与循环接缝。
+源音乐最大峰值约-2.85dBFS，预留混音余量；实际混音仍依据配置音量调整。
+旧Resources/Audio/PaperTheatre保持原样，它不被新库引用，但Resources目录本身可能仍进入最终构建；未将其体积误算为本轮新增资源。
+
+验证
+30项EditMode通过：包含新音频配置完整性、全部事件、26段素材、导入格式、无旧音频/试听依赖及原战斗回归。
+3项PlayMode通过：
+  AudioKit实际音乐源、保留游标的暂停/恢复、选卡压低、声音池不增长、开关保存、战斗与危急音乐切换；
+  真实按钮三局胜/败/胜、重开和后台确认继续；
+  横排三选一、DOTween、连续升级、重复点击和清空强化。
+同一批次测试复用已启动主界面，避免重复初始化YooAsset。
+Test Framework 1.1.33退出测试时仍出现其BackgroundWatcher残留回调空引用，已重载脚本域清理；
+YooAsset退出播放时调度器中止提示是既有关闭日志，没有修改包代码来屏蔽。
+最终正常播放的主界面、音频库、9个MainPanel Bind均就绪，11个AudioKit声音源，独立调度器自身0个声音源，Console无Error/Warning。
+完整测试作业见 AudioValidation.json；本轮验证没有宣称平台性能验收或人工听感评分。

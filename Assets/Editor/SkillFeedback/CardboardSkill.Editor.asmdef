@@ -1,0 +1,5 @@
+{
+  "name": "CardboardSkill.Editor",
+  "references": ["HotUpdate", "QFramework", "UIKit", "UnityEngine.UI", "Unity.TextMeshPro", "CardboardSkill.Runtime"],
+  "includePlatforms": ["Editor"]
+}

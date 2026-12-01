@@ -1,0 +1,47 @@
+%YAML 1.1
+%TAG !u! tag:yousandi.cn,2023:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 368047d2a3b0b564eaa904bc3fbd559e, type: 3}
+  m_Name: LaunchConfig
+  m_EditorClassIdentifier: 
+  PackageName: DefaultPackage
+  EditorPlayMode: 1
+  RuntimePlayMode: 3
+  BaseUrl: https://a.unity.cn/client_api/v1/buckets/e542a7fb-1c83-4dc4-ac74-50fe4152ed7c/release_by_badge/v1.0.0/content
+  FallbackBaseUrl: 
+  CdnPathTemplate: UOCCDN/{platform}/{version}
+  AppVersion: 1.0.0
+  ResourceVersion: 
+  PlatformFolderOverride: 
+  AppendTimeTicks: 0
+  DownloadMaxConcurrency: 10
+  DownloadRetryCount: 3
+  TimeoutSeconds: 20
+  BackgroundLocation: loading_background
+  LoadDllFromBundleInEditor: 0
+  EntryAssemblyName: HotUpdate
+  EntryTypeName: HotUpdate.Entry
+  EntryMethodName: Main
+  HotUpdateDllLocations:
+  - YooAssetKit.dll
+  - CardboardSkill.Runtime.dll
+  - HotUpdate.dll
+  AOTMetaDllLocations:
+  - AudioKit.dll
+  - DOTween.dll
+  - QFramework.CoreKit.dll
+  - QFramework.dll
+  - System.Core.dll
+  - UniTask.dll
+  - UnityEngine.CoreModule.dll
+  - UnityEngine.JSONSerializeModule.dll
+  - YooAsset.dll
+  - mscorlib.dll

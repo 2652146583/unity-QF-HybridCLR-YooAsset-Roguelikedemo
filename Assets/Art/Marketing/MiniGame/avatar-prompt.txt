@@ -1,0 +1,9 @@
+Generation mode: built-in image_gen
+
+Use case: stylized-concept.
+Asset type: square mini-game avatar icon for the existing game 纸箱堡垒 (Cardboard Keep).
+Input images: first reference is the game's art direction sheet; second reference is its actual sprite atlas. Use these only as visual style and subject references, not as a layout to reproduce.
+Primary request: create one polished, single square app icon, 1024x1024, full bleed opaque background. Feature a large playful kraft cardboard castle/fortress with crenellated walls, blue and yellow tape patches and two black binder clips, holding a prominent toy-like cobalt blue auto-turret with a short tomato-red pencil-like barrel, angled slightly upward to the right. Keep the silhouette compact and centered. Fortress plus turret is the single clear subject, occupying roughly 76% of the canvas; every important feature must remain inside the central circular crop safe area.
+Style: closely match the reference's charming handmade paper collage / gouache / crayon illustration, thick dark navy hand-drawn outlines, tactile kraft cardboard, warm cream paper and vivid cobalt blue, tomato red, butter yellow accent colors. Clean simplified shapes readable at 144x144.
+Backdrop: rich teal/turquoise paper texture with a subtle lighter halo behind the subject, a few tiny butter-yellow energetic accent strokes. Strong contrast and friendly energetic mood.
+Constraints: no flags, no flagpoles, no stars, no text, no letters, no numbers, no logos, no watermark, no enemies, no UI, no outer border, no rounded-corner mask, no transparency. Avoid busy scenery, small decoration, photorealism, and realistic weapons. Deliver the icon artwork itself, not a screenshot or mockup.

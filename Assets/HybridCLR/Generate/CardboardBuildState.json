@@ -1,0 +1,16 @@
+{
+    "Target": "MiniGame",
+    "Fingerprint": "929F13694F9CF2ED66198236D98D45247E8499BFE292DC6FCD2A79A9A4412B07",
+    "AotDlls": [
+        "AudioKit.dll",
+        "DOTween.dll",
+        "QFramework.CoreKit.dll",
+        "QFramework.dll",
+        "System.Core.dll",
+        "UniTask.dll",
+        "UnityEngine.CoreModule.dll",
+        "UnityEngine.JSONSerializeModule.dll",
+        "YooAsset.dll",
+        "mscorlib.dll"
+    ]
+}

@@ -1,0 +1,436 @@
+{
+  "date": "2026-11-29",
+  "stageMinutesApprox": 50,
+  "cumulativeMinutesApprox": 195,
+  "editorCleanup": "Unity Test Framework 1.1.33 BackgroundWatcher callback exception after stopping tests was cleared by script domain reload; normal Main scene play then started without console errors or warnings. YooAsset scheduler abort warning on quitting play is unrelated to upgrade logic.",
+  "platformValidation": "Unity/Tuanjie Editor only; no minigame build or developer tools run in this stage",
+  "config": "Assets/HotUpdate/Configs/BattleConfig.asset",
+  "snapshot": {
+    "Round": 90,
+    "HP": 1000,
+    "Phases": 4,
+    "XP": [
+      40,
+      60,
+      90,
+      120,
+      160,
+      210,
+      270,
+      340,
+      420,
+      510,
+      610
+    ],
+    "Definitions": 9,
+    "PlaneXP": 10,
+    "TankXP": 25,
+    "CardBinds": 21,
+    "HUDBinds": 25,
+    "Card": {
+      "width": 256,
+      "height": 512,
+      "Format": "RGBA32",
+      "isReadable": false,
+      "Mips": 1,
+      "Bytes": 1049616
+    },
+    "Font": {
+      "Width": 512,
+      "Height": 512,
+      "Format": "Alpha8"
+    },
+    "BestExists": false,
+    "Scale": 1
+  },
+  "imageGeneration": {
+    "tool": "Built-in image_gen",
+    "mode": "new generation",
+    "transparent_background": true,
+    "prompt": "Use case: stylized-concept. Asset type: one production game UI upgrade-card background sprite for Unity portrait tower defense, not a mockup screenshot. Create ONE single vertical blank collectible upgrade card, portrait aspect ratio 1:2, centered and fully visible with a small transparent margin. Card fills 85% of image height. Style: charming handmade cardboard-fortress / school notebook doodle craft game. Cream paper face on warm kraft corrugated cardboard, bold uneven dark navy blue felt-tip outlines, slightly rounded cut paper corners, subtle paper fiber, tiny yellow masking-tape tabs on top two corners and a small red crayon underline flourish near the very bottom, playful imperfect cut edges. FLAT FRONT VIEW, clean readable silhouette, minimal soft shadow. Main middle 80% must be completely blank light cream paper, providing plenty of unpatterned empty space for dynamic Chinese title, icon and description drawn later by Unity. The central content region must have NO illustrations, no icon, no text, no lettering, no symbols, no headings. Restrained navy, cream, kraft brown, mustard yellow and tiny tomato-red accents. High quality clean cartoon mobile game asset with crisp hand-inked edges, low texture noise to remain clear after downscaling to 256x512. Actual transparent alpha outside the card; no background scene, no checkerboard baked in, no text, no watermark, no 3D perspective, no neon glow.",
+    "source": "C:/Users/Administrator/.codex/generated_images/01a22595-3843-7982-a83e-371ff31b7336/exec-fd18c78f-699b-4ae7-ae89-8651f72b82bf.png",
+    "output": "Assets/Art/UI/Cards/upgrade_card_kraft.png",
+    "processing": "Pillow mechanical resize only, 887x1774 to 256x512 RGBA",
+    "pngBytes": 168706,
+    "pixelBytes": 524288
+  },
+  "tests": {
+    "editMode": {
+      "result": {
+        "success": true,
+        "message": "Test job status retrieved.",
+        "error": null,
+        "data": {
+          "job_id": "9fe696a9c2f648349085a7e09ea462e4",
+          "status": "succeeded",
+          "mode": "EditMode",
+          "started_unix_ms": 1795938991693,
+          "finished_unix_ms": 1795938993374,
+          "last_update_unix_ms": 1795938993374,
+          "progress": {
+            "completed": 24,
+            "total": 24,
+            "current_test_full_name": null,
+            "current_test_started_unix_ms": null,
+            "last_finished_test_full_name": "CardboardBattle.Tests.GrowthTests.OverflowProducesSequentialChoicesAndRejectsOldTokens",
+            "last_finished_unix_ms": 1795938992953,
+            "stuck_suspected": false,
+            "editor_is_focused": true,
+            "run_in_background": false,
+            "focus_nudge_attempts": null,
+            "focus_nudge_limit": null,
+            "focus_nudge_status": null,
+            "blocked_reason": null,
+            "failures_so_far": [],
+            "failures_capped": false
+          },
+          "error": null,
+          "result": {
+            "mode": "EditMode",
+            "summary": {
+              "total": 24,
+              "passed": 24,
+              "failed": 0,
+              "skipped": 0,
+              "durationSeconds": 0.4807236,
+              "resultState": "Passed"
+            },
+            "results": [
+              {
+                "name": "AreaSkillDamagesKillsAndRejectsCooldownAndPause",
+                "fullName": "CardboardBattle.Tests.BattleTests.AreaSkillDamagesKillsAndRejectsCooldownAndPause",
+                "state": "Passed",
+                "durationSeconds": 0.0995624,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "BackgroundPauseDoesNotAdvanceOrAccumulateSpawns",
+                "fullName": "CardboardBattle.Tests.BattleTests.BackgroundPauseDoesNotAdvanceOrAccumulateSpawns",
+                "state": "Passed",
+                "durationSeconds": 0.0166328,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "BaseDestroyedLosesBeforeDeadline",
+                "fullName": "CardboardBattle.Tests.BattleTests.BaseDestroyedLosesBeforeDeadline",
+                "state": "Passed",
+                "durationSeconds": 0.0011666,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ConfigValidationAndCapacityLimitsPreventRunawaySpawning",
+                "fullName": "CardboardBattle.Tests.BattleTests.ConfigValidationAndCapacityLimitsPreventRunawaySpawning",
+                "state": "Passed",
+                "durationSeconds": 0.0023493,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ContactAndRangedEnemiesUseDifferentAttacks",
+                "fullName": "CardboardBattle.Tests.BattleTests.ContactAndRangedEnemiesUseDifferentAttacks",
+                "state": "Passed",
+                "durationSeconds": 0.0018048,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "NinetySecondsWinAndEndEventOnlyOnce",
+                "fullName": "CardboardBattle.Tests.BattleTests.NinetySecondsWinAndEndEventOnlyOnce",
+                "state": "Passed",
+                "durationSeconds": 0.0097567,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "RestartClearsAllRoundStateAndConfigIsSnapshot",
+                "fullName": "CardboardBattle.Tests.BattleTests.RestartClearsAllRoundStateAndConfigIsSnapshot",
+                "state": "Passed",
+                "durationSeconds": 0.0014204,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "SkillWarningPrecedesReleaseAndHitsAndPendingCastIsCancelledByRestart",
+                "fullName": "CardboardBattle.Tests.BattleTests.SkillWarningPrecedesReleaseAndHitsAndPendingCastIsCancelledByRestart",
+                "state": "Passed",
+                "durationSeconds": 0.0033636,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(17)",
+                "fullName": "CardboardBattle.Tests.BattleTests.ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(17)",
+                "state": "Passed",
+                "durationSeconds": 0.0166155,
+                "message": null,
+                "stackTrace": null,
+                "output": "seed 17, round 1: Won, HP 1000, score 5780, kills 107, skills 6\r\nseed 17, round 2: Won, HP 1000, score 5780, kills 107, skills 6\r\nseed 17, round 3: Won, HP 1000, score 5780, kills 107, skills 6\r\n"
+              },
+              {
+                "name": "ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(42)",
+                "fullName": "CardboardBattle.Tests.BattleTests.ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(42)",
+                "state": "Passed",
+                "durationSeconds": 0.0182745,
+                "message": null,
+                "stackTrace": null,
+                "output": "seed 42, round 1: Won, HP 832, score 5856, kills 103, skills 6\r\nseed 42, round 2: Won, HP 832, score 5856, kills 103, skills 6\r\nseed 42, round 3: Won, HP 832, score 5856, kills 103, skills 6\r\n"
+              },
+              {
+                "name": "ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(101)",
+                "fullName": "CardboardBattle.Tests.BattleTests.ThreeConsecutiveDefaultRoundsAreWinnableWithSkills(101)",
+                "state": "Passed",
+                "durationSeconds": 0.0166545,
+                "message": null,
+                "stackTrace": null,
+                "output": "seed 101, round 1: Won, HP 1000, score 5630, kills 102, skills 6\r\nseed 101, round 2: Won, HP 1000, score 5630, kills 102, skills 6\r\nseed 101, round 3: Won, HP 1000, score 5630, kills 102, skills 6\r\n"
+              },
+              {
+                "name": "TurretProjectilesActuallyKillAndAwardPoints",
+                "fullName": "CardboardBattle.Tests.BattleTests.TurretProjectilesActuallyKillAndAwardPoints",
+                "state": "Passed",
+                "durationSeconds": 0.0008774,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "CappedAndZeroWeightUpgradesAreExcludedAndSuppliesFillThreeSlots",
+                "fullName": "CardboardBattle.Tests.GrowthTests.CappedAndZeroWeightUpgradesAreExcludedAndSuppliesFillThreeSlots",
+                "state": "Passed",
+                "durationSeconds": 0.0075583,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ChoiceAndBackgroundPauseFreezeEverythingUntilValidSelection",
+                "fullName": "CardboardBattle.Tests.GrowthTests.ChoiceAndBackgroundPauseFreezeEverythingUntilValidSelection",
+                "state": "Passed",
+                "durationSeconds": 0.0006672,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ConfigurableGlobalCapsAndDescriptionsMatchValues",
+                "fullName": "CardboardBattle.Tests.GrowthTests.ConfigurableGlobalCapsAndDescriptionsMatchValues",
+                "state": "Passed",
+                "durationSeconds": 0.0015858,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ConfiguredKillExperienceTriggersExactThreshold",
+                "fullName": "CardboardBattle.Tests.GrowthTests.ConfiguredKillExperienceTriggersExactThreshold",
+                "state": "Passed",
+                "durationSeconds": 0.0021226,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "ConfiguredValuesApplyToRuntimeWithoutMutatingSourceAndRestartClearsThem",
+                "fullName": "CardboardBattle.Tests.GrowthTests.ConfiguredValuesApplyToRuntimeWithoutMutatingSourceAndRestartClearsThem",
+                "state": "Passed",
+                "durationSeconds": 0.0009812,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "EveryStatRouteUsesConfiguredAmount(FireRate)",
+                "fullName": "CardboardBattle.Tests.GrowthTests.EveryStatRouteUsesConfiguredAmount(FireRate)",
+                "state": "Passed",
+                "durationSeconds": 0.0007391,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "EveryStatRouteUsesConfiguredAmount(SkillDamage)",
+                "fullName": "CardboardBattle.Tests.GrowthTests.EveryStatRouteUsesConfiguredAmount(SkillDamage)",
+                "state": "Passed",
+                "durationSeconds": 0.0003132,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "EveryStatRouteUsesConfiguredAmount(SkillRadius)",
+                "fullName": "CardboardBattle.Tests.GrowthTests.EveryStatRouteUsesConfiguredAmount(SkillRadius)",
+                "state": "Passed",
+                "durationSeconds": 0.0004452,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "EveryStatRouteUsesConfiguredAmount(SkillCooldown)",
+                "fullName": "CardboardBattle.Tests.GrowthTests.EveryStatRouteUsesConfiguredAmount(SkillCooldown)",
+                "state": "Passed",
+                "durationSeconds": 0.0004128,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "EveryStatRouteUsesConfiguredAmount(Reinforce)",
+                "fullName": "CardboardBattle.Tests.GrowthTests.EveryStatRouteUsesConfiguredAmount(Reinforce)",
+                "state": "Passed",
+                "durationSeconds": 0.000302,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "MultipleShotsUseDifferentTargetsAndExplosionDamagesNeighbours",
+                "fullName": "CardboardBattle.Tests.GrowthTests.MultipleShotsUseDifferentTargetsAndExplosionDamagesNeighbours",
+                "state": "Passed",
+                "durationSeconds": 0.0027446,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              },
+              {
+                "name": "OverflowProducesSequentialChoicesAndRejectsOldTokens",
+                "fullName": "CardboardBattle.Tests.GrowthTests.OverflowProducesSequentialChoicesAndRejectsOldTokens",
+                "state": "Passed",
+                "durationSeconds": 0.0006342,
+                "message": null,
+                "stackTrace": null,
+                "output": ""
+              }
+            ]
+          }
+        },
+        "hint": null
+      }
+    },
+    "playModeUI": {
+      "result": {
+        "success": true,
+        "message": "Test job status retrieved.",
+        "error": null,
+        "data": {
+          "job_id": "258da7f3d6ee4c8ca9f86158824296a2",
+          "status": "succeeded",
+          "mode": "PlayMode",
+          "started_unix_ms": 1795939941432,
+          "finished_unix_ms": 1795939948192,
+          "last_update_unix_ms": 1795939948192,
+          "progress": {
+            "completed": 1,
+            "total": 1,
+            "current_test_full_name": null,
+            "current_test_started_unix_ms": null,
+            "last_finished_test_full_name": "CardboardBattle.PlayTests.RoguelikeFlowTests.HorizontalCardsHandlePauseOverflowSelectionAnimationAndRestart",
+            "last_finished_unix_ms": 1795939948160,
+            "stuck_suspected": false,
+            "editor_is_focused": true,
+            "run_in_background": false,
+            "focus_nudge_attempts": null,
+            "focus_nudge_limit": null,
+            "focus_nudge_status": null,
+            "blocked_reason": null,
+            "failures_so_far": [],
+            "failures_capped": false
+          },
+          "error": null,
+          "result": {
+            "mode": "PlayMode",
+            "summary": {
+              "total": 1,
+              "passed": 1,
+              "failed": 0,
+              "skipped": 0,
+              "durationSeconds": 4.9170211,
+              "resultState": "Passed"
+            },
+            "results": [
+              {
+                "name": "HorizontalCardsHandlePauseOverflowSelectionAnimationAndRestart",
+                "fullName": "CardboardBattle.PlayTests.RoguelikeFlowTests.HorizontalCardsHandlePauseOverflowSelectionAnimationAndRestart",
+                "state": "Passed",
+                "durationSeconds": 4.8607165,
+                "message": null,
+                "stackTrace": null,
+                "output": "[Patch] 当前模式：EditorSimulateMode\r\n[Patch] 初始化资源包裹…\r\nYooAssetSettings loaded successfully.\r\nPackage 'DefaultPackage' created file system: 'YooAsset.EditorFileSystem'.\r\n[Patch] 请求资源版本…\r\n[Patch] 资源版本：Simulate\r\n[Patch] 加载资源清单…\r\n[Patch] 当前模式无需下载资源\r\n[HotUpdate] 热更入口已执行，包裹：DefaultPackage，热更程序集：HotUpdate\r\ncurrentUIRoot:UIRoot (QFramework.UIRoot)\r\n[YooAssetPanelLoader] 开始异步加载面板：MainPanel\r\n[YooAssetPanelLoader] 面板预制体加载完成：MainPanel\r\n[GameRoot] MainPanel 已就绪，保持当前场景。\r\n[YooAssetPanelLoader] 开始异步加载面板：BattleView\r\n[YooAssetPanelLoader] 面板预制体加载完成：BattleView\r\n[YooAssetPanelLoader] 开始异步加载面板：GameHUD\r\n[Launcher] MainPanel 已就绪，启动界面完成交接\r\n[YooAssetPanelLoader] 面板预制体加载完成：GameHUD\r\n[GameRoot] GameHUD 已就绪，保持当前场景。\r\n[YooAssetPanelLoader] 开始异步加载面板：UpgradePanel\r\n[YooAssetPanelLoader] 面板预制体加载完成：UpgradePanel\r\n[GameRoot] GameHUD 已就绪，保持当前场景。\r\n横排三卡、DOTween入场和选择、超额经验连续升级、切后台确认继续、重开清空强化均通过。\r\n"
+              }
+            ]
+          }
+        },
+        "hint": null
+      }
+    },
+    "playModeThreeRounds": {
+      "result": {
+        "success": true,
+        "message": "Test job status retrieved.",
+        "error": null,
+        "data": {
+          "job_id": "3178759e26ab4509830f6afeae4cb50b",
+          "status": "succeeded",
+          "mode": "PlayMode",
+          "started_unix_ms": 1795939669503,
+          "finished_unix_ms": 1795939711835,
+          "last_update_unix_ms": 1795939711835,
+          "progress": {
+            "completed": 1,
+            "total": 1,
+            "current_test_full_name": null,
+            "current_test_started_unix_ms": null,
+            "last_finished_test_full_name": "CardboardBattle.PlayTests.BattleFlowTests.ThreeRoundsThroughRealButtonsAndBackgroundPause",
+            "last_finished_unix_ms": 1795939711805,
+            "stuck_suspected": false,
+            "editor_is_focused": false,
+            "run_in_background": false,
+            "focus_nudge_attempts": null,
+            "focus_nudge_limit": null,
+            "focus_nudge_status": null,
+            "blocked_reason": null,
+            "failures_so_far": [],
+            "failures_capped": false
+          },
+          "error": null,
+          "result": {
+            "mode": "PlayMode",
+            "summary": {
+              "total": 1,
+              "passed": 1,
+              "failed": 0,
+              "skipped": 0,
+              "durationSeconds": 40.6029535,
+              "resultState": "Passed"
+            },
+            "results": [
+              {
+                "name": "ThreeRoundsThroughRealButtonsAndBackgroundPause",
+                "fullName": "CardboardBattle.PlayTests.BattleFlowTests.ThreeRoundsThroughRealButtonsAndBackgroundPause",
+                "state": "Passed",
+                "durationSeconds": 40.5501639,
+                "message": null,
+                "stackTrace": null,
+                "output": "[Patch] 当前模式：EditorSimulateMode\r\n[Patch] 初始化资源包裹…\r\nYooAssetSettings loaded successfully.\r\nPackage 'DefaultPackage' created file system: 'YooAsset.EditorFileSystem'.\r\n[Patch] 请求资源版本…\r\n[Patch] 资源版本：Simulate\r\n[Patch] 加载资源清单…\r\n[Patch] 当前模式无需下载资源\r\n[HotUpdate] 热更入口已执行，包裹：DefaultPackage，热更程序集：HotUpdate\r\ncurrentUIRoot:UIRoot (QFramework.UIRoot)\r\n[YooAssetPanelLoader] 开始异步加载面板：MainPanel\r\n[YooAssetPanelLoader] 面板预制体加载完成：MainPanel\r\n[GameRoot] MainPanel 已就绪，保持当前场景。\r\n[YooAssetPanelLoader] 开始异步加载面板：BattleView\r\n[YooAssetPanelLoader] 面板预制体加载完成：BattleView\r\n[YooAssetPanelLoader] 开始异步加载面板：GameHUD\r\n[Launcher] MainPanel 已就绪，启动界面完成交接\r\n[YooAssetPanelLoader] 面板预制体加载完成：GameHUD\r\n[GameRoot] GameHUD 已就绪，保持当前场景。\r\n[YooAssetPanelLoader] 开始异步加载面板：UpgradePanel\r\n[YooAssetPanelLoader] 面板预制体加载完成：UpgradePanel\r\n[YooAssetPanelLoader] 开始异步加载面板：GameEndPanel\r\n[YooAssetPanelLoader] 面板预制体加载完成：GameEndPanel\r\n[GameRoot] GameEndPanel 已就绪，保持当前场景。\r\nUI round 1: Won, 90.00s, HP 1600, score 6140, pooled transforms 657\r\n[GameRoot] GameHUD 已就绪，保持当前场景。\r\n[GameRoot] GameEndPanel 已就绪，保持当前场景。\r\nUI round 2: Lost, 1.38s, HP 0, score 5, pooled transforms 657\r\n[GameRoot] GameHUD 已就绪，保持当前场景。\r\n[GameRoot] GameEndPanel 已就绪，保持当前场景。\r\nUI round 3: Won, 90.00s, HP 1400, score 6580, pooled transforms 657\r\n"
+              }
+            ]
+          }
+        },
+        "hint": null
+      }
+    }
+  },
+  "screenshot": "Assets/Art/Documentation/Editor/Roguelike_Final.png",
+  "normalPlay": { "scene": "Assets/Scenes/Main.scene", "firstUpgradeBattleSeconds": 6.91999435, "level": 2, "experience": 0, "status": "ChoosingUpgrade", "timeScale": 0, "threeCardsReady": true, "errorsAndWarnings": 0, "qaBestScoreRestoredAbsent": true }
+}

@@ -1,0 +1,235 @@
+{
+  "date": "2026-11-29",
+  "scope": "Assets/HotUpdate/Scripts handwritten game code",
+  "verification": "C# syntax-tree leaf type and text compared after excluding comments; XML summary and parameter coverage audited",
+  "files": [
+    {
+      "path": "Assets/HotUpdate/Scripts/Architecture/GameArchitecture.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "673408c847d81cf300d42d5d30d3a13a56625f74ab35bc6859b08868dcb2e6a3",
+      "afterSha256": "9d981a5b6d696814ffd0f8c35653648779dd9172e919b64d4bdccf35c3174445"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Audio/CardboardAudioBank.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "a4515287656960e49406a62108baab3ba07da1e533c12980747e685f8a92350e",
+      "afterSha256": "0d46a007a79f37b720120a19825947094a45e85e5a178574f8d8383228ee1a25"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Audio/CardboardAudioPlayer.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "34f486548c9ab424f33152e6991000436e2ef63d607d517a8d69104e1b1a8eae",
+      "afterSha256": "67df21b683d9208c20da05f9c2e67b8d7b57ac0770b112c2e7acc4587ea51c20"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Battle/BattleConfig.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "4fe2fd2bbe21712e5716348d938b28b4939242ba220f127c51c69f3f15fe5400",
+      "afterSha256": "3294688c0561a22c69a2830082b3827105140abbaa4f583c9a04a9dfcd02de3e"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Battle/GrowthSettings.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "9e536d2aab95ab4764a8d6572f7341568685819540074171d4ffe1bedaca0951",
+      "afterSha256": "3fbfda1475f2c8d060becfea4add9545c569feac432411b3c30bee4e12aba6a7"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Command/BattleCommands.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "d07410c6bc8af4246e3793133d9d3e659f35cc52a4a56a401b39eabf37161a94",
+      "afterSha256": "c221b3ea3cb3f7b3ee81a47b62a1d1dfab04fafa9f69261c3811e7cc98f71b58"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Event/BattleEvents.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "9c35d810903efe91c9c6dfb594778a86555723d001a0f724e2e4fa44745116dd",
+      "afterSha256": "f879e640c02b3800fec4d76d84fe562168d8131be219865453e56f12b55f4a36"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Event/UpgradeOfferedEvent.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "4929f90d0facc7eabe975f9a7eb0e25b973176db198ba2465cf4ec07d44cfd4c",
+      "afterSha256": "bedc0427dba2250c04feb18e5bbaaebaa825728de50152b31d7cfd799d11846a"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Game/Entry.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "8209dbaedf38162f882bc64c8edbf433ad104c8898cf900e3ad915854aa8bf25",
+      "afterSha256": "8e0a7e9c2cfd62de2b596343a6b01bcd25f622ae7de0938ed037a06c6b082285"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Game/GameRoot.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "0f7ad1cdefa1e405ba29ddff98321d491c0b6a6ba9b15c63e04aef1a78f7dad6",
+      "afterSha256": "41364a5793f217401547c39544a040a6e60b9706f12bf2f0b2f2cbd9db8ab849"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Gameplay/BattleState.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "ab94f1299c6b4ea6b2efbbc915f9f3ca0ce61827490fb722595b95d9900cb144",
+      "afterSha256": "a5599ad7ef25b4b750e445a34233bb374d77ee023c60a16df11d55efc02989e2"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Gameplay/RunModifiers.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "fe21f03fe323b5cb7f5fa95549901003a407c6191c0149cbb6ce6f7bac770fea",
+      "afterSha256": "452f88a9a81b78367e8e37ae45b8b0844d2ef0c16b6b2ccb7421e13d37bc0212"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Model/BattleModel.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "4e74ca6f0203c6e8aa57579bd09e8f513405a0f6dc08ee8d87f75cd68fd4d22a",
+      "afterSha256": "de562af314ded93a1a3d4a2f5d9a30afbd6179bd6cd711dfb8f2313c2219927b"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Model/GameAudioModel.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "dcfc7593900b0ce4a037f978294e9e75fb541e58847256b15d1ac73c81f09390",
+      "afterSha256": "b700f3ce8f04ac9a363a0bbf8a3c81f2fa2e57a4fb4c689af1619095b7c5ba26"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Model/RunProgressModel.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "4236e734846b77080525fe37d6160435b797ab92a2805e2e4c584e61fc20d9e7",
+      "afterSha256": "69435a58b1dae2f7ee29b03d3a5191d61ae5d3ad3fb7fe161e9f08825d010301"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/System/BattleSystem.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "e96a7fca6df8d3232ad8898689607099c513de1dbe70c6e0c5b88e5433f8f897",
+      "afterSha256": "f48e982534fa96d2f954f85b28c09e953140ac82789b2fba56ec983f0ef80548"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/System/GameAudioSystem.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "89a7bca1d3d9eabb78adc82417f4ad8617b79c3632e0b93113294e5abf585aae",
+      "afterSha256": "6ca9117eef051b31214ebc9a278c30305a2a644a4cbf3c4b13b4a0288fc9c89f"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/System/RunProgressSystem.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "2b764a9731b3bd5886d7451e80c30d4f171c42a7883ec93b7579e38bed1fe4fd",
+      "afterSha256": "233e71c23c2750c7ce0740eaac8c946c100af0df241250101616a2e1dbef8804"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/UI/BattleView/BattleView.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "227704fad75bbe5b0d6a7548747c679f0892923e984b9a55343dedc3ac62528d",
+      "afterSha256": "85f89bba986cb9338f2875c724e9aa466e54ec53299f994dd21d5fcd815f2a5a"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/UI/GameEndPanel/GameEndPanel.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "ac33f8a6b8923443ae31a63f7ca3d8fd360ee628bea41e8b6e6d790c8ab83728",
+      "afterSha256": "eadc6916e165c78bf6f1215a7d08ba57cfa9c8198b0422d397bb239154c384ca"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/UI/GameHUD/GameHUD.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "27cfc0c03a25de35fdee8f378cd6535ac6000222a69aca95997dd4661ad464c2",
+      "afterSha256": "fc9733d274a36f4c12b8db07372ba75e42d85b41c87e1d13907314661285ee76"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/UI/MainPanel/MainPanel.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "bbfa1689e75851d232797056e17c24b686b0df48128a9711a1bf7c9b47bcc3ed",
+      "afterSha256": "1ccb234d329c1daa73430c6043c80defd3602df16a652b1df0e4d7435e325f62"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/UI/UpgradePanel/UpgradePanel.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "f43b0d47b37b04e39f57803482a16809ea99420bfa5e31d34096548a79bace8f",
+      "afterSha256": "b03e332f31afc0f8112093150bfb7e055c7f0f6726b4e738e5d944e5b35ae994"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Utility/BestScoreStore.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "1756da25d03ffff6830d89fbc2f835a5b7b00e1adbfff572221384bcfb6ff68f",
+      "afterSha256": "6c62467c1d76a49120919c849cdbcd47f91b731eec0efbfaa1474496c1a5d270"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/Utility/PlayerPrefsStorage.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "7037435ed2a60781aa6e1a6ac736dce183c127fadc1cbee143fca1922f24a0bd",
+      "afterSha256": "dad030f2bda6218457c1652ba2ed000b4329f317f30cd7c8e363eb789a2e6736"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/VFX/SkillFeedbackConfig.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "e4d3d2ef8d60c05276c0347c5a2886bb4dcb32c1de0d4c25420aad10df1b50ce",
+      "afterSha256": "8fe28a7af031b6366c595ad5d4f9f5713ac22a7a4ad82810c8049ddc8549439b"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/VFX/SkillFeedbackDemo.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "7cb71a304c375923b1e4e1f03ce4ec9e0e9dca4ae1d6fa9082d284d00cdfac40",
+      "afterSha256": "94bd7224db95c5ee864d431e27d52e387196ffa5f5a03447a355e586379003ef"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/VFX/SkillFeedbackPlayer.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "bf211eded3ec9d0782e4ae9126217e4d0d69e43322f66c97ca6f07c968692104",
+      "afterSha256": "8a44d0838b673110f7fbac71a60fa23f0057040ec26570f77e435e3ca3661d21"
+    },
+    {
+      "path": "Assets/HotUpdate/Scripts/VFX/SkillStampGraphic.cs",
+      "nonCommentTokensIdentical": true,
+      "syntaxValid": true,
+      "beforeSha256": "a554ac960502c1d0843b1e5ce541f73412980962899e0482201581dfe102e890",
+      "afterSha256": "d6576e5d422172739bdc75919c6ff3384a2db9a9b420c01e0fa3240e6a48da9d"
+    }
+  ],
+  "counts": {
+    "types": 67,
+    "methods": 241,
+    "parameters": 219,
+    "enumValues": 55,
+    "fieldDeclarations": 270,
+    "properties": 123,
+    "eventDeclarations": 5
+  },
+  "protectedFileCount": 59,
+  "protectedFilesUnchanged": true,
+  "changedFileCount": 29,
+  "validationErrors": [],
+  "unityCompilation": {
+    "completed": true,
+    "isCompiling": false,
+    "consoleErrors": 0,
+    "projectCompilationWarnings": 0,
+    "consoleWarnings": 1,
+    "scene": "Assets/Scenes/Main.scene",
+    "infrastructureWarning": "MCP WebSocket not initialised during domain reload; connection recovered and execute_code confirmed HotUpdate.dll loaded."
+  },
+  "tests": "Comment/whitespace-only edits: syntax, token equivalence, documentation coverage and Unity compilation verified; no gameplay tests rerun.",
+  "timeMinutesThisTask": 14,
+  "approximateCumulativeMinutes": 279
+}

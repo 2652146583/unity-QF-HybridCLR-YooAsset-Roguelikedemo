@@ -1,0 +1,5 @@
+{
+ "name":"CardboardRoguelike.Editor",
+ "references":["HotUpdate","QFramework","UIKit","UnityEngine.UI","Unity.TextMeshPro","CardboardSkill.Editor","QFramework.CoreKit","UIKit.Editor"],
+ "includePlatforms":["Editor"]
+}

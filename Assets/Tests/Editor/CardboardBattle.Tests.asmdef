@@ -1,0 +1,7 @@
+{
+  "name": "CardboardBattle.Tests",
+  "references": ["HotUpdate", "QFramework", "QFramework.CoreKit", "UIKit", "Unity.TextMeshPro", "UnityEngine.UI"],
+  "includePlatforms": ["Editor"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}

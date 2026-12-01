@@ -1,0 +1,7 @@
+scenario,battle_second,enemies,projectiles,friendly_projectiles,before_us,after_us,before_record_visits,after_record_visits_or_index_lookups
+Normal,10.00,2,2,2,0.229620,0.141750,6,5
+Normal,20.00,2,1,1,0.180570,0.120910,4,4
+Normal,30.00,6,2,2,0.408990,0.263525,14,10
+Stress,10.00,100,256,29,12.762060,3.993925,955,132
+Stress,20.00,100,256,29,12.486435,3.772410,955,132
+Stress,30.00,100,256,20,11.432470,3.498100,928,123

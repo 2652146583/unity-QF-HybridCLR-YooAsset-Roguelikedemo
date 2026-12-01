@@ -1,0 +1,32 @@
+微信刘海与胶囊适配（2026-11-29）
+
+问题
+截图中的中部黑块为设备刘海模拟遮挡，属于屏幕不可显示区域。
+原有游戏面板仅读取 Screen.safeArea；在小游戏中该值可能覆盖全画布，且不包含微信胶囊。
+因此顶部血条、倒计时和暂停按钮会进入平台遮挡区。
+
+实现
+新增 HotUpdate/Scripts/Utility/PlatformSafeArea.cs，作为游戏表现共用的安全区计算入口。
+微信运行时读取 WX.GetWindowInfo 与 WX.GetMenuButtonBoundingClientRect。
+按窗口逻辑尺寸归一化，扣除 screenTop 偏移，转换左上角到左下角坐标；不再次乘像素比。
+交互内容的顶部取设备安全边界与“胶囊底部+8逻辑像素”中更严格的值。
+保留底部手势条安全距离，并与 Unity 安全区取交集。
+多个面板共用采样缓存，0.5秒刷新，Unity画布尺寸改变时立即刷新。
+平台读取异常时保留安全区兜底并只输出一次提示。
+MainPanel、GameHUD、BattleView、GameEndPanel、UpgradePanel 已统一接入。
+BattleView 背景仍按完整画布铺满；演员与 HUD 使用同一内容安全区，保持逻辑映射一致。
+现有 QF Bind 字段、预制体 GUID、战斗规则和纹理尺寸未改变。
+
+验证
+7 项 EditMode 适配测试通过：刘海及胶囊、已避让状态栏的窗口、普通屏、
+Unity/微信边界交集、无效输入、画外胶囊、实际 HUD 预制体与背景覆盖。
+测试直接检查暂停按钮、生命条、计时器及技能按钮的世界坐标边界。
+微信 API 调用语句另做内存编译验证，未在编辑器实际调用微信原生接口。
+Unity 预览：D:\UnityProject\竖屏守点\Temp\UIReview\WeChatSafeArea_Preview.png
+预览使用 390×844 的逻辑窗口样例，刘海和胶囊为编辑器占位遮挡，不写入正式场景。
+已检查预览图；结束后关闭预览场景并恢复 PreviewArea，当前仍为 Main.scene。
+
+状态
+按用户要求，本轮没有重新生成 AOT、构建 YooAsset 包或导出小游戏。
+现有 minigame 导出目录不包含本次改动；微信平台实际效果需之后统一出包复测。
+此前日志修复中的微信存储适配及调试连接设置改动仍在源码/配置中，尚待统一构建验证。

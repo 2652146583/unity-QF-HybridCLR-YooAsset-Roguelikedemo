@@ -1,0 +1,5 @@
+{
+  "name": "CardboardPerformance.Editor",
+  "references": ["HotUpdate", "CardboardSkill.Runtime", "QFramework", "QFramework.CoreKit", "UIKit", "UnityEngine.UI", "Unity.TextMeshPro"],
+  "includePlatforms": ["Editor"]
+}

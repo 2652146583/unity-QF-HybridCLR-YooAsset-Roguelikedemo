@@ -1,0 +1,6 @@
+{
+  "name": "CardboardBattle.PlayTests",
+  "references": ["CardboardSkill.Runtime", "HotUpdate", "QFramework", "UIKit", "UnityEngine.UI", "Unity.TextMeshPro", "AudioKit", "UniTask"],
+  "optionalUnityReferences": ["TestAssemblies"],
+  "autoReferenced": false
+}
