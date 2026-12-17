@@ -846,7 +846,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   MarkType: 0
-  CustomComponentName: 
+  CustomComponentName: SkillFeedback
   CustomComment: 
   mComponentName: HotUpdate.VFX.SkillFeedbackPlayer
 --- !u!224 &7502790655082740621 stripped

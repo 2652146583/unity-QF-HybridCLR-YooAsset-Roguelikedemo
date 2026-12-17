@@ -17,7 +17,6 @@ namespace HotUpdate
             // 绑定启动器已初始化好的包裹，并让框架层接入 YooAsset
             YooKit.Init(YooAssets.GetPackage(packageName));
             GameArchitecture.InitArchitecture();
-
             Debug.Log($"[HotUpdate] 热更入口已执行，包裹：{packageName}，热更程序集：{typeof(Entry).Assembly.GetName().Name}");
 
             var root = new GameObject("[GameRoot]");

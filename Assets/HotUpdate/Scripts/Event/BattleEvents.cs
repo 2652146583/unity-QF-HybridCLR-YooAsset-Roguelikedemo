@@ -27,7 +27,7 @@ namespace HotUpdate.Battle
         SkillImpact
     }
 
-    /// <summary>逻辑向表现广播的一次反馈；位置和范围为战场逻辑单位，不依赖 UI 像素尺寸。</summary>
+    /// <summary>逻辑向表现广播的一次反馈；位置和范围为战场逻辑单位</summary>
     public struct BattleVisualEvent
     {
         /// <summary>需要播放的表现类型。</summary>

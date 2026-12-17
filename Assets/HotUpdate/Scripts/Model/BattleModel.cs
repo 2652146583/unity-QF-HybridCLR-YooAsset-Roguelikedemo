@@ -23,7 +23,7 @@ namespace HotUpdate.Battle
         int SkillDamage { get; }
         /// <summary>包含本局强化后的技能半径，单位为逻辑单位。</summary>
         float SkillRadius { get; }
-        /// <summary>包含缩减比例和最小冷却约束的技能冷却，单位为秒。</summary>
+        /// <summary>冷却时常</summary>
         float SkillCooldown { get; }
         /// <summary>本局累计强化，与成长 Model 共享同一实例；重开重新创建。</summary>
         RunModifiers Modifiers { get; }

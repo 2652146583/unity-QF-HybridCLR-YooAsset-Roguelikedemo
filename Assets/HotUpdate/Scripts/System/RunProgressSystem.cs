@@ -72,7 +72,6 @@ namespace HotUpdate.Battle
         private int Requirement(int level)
         {
             var c=_model.Config;
-            if(c==null) return 100;
             if(level-1<c.ExperienceCurve.Length) return c.ExperienceCurve[level-1];
             return Mathf.Clamp(Mathf.CeilToInt(c.ExperienceCurve[c.ExperienceCurve.Length-1]*Mathf.Pow(c.CurveGrowth,level-c.ExperienceCurve.Length)),1,1000000);
         }
@@ -91,9 +90,13 @@ namespace HotUpdate.Battle
             {
                 if(u==null||u.Weight<=0||!Enum.IsDefined(typeof(UpgradeKind),u.Kind)||seen.Contains(u.Kind)) continue;
                 if(u.MaxStacks>0&&_model.StackCount(u.Kind)>=u.MaxStacks) continue;
+                //满血跳过
                 if(u.Kind==UpgradeKind.Repair&&health>=maximum) continue;
+                //额外攻击对于最大跳过
                 if(u.Kind==UpgradeKind.Multishot&&_model.Modifiers.ExtraShots>=_model.Config.MaxExtraShots) continue;
+                //技能达到缩减阈值跳过
                 if(u.Kind==UpgradeKind.SkillCooldown&&_model.Modifiers.CooldownReduction>=_model.Config.MaxCooldownReduction) continue;
+                //溅射伤害达到阈值跳过
                 if(u.Kind==UpgradeKind.Splash&&_model.Modifiers.SplashRatio>=_model.Config.MaxSplashRatio)continue;
                 seen.Add(u.Kind);pool.Add(u);
             }

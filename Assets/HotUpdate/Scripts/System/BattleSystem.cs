@@ -141,15 +141,17 @@ namespace HotUpdate.Battle
             // 本局配置快照，整个固定步使用同一份规则参数。
             var c = _model.Config;
             _model.Elapsed = Mathf.Min(c.RoundSeconds, _model.Elapsed + dt);
-            // 按完整存活秒数计算累计生存分，只把与已计入分数的差值加到总分。
+            // 按完整存活秒数计算累计生存分，只把与已计入分数的差值加到总分。存活一秒计五分
             int survival = Mathf.FloorToInt(_model.Elapsed) * 5;
             _model.Score.Value += survival - _survivalScore; _survivalScore = survival;
+            // 战斗时间是否进入了下一波刷怪阶段
             while(_phaseIndex+1<c.Phases.Length && _model.Elapsed>=c.Phases[_phaseIndex+1].StartSecond)
             {
                 _phaseIndex++;
                 this.SendEvent(new BattleWaveChangedEvent{PhaseIndex=_phaseIndex});
             }
             _model.SkillRemaining = Mathf.Max(0, _model.SkillRemaining - dt);
+            //释放技能
             if (_model.SkillPending)
             {
                 if (_model.SkillWarningRemaining > 0)
@@ -169,6 +171,7 @@ namespace HotUpdate.Battle
                     if (_model.SkillImpactRemaining <= .00001f) ResolveSkillHits();
                 }
             }
+            //刷新敌人间隔
             _spawnTimer -= dt;
             if (_spawnTimer <= 0)
             {
@@ -203,7 +206,9 @@ namespace HotUpdate.Battle
                 _model.TurretDirection = (target.Position - TurretPosition).normalized;
                 if (_turretTimer <= 0)
                 {
-                    _shotTargets.Clear();bool fired=false;
+                    _shotTargets.Clear();
+                    //是否发射子弹
+                    bool fired=false;
                     for(int shot=0;shot<=_model.Modifiers.ExtraShots;shot++)
                     {
                         // 本次射击/弹丸追踪的目标，目标消失则跳过或回收。
@@ -215,11 +220,13 @@ namespace HotUpdate.Battle
                     if(fired){_turretTimer=_model.FireInterval;Visual(BattleEffect.TurretShot,TurretPosition);}
                 }
             }
+            //处理所有在飞的子弹
             for (int i = _model.BulletList.Count - 1; i >= 0; i--)
             {
                 var bullet = _model.BulletList[i];
                 // 本次射击/弹丸追踪的目标，目标消失则跳过或回收。
                 var victim = bullet.Hostile ? null : FindEnemy(bullet.TargetId);
+                //我方子弹的目标已经死亡，或者子弹飞行时间耗尽，就回收
                 if ((!bullet.Hostile && victim == null) || (bullet.Lifetime -= dt) <= 0)
                 { RemoveBullet(i); continue; }
                 var destination = bullet.Hostile ? Vector2.zero : victim.Position;
@@ -281,7 +288,9 @@ namespace HotUpdate.Battle
         {
             // 优先处理靠近基地的敌人；扣除已在途的直击伤害，减少向必死目标浪费炮弹。
             // 当前最近的候选及其平方距离；比较平方距离以避免额外开方。
-            EnemyState best = null; float nearest = float.MaxValue;
+            EnemyState best = null; 
+            float nearest = float.MaxValue;
+            float nearestB=float.MaxValue;
             foreach (var enemy in _model.EnemyList)
             {
                 if(excluded!=null&&excluded.Contains(enemy.Id))continue;
@@ -291,8 +300,10 @@ namespace HotUpdate.Battle
                 // 在途友方弹丸对此目标承诺的直击伤害；足够致死时保留火力给其他目标。
                 _incomingDamage.TryGetValue(enemy.Id, out int incoming);
                 if (incoming >= enemy.Health) continue;
+                
                 best = enemy; nearest = distance;
             }
+           
             return best;
         }
 
@@ -312,6 +323,7 @@ namespace HotUpdate.Battle
             bullet.SplashRatio=hostile?0:_model.Modifiers.SplashRatio;bullet.SplashRadius=hostile?0:_model.Modifiers.SplashRadius;
             bullet.Direction = hostile ? -origin.normalized : _model.TurretDirection;
             _model.BulletList.Add(bullet);
+            //是否为敌人子弹
             if (!hostile)
             {
                 _incomingDamage.TryGetValue(target, out int incoming);

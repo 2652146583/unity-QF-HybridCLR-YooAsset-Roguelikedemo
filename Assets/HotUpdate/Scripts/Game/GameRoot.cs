@@ -301,8 +301,14 @@ namespace HotUpdate
                     // 在异步加载前锁定令牌并复制候选，加载完成后再次校验是否仍是同一轮。
                     int ticket=_progress.OfferToken;var choices=_progress.Choices.ToArray();
                     // 展示快照包含实际收益说明与叠层，面板只负责表现和提交意图。
-                    var data=new UpgradePanelData{Level=_progress.Level.Value,Token=ticket,Choices=choices,
-                        Descriptions=choices.Select(UpgradeDescription).ToArray(),Stacks=choices.Select(c=>_progress.StackCount(c.Kind)).ToArray(),Selected=OnUpgradeSelected};
+                    var data=new UpgradePanelData{Level=_progress.Level.Value,
+                        Token=ticket,
+                        Choices=choices,
+                        Descriptions=choices.Select(UpgradeDescription).ToArray(),
+                        Stacks=choices.Select(c=>_progress.StackCount(c.Kind)).ToArray(),
+                        Selected=OnUpgradeSelected
+                        
+                    };
                     _upgrade=await OpenPanelAsync<UpgradePanel>(data,token);
                     token.ThrowIfCancellationRequested();
                     if(!_choosing||!IsInGameUI||!_progress.ChoicePending){_upgrade.Hide();break;}

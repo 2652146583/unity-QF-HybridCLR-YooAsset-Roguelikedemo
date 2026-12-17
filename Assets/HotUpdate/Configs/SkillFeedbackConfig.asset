@@ -15,9 +15,9 @@ MonoBehaviour:
   DefaultQuality: 0
   NormalMaterial: {fileID: 2100000, guid: a6e4393005c7d2a42a313439beebe02b, type: 2}
   SimpleMaterial: {fileID: 2100000, guid: b370acba067d2d94b9eafcc2c139ed2d, type: 2}
-  WarningColor: {r: 1, g: 0.8, b: 0.17, a: 1}
-  ReleaseColor: {r: 1, g: 0.4, b: 0.06, a: 1}
-  HitColor: {r: 1, g: 0.84, b: 0.14, a: 1}
+  WarningColor: {r: 1, g: 0.759434, b: 0, a: 1}
+  ReleaseColor: {r: 1, g: 0.3625, b: 0, a: 1}
+  HitColor: {r: 1, g: 0.8127854, b: 0, a: 1}
   PaperColor: {r: 0.95, g: 0.76, b: 0.41, a: 1}
   SparkColor: {r: 0.12, g: 0.7, b: 0.78, a: 1}
   ImpactFont: {fileID: 11400000, guid: 6dde1ec49a1dd4a45846435e8acf1d91, type: 2}

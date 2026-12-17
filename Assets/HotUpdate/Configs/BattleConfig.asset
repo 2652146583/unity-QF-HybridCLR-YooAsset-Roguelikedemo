@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: BattleConfig
   m_EditorClassIdentifier: 
   Settings:
-    RoundSeconds: 90
+    RoundSeconds: 50
     BaseHealth: 1000
     RandomSeed: 0
     HalfWidth: 4.4

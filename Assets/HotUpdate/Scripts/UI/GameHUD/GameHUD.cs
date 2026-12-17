@@ -1,5 +1,7 @@
 using System;
 using DG.Tweening;
+using HotUpdate;
+using HotUpdate.Battle;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -60,6 +62,8 @@ namespace QFramework.Game
             PauseButton.onClick.AddListener(OnPause);
             ResumeButton.onClick.AddListener(OnResume);
             HomeButton.onClick.AddListener(OnHome);
+            
+            
         }
 
         /// <summary>用本局数据重置血条、时间、分数、经验和技能状态，防止重开残留。</summary>
@@ -271,5 +275,7 @@ namespace QFramework.Game
             if (HomeButton != null) HomeButton.onClick.RemoveListener(OnHome);
             base.OnBeforeDestroy();
         }
+
+      
     }
 }
